@@ -323,6 +323,72 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .parent .go{align-self:flex-start;font-size:20px;padding:14px 28px}
 
 /* ---------- v3 additions ---------- */
+/* robot path */
+.stage.robst{padding:8px 10px 12px;overflow:hidden}
+.rwrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.rwrap.land{flex-direction:row;justify-content:center;align-items:center;gap:20px}
+.rboard{position:relative;display:grid;flex:none;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px var(--sky);--cell:60px}
+.rcell{position:relative;display:grid;place-items:center;background:#dfeccf}
+.rcell.alt{background:#cfe2bd}
+.rcell.rstart::after{content:"";position:absolute;inset:12%;border-radius:50%;border:3px dashed rgba(31,42,68,.35)}
+.rcell.trail::before{content:"";width:22%;height:22%;border-radius:50%;background:rgba(76,151,230,.75)}
+.rcell.hint{box-shadow:inset 0 0 0 4px #ffd94a}
+.rthing{position:absolute;font-size:calc(var(--cell)*.62);line-height:1}
+.rbat.got{opacity:.15}
+.rboard.won .rstar{animation:pop .5s 3}
+.rbot{position:absolute;left:0;top:0;width:var(--cell);height:var(--cell);transition:transform .38s ease;pointer-events:none;z-index:3}
+.rbot svg{width:86%;height:86%;margin:7%;display:block}
+.rghost{opacity:0;z-index:2;transition:transform .2s ease,opacity .2s}
+.rside{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rside .note{margin:0;min-height:1.3em;text-align:center}
+.rstrip{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px;border-radius:14px;background:var(--paper);width:100%}
+.rcard{width:clamp(34px,9.6vmin,58px);height:clamp(34px,9.6vmin,58px);border-radius:9px;border:0;padding:5px;display:grid;place-items:center;cursor:pointer}
+.rcard svg{width:100%;height:100%;display:block}
+.rcard.empty{background:none;border:2px dashed rgba(167,174,194,.45);cursor:default}
+.rcard.now{outline:4px solid #fff;transform:scale(1.14)}
+.rcard.bad{outline:4px solid var(--red);animation:shake .4s 2}
+.rcmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.rcmd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;background:var(--c);box-shadow:0 7px 0 var(--cd);color:#fff}
+.rcmd:active{box-shadow:0 2px 0 var(--cd)}
+.rcmd .rci{width:clamp(34px,10vmin,70px);height:clamp(34px,10vmin,70px)}
+.rcmd .rci svg{width:100%;height:100%;display:block}
+.rcmd .rcn{font-family:var(--display);font-size:clamp(14px,3.4vmin,24px);white-space:nowrap}
+.racts{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px}
+.ract{padding:12px 22px;font-family:var(--display);font-size:clamp(20px,4.6vmin,28px);min-height:56px}
+.rgo{background:var(--green);box-shadow:0 8px 0 var(--green-d);color:#fff;padding:12px 34px}
+.rgo:active{box-shadow:0 2px 0 var(--green-d)}
+.rwrap.busy .rcmds,.rwrap.busy .racts{opacity:.45;pointer-events:none}
+
+/* christmas jigsaw */
+.stage.jigst{padding:8px;overflow:hidden;align-items:center}
+.jig{position:relative;flex:none;touch-action:none}
+.jboard{position:absolute;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px var(--sky)}
+.jboard svg{width:100%;height:100%;display:block}
+.jboard .jfull{opacity:0;transition:opacity .6s}
+.jig.done .jboard .jfull{opacity:1}
+.jig.done .jp{opacity:0;transition:opacity .6s}
+.jig.done .jboard{box-shadow:0 0 0 4px #ffd94a,0 0 26px rgba(255,217,74,.55)}
+.jtray{position:absolute;border-radius:14px;border:2px dashed rgba(167,174,194,.35)}
+.jmsg{position:absolute;margin:0;text-align:center;pointer-events:none;z-index:60;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.jp{position:absolute;pointer-events:none;z-index:10;touch-action:none}
+.jp svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.jp .hit{pointer-events:all;cursor:grab}
+.jp.glide{transition:left .26s ease,top .26s ease,transform .22s ease}
+.jp.drag{z-index:50;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+.jp.placed{z-index:2}
+.jp.placed .hit{pointer-events:none}
+.jp.placed .ol{opacity:.3}
+.jp.wig svg{animation:shake .3s}
+
+/* end of a game: the same two buttons, in the same place, every time */
+.endwrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex:none}
+.endwrap .note{margin:0}
+.endbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px);flex-wrap:nowrap}
+.endbtns.one{grid-template-columns:minmax(0,1fr);width:min(100%,280px)}
+.go.endb{padding:10px 8px;min-height:60px;font-size:clamp(17px,4.4vmin,26px);line-height:1.12;text-wrap:balance}
+.go.endb.onward{background:var(--green);box-shadow:0 8px 0 var(--green-d);color:#fff}
+.go.endb.onward:active{box-shadow:0 2px 0 var(--green-d)}
+
 /* ---------- Christmas (December only) ---------- */
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.6;animation:snowfall linear infinite}
@@ -351,42 +417,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .doors.five.rowall .door.xmas .doortxt{align-items:center}
 .door.xmas .doorsub{opacity:1;font-weight:700}
 .htile .ico.emo{line-height:1}
-/* christmas words: long words */
-.stage.xw .slots{gap:8px}
-.stage.xw .slot{width:var(--lt);height:var(--lt);font-size:calc(var(--lt)*.62);border-width:3px;border-radius:12px}
-.stage.xw .ltile{width:var(--lt2);height:var(--lt2);font-size:calc(var(--lt2)*.62)}
-.stage.xw .choices{gap:10px}
-/* trim the tree */
-.stage.xtst{padding-bottom:12px}
-.xtw{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
-.xtw.land{flex-direction:row;justify-content:center;align-items:center;gap:22px}
-.xside{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
-.xtw.land .xside{width:auto;flex:1;max-width:460px}
-.xside .note{min-height:1.3em;margin:0;text-align:center}
-.xlist{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;transition:opacity .3s}
-.xlist.gone{opacity:0;pointer-events:none;height:0;overflow:hidden}
-.xchip{display:flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;background:var(--paper);font-family:var(--display)}
-.xchip b{font-size:clamp(24px,5.4vmin,36px);font-weight:600}
-.xchip .xi{display:grid;place-items:center;width:clamp(28px,6vmin,40px);height:clamp(28px,6vmin,40px);font-size:clamp(24px,5vmin,34px);line-height:1}
-.xchip .xi svg,.xtool svg,.xdec svg{width:100%;height:100%;display:block}
-.xtreebox{position:relative;flex:none;--ds:40px}
-.xtreebox>svg{position:absolute;inset:0;width:100%;height:100%}
-.xtreebox .xtop{fill:#8b93a8;transition:fill .4s}
-.xtreebox.lit .xtop{fill:#ffd94a;filter:drop-shadow(0 0 6px #ffd94a)}
-.xdec{position:absolute;width:var(--ds);height:var(--ds);margin:calc(var(--ds)/-2) 0 0 calc(var(--ds)/-2);padding:0;border:0;background:none;font-size:calc(var(--ds)*.86);line-height:1;display:grid;place-items:center;cursor:pointer;animation:pop .25s}
-.xdec::after{content:"";position:absolute;inset:-7px}
-.xtreebox.lit .xdec{animation:twinkle 1s ease-in-out infinite}
-.xtreebox.lit .xdec:nth-child(odd){animation-delay:.5s}
-.xtray{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.xtool{width:clamp(60px,17vmin,92px);height:clamp(60px,17vmin,92px);padding:10px;display:grid;place-items:center;font-size:clamp(30px,8vmin,46px);line-height:1}
-.xact{display:flex;justify-content:flex-end;width:100%;max-width:560px}
-.xdone{background:var(--green);box-shadow:0 8px 0 var(--green-d);padding:12px 28px}
-.xpeek{padding:8px 18px;font-size:clamp(15px,3.2vmin,20px)}
-/* santa's delivery */
-.arena.night{background:#16224a}
-.xtarget{font-family:var(--display);font-size:clamp(20px,4.6vmin,30px);padding:2px 16px 2px 10px}
-.xtarget .xhome{font-size:.9em}
-
 /* brick bash: walls the ball bounces off (top and sides), open at the bottom */
 .arena.walled{border:3px solid var(--sky);border-bottom:3px dashed rgba(224,88,75,.55);border-radius:12px;box-shadow:none}
 .wkey.wgo{background:var(--green)!important;color:#fff!important}
@@ -612,7 +642,7 @@ button{touch-action:none}
 
 .wlay{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
 .wside{display:flex;flex-direction:column;gap:14px;align-items:center;max-width:260px}
-.wside .endbtns{flex-direction:column;align-items:center}
+
 .glay{display:flex;gap:4vmin;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
 .gcol{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:min(100%,340px)}
 .fwrap{position:relative}
@@ -993,10 +1023,18 @@ function startGame(def){
   buildShell();
   nextQ();
 }
-function homeButton(){
-  var b=h('button',{class:'block go',type:'button',text:'Choose a game'});
+function homeButton(primary){
+  var b=h('button',{class:'block go endb'+(primary?'':' alt'),type:'button',text:'Choose a game'});
   b.addEventListener('click',home);
   return b;
+}
+/* Every finished game ends the same way: 'Choose a game' on the left, the way onward (green) on the right.
+   When there is no way onward, 'Choose a game' stands alone under a short note. */
+function endButtons(label,onGo){
+  if(!onGo)return h('div',{class:'endwrap'},[h('p',{class:'note',text:'You have played this twice today. Try a different game!'}),h('div',{class:'endbtns one'},[homeButton(true)])]);
+  var go=h('button',{class:'block go endb onward',type:'button',text:label});
+  go.addEventListener('click',onGo);
+  return h('div',{class:'endwrap'},[h('div',{class:'endbtns'},[homeButton(false),go])]);
 }
 function buildShell(){
   enterPlay();
@@ -1104,7 +1142,8 @@ var LESSONS={
   bricks:function(g){if(!g.broken)return null;var pv=placeValue(g.broken);return{lines:['You broke '+g.broken+' bricks.',pv.text].concat(g.powers&&g.powers.length?['Power-ups you caught: '+g.powers.join(', ')+'.']:[]),visual:pv.el};},
   race:function(g){return{lines:[(g.stars?'You collected '+g.stars+' star'+(g.stars>1?'s':'')+'.':'You drove the whole way!'),'Road safety: '+nextOf(SAFETY,'tip')]};},
   balloons:function(g){if(g.score==null)return null;var pv=placeValue(Math.max(1,g.score));var L=['You popped '+(g.score||0)+' balloon'+(g.score===1?'':'s')+'.'];if(g.score)L.push(pv.text);if(g.wrongPops)L.push(g.wrongPops+' pop'+(g.wrongPops===1?' was':'s were')+' the wrong colour. Look before you tap!');else L.push('Every pop was the right colour. Great looking!');return{lines:L,visual:g.score?pv.el:null};},
-  xsleigh:function(g){if(g.score==null)return null;var L=['You delivered '+g.score+' present'+(g.score===1?'':'s')+'.'],pv=g.score?placeValue(g.score):null;if(pv)L.push(pv.text);var f=[];(g.found||[]).forEach(function(x){if(f.indexOf(x)<0&&f.length<5)f.push(x);});if(f.length)L.push((f[0].indexOf('=')>0?'Sums you worked out: ':'House numbers you found: ')+f.join(', ')+'.');return{lines:L,visual:pv?pv.el:null};},
+  jigsaw:function(g){if(!g.pieces)return null;var L=['You fitted '+g.pieces+' pieces together.',g.rows+' rows of '+g.cols+' make '+g.pieces+' pieces.'];if(g.turns)L.push('You turned the pieces '+g.turns+' time'+(g.turns===1?'':'s')+' to make them fit.');L.push('Tip: start with the corners and the edges.');return{lines:L};},
+  robot:function(g){var a=g.rsteps||[];if(!a.length)return null;var L=['You wrote '+a.length+' program'+(a.length===1?'':'s')+' for the robot.','A program is a list of steps in the right order.','Your longest program had '+Math.max.apply(null,a)+' steps.'];if(g.rshort)L.push('You found the shortest way '+g.rshort+' time'+(g.rshort===1?'':'s')+'!');L.push('Left and right are the robot\u2019s left and right, not yours.');return{lines:L};},
   capy:function(g){return{lines:['You stacked '+(g.stacked||0)+' orange'+(g.stacked===1?'':'s')+'.','Capybara fact: '+nextOf(CAPYFACTS,'capyfact')]};}
 };
 function learnCard(g){
@@ -2689,56 +2728,121 @@ var trolleyGame={id:'trolley',name:'Shopping trolley',c:'olive',
   }
 };
 
-/* ---------- 15. Spot the difference (looking carefully) ---------- */
-var SKYTHINGS=[['🦋','butterfly'],['🐦','bird'],['🎈','balloon'],['🐝','bee'],['🪁','kite']];
-var GROUNDTHINGS=[['🐱','cat'],['🐶','dog'],['🐰','rabbit'],['🌷','tulip'],['🍄','mushroom'],['🐌','snail'],['🐞','ladybird'],['⚽','ball'],['🦆','duck'],['🐿️','squirrel'],['🐸','frog'],['🌻','sunflower']];
+/* ---------- 15. Spot the difference (looking carefully): six different scenes ---------- */
 var SPOTCOL={red:'#e0584b',blue:'#3f86d4',yellow:'#f2c14e',green:'#3ea567',purple:'#8461c9',orange:'#e2843e',pink:'#ec7cab',brown:'#8a5a3c'};
-var SKYSLOTS=[[58,16],[86,10],[108,28],[30,14]],GROUNDSLOTS=[[100,84],[122,91],[144,82],[74,93],[36,92],[12,82],[150,68],[90,73]];
-var PARTS={roof:{at:[40,32],name:'roof'},door:{at:[46,58],name:'door'},walls:{at:[30,52],name:'house'},sun:{at:[138,15],name:'sun'},tree:{at:[84,40],name:'tree'}};
-function spotScene(){
-  var sc={col:{roof:pick(['red','blue','purple','brown']),door:pick(['yellow','blue','green','red']),walls:pick(['pink','yellow','orange']),sun:'yellow',tree:'green'},items:{}};
-  sample(SKYSLOTS.map(function(_,i){return i;}),2).forEach(function(i){sc.items['s'+i]=pick(SKYTHINGS);});
-  sample(GROUNDSLOTS.map(function(_,i){return i;}),5).forEach(function(i){sc.items['g'+i]=pick(GROUNDTHINGS);});
-  return sc;
+var SPOTSTARS=(function(){var o='';for(var i=0;i<34;i++)o+='<circle cx="'+((i*47+13)%160)+'" cy="'+((i*29+7)%100)+'" r="'+(i%3?.5:.9)+'" fill="#fff" opacity=".8"/>';return o;})();
+var SPOTSCENES=[
+  {name:'garden',
+   bg:'<rect width="160" height="100" fill="#cfeaf7"/><rect y="66" width="160" height="34" fill="#86c77c"/><rect x="84" y="46" width="5" height="22" fill="#8a5a3c"/>',
+   parts:[
+    {n:'sun',at:[138,15],r:11,cols:['yellow','orange','pink'],d:function(c){return '<circle cx="138" cy="15" r="9" fill="'+c+'"/>';}},
+    {n:'house',at:[30,52],r:14,cols:['yellow','pink','blue','orange'],d:function(c){return '<rect x="18" y="40" width="44" height="30" fill="'+c+'"/><rect x="23" y="46" width="11" height="9" fill="#e9f6ff" stroke="#fff" stroke-width="1"/>';}},
+    {n:'roof',at:[40,31],r:12,cols:['red','purple','brown','green'],d:function(c){return '<polygon points="12,42 40,20 68,42" fill="'+c+'"/>';}},
+    {n:'door',at:[46,60],r:9,cols:['brown','green','red','purple'],d:function(c){return '<rect x="40" y="52" width="12" height="18" rx="1.5" fill="'+c+'"/><circle cx="49" cy="61" r="1" fill="#1f2a44"/>';}},
+    {n:'tree',at:[86,40],r:15,cols:['green','orange','pink'],d:function(c){return '<circle cx="86" cy="40" r="13" fill="'+c+'"/>';}}],
+   slots:[[58,16,'sky'],[108,28,'sky'],[30,12,'sky'],[112,10,'sky'],[100,84,'ground'],[122,91,'ground'],[144,82,'ground'],[74,93,'ground'],[36,92,'ground'],[12,82,'ground'],[150,68,'ground'],[110,72,'ground']],
+   pools:{sky:[['🦋','butterfly'],['🐦','bird'],['🎈','balloon'],['🐝','bee'],['☁️','cloud']],
+          ground:[['🐱','cat'],['🐶','dog'],['🐰','rabbit'],['🌷','tulip'],['🍄','mushroom'],['🐌','snail'],['🐞','ladybird'],['⚽','ball'],['🦆','duck'],['🐸','frog'],['🌻','sunflower']]}},
+  {name:'under the sea',
+   bg:'<rect width="160" height="100" fill="#2f8fc9"/><rect width="160" height="16" fill="#58b0e0"/><path d="M0 84 Q40 76 80 84 T160 82 V100 H0Z" fill="#e8d59a"/><circle cx="60" cy="20" r="1.6" fill="#fff" opacity=".5"/><circle cx="64" cy="13" r="1" fill="#fff" opacity=".5"/><circle cx="128" cy="44" r="1.4" fill="#fff" opacity=".5"/>',
+   parts:[
+    {n:'submarine',at:[40,34],r:18,cols:['yellow','red','orange','pink'],d:function(c){return '<rect x="35" y="19" width="10" height="9" rx="2" fill="'+c+'"/><rect x="39" y="14" width="2.4" height="6" fill="#55607a"/><ellipse cx="40" cy="36" rx="21" ry="10" fill="'+c+'"/><circle cx="31" cy="35" r="3.4" fill="#cfeaf7" stroke="#fff"/><circle cx="42" cy="35" r="3.4" fill="#cfeaf7" stroke="#fff"/><circle cx="53" cy="35" r="3.4" fill="#cfeaf7" stroke="#fff"/><path d="M17 30 l-5 -4 v20 l5 -4z" fill="#55607a"/>';}},
+    {n:'seaweed',at:[14,72],r:12,cols:['green','purple','orange'],d:function(c){return '<path d="M8 88 q-5 -9 0 -16 q5 -8 0 -15 M14 88 q5 -10 0 -19 q-5 -9 0 -17 M20 88 q-4 -8 0 -14 q4 -6 0 -12" fill="none" stroke="'+c+'" stroke-width="3.4" stroke-linecap="round"/>';}},
+    {n:'coral',at:[142,76],r:12,cols:['pink','orange','red','purple'],d:function(c){return '<path d="M142 88 v-16 M142 80 q-8 -2 -8 -10 M142 78 q8 -2 9 -11 M134 76 q-4 -1 -4 -6 M151 72 q4 -1 4 -6" fill="none" stroke="'+c+'" stroke-width="3.6" stroke-linecap="round"/>';}},
+    {n:'treasure chest',at:[92,82],r:11,cols:['brown','red','purple','blue'],d:function(c){return '<rect x="82" y="80" width="20" height="10" fill="'+c+'"/><path d="M82 80 q10 -9 20 0z" fill="'+c+'"/><rect x="82" y="79" width="20" height="1.6" fill="#f2c14e"/><rect x="90.5" y="78" width="3" height="5" fill="#f2c14e"/>';}}],
+   slots:[[84,22,'water'],[114,30,'water'],[142,16,'water'],[104,54,'water'],[62,60,'water'],[132,54,'water'],[30,58,'water'],[78,42,'water'],[36,92,'sand'],[62,93,'sand'],[120,93,'sand'],[112,82,'sand']],
+   pools:{water:[['🐟','fish'],['🐠','stripy fish'],['🐡','puffer fish'],['🐙','octopus'],['🐬','dolphin'],['🦈','shark'],['🐢','turtle'],['🦑','squid'],['🐳','whale']],
+          sand:[['🦀','crab'],['🐚','shell'],['⭐','starfish'],['⚓','anchor'],['🦐','shrimp']]}},
+  {name:'space',
+   bg:'<rect width="160" height="100" fill="#141a3a"/>'+SPOTSTARS+'<circle cx="143" cy="82" r="10" fill="#d9dde8"/><circle cx="140" cy="79" r="2.4" fill="#b9bfd0"/><circle cx="147" cy="85" r="1.8" fill="#b9bfd0"/>',
+   parts:[
+    {n:'rocket',at:[36,48],r:18,cols:['red','blue','orange','pink'],d:function(c){return '<g transform="translate(36 48) rotate(24)"><path d="M-4 13 Q0 27 4 13Z" fill="#f2c14e"/><path d="M-6 5 L-14 17 L-6 14Z M6 5 L14 17 L6 14Z" fill="#cfd6e6"/><path d="M0 -21 C9 -10 8 8 6 14 H-6 C-8 8 -9 -10 0 -21Z" fill="'+c+'"/><circle cy="-4" r="3.6" fill="#bfe3ff" stroke="#fff"/></g>';}},
+    {n:'big planet',at:[118,30],r:17,cols:['orange','purple','green','pink','blue'],d:function(c){return '<circle cx="118" cy="30" r="13" fill="'+c+'"/><ellipse cx="118" cy="30" rx="21" ry="5" fill="none" stroke="#f4e3b0" stroke-width="2.2" transform="rotate(-18 118 30)"/>';}},
+    {n:'small planet',at:[70,80],r:11,cols:['blue','green','red','yellow'],d:function(c){return '<circle cx="70" cy="80" r="9" fill="'+c+'"/><path d="M62 78 q8 -4 16 0 M63 84 q7 3 14 0" fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"/>';}},
+    {n:'flying saucer',at:[98,62],r:13,cols:['green','purple','pink','yellow'],d:function(c){return '<path d="M91 60 a7 7 0 0 1 14 0z" fill="#bfe3ff"/><ellipse cx="98" cy="62" rx="14" ry="4.6" fill="'+c+'"/><circle cx="90" cy="62" r="1.2" fill="#fff"/><circle cx="98" cy="63" r="1.2" fill="#fff"/><circle cx="106" cy="62" r="1.2" fill="#fff"/>';}}],
+   slots:[[16,14,'space'],[62,12,'space'],[88,22,'space'],[150,54,'space'],[126,66,'space'],[40,90,'space'],[104,90,'space'],[14,78,'space'],[66,46,'space'],[150,12,'space']],
+   pools:{space:[['⭐','star'],['🌟','shiny star'],['🌙','moon'],['☄️','comet'],['👽','alien'],['🛰️','satellite'],['🚀','little rocket'],['🌍','Earth'],['👾','space monster']]}},
+  {name:'the beach',
+   bg:'<rect width="160" height="42" fill="#bfe6fb"/><rect y="40" width="160" height="20" fill="#3f9fd8"/><path d="M0 44 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/><rect y="58" width="160" height="42" fill="#f0dca0"/><path d="M58 47 h26 l-5 6 h-16z" fill="#8a5a3c"/><rect x="70" y="28" width="1.6" height="19" fill="#55607a"/><rect x="111" y="56" width="2" height="34" fill="#8a5a3c"/>',
+   parts:[
+    {n:'sun',at:[22,16],r:12,cols:['yellow','orange','pink'],d:function(c){return '<circle cx="22" cy="16" r="10" fill="'+c+'"/>';}},
+    {n:'sail',at:[77,36],r:11,cols:['red','yellow','pink','orange','purple'],d:function(c){return '<path d="M72.5 29 l14 16 h-14z" fill="'+c+'"/>';}},
+    {n:'umbrella',at:[112,50],r:19,cols:['red','blue','purple','green','pink'],d:function(c){return '<path d="M90 58 a22 20 0 0 1 44 0z" fill="'+c+'"/><path d="M105 58 a7 20 0 0 1 14 0" fill="#fff" opacity=".55"/>';}},
+    {n:'bucket',at:[60,84],r:9,cols:['red','blue','green','purple'],d:function(c){return '<path d="M54 78 a6 5 0 0 1 12 0" fill="none" stroke="#55607a" stroke-width="1.2"/><path d="M53 78 h14 l-2.5 12 h-9z" fill="'+c+'"/>';}},
+    {n:'towel',at:[140,88],r:12,cols:['pink','green','orange','blue'],d:function(c){return '<g transform="rotate(-8 140 88)"><rect x="127" y="82" width="26" height="12" rx="1.5" fill="'+c+'"/><rect x="132" y="82" width="3" height="12" fill="#fff" opacity=".7"/><rect x="145" y="82" width="3" height="12" fill="#fff" opacity=".7"/></g>';}}],
+   slots:[[50,12,'sky'],[96,16,'sky'],[140,12,'sky'],[28,50,'sea'],[146,50,'sea'],[18,78,'sand'],[38,93,'sand'],[84,92,'sand'],[86,72,'sand'],[150,70,'sand'],[112,96,'sand']],
+   pools:{sky:[['☁️','cloud'],['🐦','bird'],['🎈','balloon'],['✈️','plane']],sea:[['🐬','dolphin'],['🐳','whale'],['🦆','duck'],['🐟','fish']],
+          sand:[['🦀','crab'],['🐚','shell'],['⚽','ball'],['🍦','ice cream'],['🕶️','sunglasses'],['👒','sun hat'],['🐢','turtle'],['⭐','starfish']]}},
+  {name:'the farm',
+   bg:'<rect width="160" height="100" fill="#cfeaf7"/><path d="M0 62 Q40 40 86 58 T160 50 V100 H0Z" fill="#9bd08a"/><rect y="66" width="160" height="34" fill="#86c77c"/><ellipse cx="84" cy="91" rx="15" ry="5.5" fill="#6db8e6"/><path d="M128 74 h32 M128 80 h32 M132 70 v14 M144 70 v14 M156 70 v14" stroke="#8a5a3c" stroke-width="1.6" fill="none"/>',
+   parts:[
+    {n:'sun',at:[140,14],r:11,cols:['yellow','orange','pink'],d:function(c){return '<circle cx="140" cy="14" r="9" fill="'+c+'"/>';}},
+    {n:'barn',at:[24,54],r:13,cols:['red','brown','blue','orange'],d:function(c){return '<rect x="14" y="36" width="46" height="34" fill="'+c+'"/>';}},
+    {n:'barn roof',at:[37,28],r:12,cols:['brown','purple','green','red'],d:function(c){return '<polygon points="10,38 24,22 50,22 64,38" fill="'+c+'"/>';}},
+    {n:'barn door',at:[37,59],r:10,cols:['yellow','green','pink','purple'],d:function(c){return '<rect x="29" y="48" width="16" height="22" fill="'+c+'"/><path d="M29 48 l16 22 M45 48 l-16 22" stroke="#fff" stroke-width="1.4"/>';}},
+    {n:'tractor',at:[112,66],r:15,cols:['green','red','blue','yellow'],d:function(c){return '<rect x="98" y="62" width="24" height="11" rx="2" fill="'+c+'"/><rect x="112" y="51" width="11" height="13" rx="1.5" fill="'+c+'"/><rect x="114" y="53" width="7" height="6" fill="#cfeaf7"/><rect x="100" y="56" width="2" height="7" fill="#55607a"/><circle cx="117" cy="74" r="7" fill="#2b2f3a"/><circle cx="117" cy="74" r="2.6" fill="#cfd6e6"/><circle cx="101" cy="76" r="4.6" fill="#2b2f3a"/><circle cx="101" cy="76" r="1.6" fill="#cfd6e6"/>';}}],
+   slots:[[72,12,'sky'],[102,24,'sky'],[40,9,'sky'],[74,72,'ground'],[142,62,'ground'],[146,93,'ground'],[116,93,'ground'],[50,90,'ground'],[18,86,'ground'],[84,88,'pond'],[88,62,'ground']],
+   pools:{sky:[['☁️','cloud'],['🐦','bird'],['🦋','butterfly'],['🎈','balloon']],pond:[['🦆','duck'],['🐸','frog'],['🐟','fish']],
+          ground:[['🐄','cow'],['🐖','pig'],['🐑','sheep'],['🐓','hen'],['🐴','horse'],['🌻','sunflower'],['🐕','dog'],['🐐','goat'],['🐇','rabbit'],['🌾','wheat'],['🦃','turkey']]}},
+  {name:'the bedroom',
+   bg:'<rect width="160" height="72" fill="#f3e3c8"/><rect y="70" width="160" height="30" fill="#c79a6b"/><rect x="10" y="33" width="74" height="3" fill="#8a5a3c"/><rect x="10" y="56" width="74" height="3" fill="#8a5a3c"/><rect x="100" y="8" width="42" height="32" fill="#bfe6fb" stroke="#fff" stroke-width="2"/><path d="M121 8 v32 M100 24 h42" stroke="#fff" stroke-width="1.4"/><rect x="90" y="50" width="4" height="30" fill="#8a5a3c"/><rect x="148" y="56" width="4" height="24" fill="#8a5a3c"/><rect x="92" y="60" width="58" height="16" fill="#e9e2d2"/><rect x="95" y="53" width="18" height="9" rx="3" fill="#fff"/><rect x="59" y="0" width="1.4" height="7" fill="#55607a"/>',
+   parts:[
+    {n:'curtains',at:[121,24],r:24,cols:['red','blue','green','purple','pink'],d:function(c){return '<path d="M96 6 h11 q-3 18 0 36 h-11z M135 6 h11 v36 h-11 q3 -18 0 -36z" fill="'+c+'"/>';}},
+    {n:'lamp',at:[60,12],r:9,cols:['yellow','orange','pink','green'],d:function(c){return '<path d="M53 16 l4 -9 h6 l4 9z" fill="'+c+'"/>';}},
+    {n:'blanket',at:[128,67],r:15,cols:['blue','pink','green','orange','purple'],d:function(c){return '<rect x="112" y="58" width="38" height="18" rx="3" fill="'+c+'"/><path d="M112 64 h38 M112 70 h38" stroke="#fff" stroke-width="1" opacity=".5"/>';}},
+    {n:'rug',at:[48,88],r:15,cols:['red','green','purple','blue'],d:function(c){return '<ellipse cx="48" cy="88" rx="26" ry="8" fill="'+c+'"/><ellipse cx="48" cy="88" rx="17" ry="4.6" fill="none" stroke="#fff" stroke-width="1.2" opacity=".6"/>';}}],
+   slots:[[19,28,'toys'],[36,28,'toys'],[53,28,'toys'],[70,28,'toys'],[19,51,'toys'],[36,51,'toys'],[53,51,'toys'],[70,51,'toys'],[104,49,'toys'],[84,92,'floor'],[112,92,'floor'],[142,91,'floor'],[12,82,'floor']],
+   pools:{toys:[['🧸','teddy'],['🚗','car'],['⚽','ball'],['📚','books'],['🚂','train'],['🦖','dinosaur'],['🎨','paints'],['🥁','drum'],['⏰','clock'],['🎁','present'],['🤖','robot'],['🦄','unicorn'],['🚀','rocket'],['🎺','trumpet'],['👑','crown']],
+          floor:[['👟','shoe'],['🧦','socks'],['🐱','cat'],['🎒','bag'],['🎈','balloon']]}}
+];
+function spotScene(def){
+  var st={cols:def.parts.map(function(p){return pick(p.cols);}),hide:{},items:{},big:{}},used={};
+  shuffle(def.slots.map(function(_,i){return i;})).slice(0,Math.ceil(def.slots.length*.6)).forEach(function(i){
+    var pool=def.pools[def.slots[i][2]].filter(function(x){return!used[x[0]];});if(!pool.length)return;
+    var it=pick(pool);used[it[0]]=1;st.items[i]=it;
+  });
+  return st;
 }
-function slotPos(k){return k.charAt(0)==='s'?SKYSLOTS[+k.slice(1)]:GROUNDSLOTS[+k.slice(1)];}
-function spotSvg(sc){
-  var c=sc.col,o='<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">';
-  o+='<rect width="160" height="100" fill="#cfeaf7"/><rect y="66" width="160" height="34" fill="#86c77c"/>';
-  o+='<circle cx="138" cy="15" r="9" fill="'+SPOTCOL[c.sun]+'"/>';
-  o+='<rect x="18" y="40" width="44" height="30" fill="'+SPOTCOL[c.walls]+'"/>';
-  o+='<polygon points="12,42 40,20 68,42" fill="'+SPOTCOL[c.roof]+'"/>';
-  o+='<rect x="40" y="52" width="12" height="18" rx="1.5" fill="'+SPOTCOL[c.door]+'"/><circle cx="49" cy="61" r="1" fill="#1f2a44"/>';
-  o+='<rect x="23" y="46" width="11" height="9" fill="#e9f6ff" stroke="#fff" stroke-width="1"/>';
-  o+='<rect x="84" y="46" width="5" height="22" fill="#8a5a3c"/><circle cx="86" cy="40" r="13" fill="'+SPOTCOL[c.tree]+'"/>';
-  Object.keys(sc.items).forEach(function(k){var p=slotPos(k);o+='<text x="'+p[0]+'" y="'+(p[1]+4)+'" font-size="11" text-anchor="middle">'+sc.items[k][0]+'</text>';});
+function spotSvg(def,st){
+  var o='<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">'+def.bg;
+  def.parts.forEach(function(p,i){if(!st.hide[i])o+=p.d(SPOTCOL[st.cols[i]]);});
+  Object.keys(st.items).forEach(function(k){var sl=def.slots[k],fs=st.big[k]?17:11;o+='<text x="'+Math.min(160-fs*.6,Math.max(fs*.6,sl[0]))+'" y="'+(Math.min(98-fs*.4,Math.max(fs*.66,sl[1]))+fs*.36)+'" font-size="'+fs+'" text-anchor="middle">'+st.items[k][0]+'</text>';});
   return o+'<g class="marks"></g></svg>';
 }
 var spotGame={id:'spot',name:'Spot the difference',c:'cyan',
   rounds:function(){return 1;},
   play:function(level,stage,done){
-    var g=G,N=[0,3,3,4,5,6][level],kinds=level===1?['gone','extra']:(level===2?['gone','extra','swap']:['gone','extra','swap','colour','colour']);
-    var A=spotScene(),B=JSON.parse(JSON.stringify(A)),diffs=[],used={},tries=0;
-    while(diffs.length<N&&tries++<200){
-      var kind=pick(kinds),d=null;
-      if(kind==='gone'||kind==='swap'){
-        var ks=Object.keys(A.items).filter(function(k){return!used[k];});if(!ks.length)continue;var k=pick(ks),it=A.items[k];
-        if(kind==='gone'){delete B.items[k];d={at:slotPos(k),text:'The '+it[0]+' '+it[1]+' was missing.'};}
-        else{var pool=k.charAt(0)==='s'?SKYTHINGS:GROUNDTHINGS,ni=pick(pool.filter(function(x){return x[0]!==it[0];}));B.items[k]=ni;d={at:slotPos(k),text:'The '+it[0]+' '+it[1]+' changed to a '+ni[0]+' '+ni[1]+'.'};}
-        used[k]=1;
+    var g=G,P=S.prog||(S.prog={}),kq=P.spot=(P.spot||0)+1;save();
+    var def=SPOTSCENES[perm(SPOTSCENES.length,77)[kq%SPOTSCENES.length]];
+    var N=[0,3,3,4,5,6][level],kinds=level===1?['gone','extra','colour']:(level===2?['gone','extra','swap','colour']:(level===3?['gone','extra','swap','colour','colour']:['gone','extra','swap','colour','colour','size','size']));
+    var A=spotScene(def),B=JSON.parse(JSON.stringify(A)),diffs=[],usedS={},usedP={},tries=0;
+    function thing(it){return it[0]+' '+it[1];}
+    while(diffs.length<N&&tries++<300){
+      var kind=pick(kinds),d=null,ks,k,it;
+      if(kind==='gone'||kind==='swap'||kind==='size'){
+        ks=Object.keys(A.items).filter(function(q){return!usedS[q];});if(!ks.length)continue;k=pick(ks);it=A.items[k];
+        if(kind==='gone'){delete B.items[k];d={text:'The '+thing(it)+' was missing.'};}
+        else if(kind==='size'){B.big[k]=1;d={text:'The '+thing(it)+' got bigger.',r:13};}
+        else{
+          var have=Object.keys(A.items).map(function(q){return A.items[q][0];});
+          var pool=def.pools[def.slots[k][2]].filter(function(x){return have.indexOf(x[0])<0;});if(!pool.length)continue;
+          var ni=pick(pool);B.items[k]=ni;d={text:'The '+thing(it)+' changed to a '+thing(ni)+'.'};
+        }
+        usedS[k]=1;d.at=[def.slots[k][0],def.slots[k][1]];
       }else if(kind==='extra'){
-        var free=SKYSLOTS.map(function(_,i){return's'+i;}).concat(GROUNDSLOTS.map(function(_,i){return'g'+i;})).filter(function(k2){return!A.items[k2]&&!used[k2];});
-        if(!free.length)continue;var k3=pick(free),pool2=k3.charAt(0)==='s'?SKYTHINGS:GROUNDTHINGS,it3=pick(pool2);
-        B.items[k3]=it3;used[k3]=1;d={at:slotPos(k3),text:'There was an extra '+it3[0]+' '+it3[1]+'.'};
+        var free=def.slots.map(function(_,i){return i;}).filter(function(i){return!A.items[i]&&!usedS[i];});if(!free.length)continue;
+        k=pick(free);var have2=Object.keys(B.items).map(function(q){return B.items[q][0];});
+        var pool2=def.pools[def.slots[k][2]].filter(function(x){return have2.indexOf(x[0])<0;});if(!pool2.length)continue;
+        it=pick(pool2);B.items[k]=it;usedS[k]=1;d={at:[def.slots[k][0],def.slots[k][1]],text:'There was an extra '+thing(it)+'.'};
       }else{
-        var parts=Object.keys(PARTS).filter(function(p){return!used[p];});if(!parts.length)continue;
-        var p=pick(parts),from=A.col[p],to=pick(Object.keys(SPOTCOL).filter(function(x){return x!==from&&x!==A.col.walls&&x!==A.col.roof&&x!==A.col.door;}));
-        B.col[p]=to;used[p]=1;d={at:PARTS[p].at,text:'The '+PARTS[p].name+' changed from '+from+' to '+to+'.',r:p==='walls'||p==='tree'?16:12};
+        var ps=def.parts.map(function(_,i){return i;}).filter(function(i){return!usedP[i];});if(!ps.length)continue;
+        var pi=pick(ps),part=def.parts[pi],from=A.cols[pi],to=pick(part.cols.filter(function(x){return x!==from;}));
+        B.cols[pi]=to;usedP[pi]=1;d={at:part.at,r:part.r,text:'The '+part.n+' changed from '+from+' to '+to+'.'};
       }
       if(d)diffs.push(d);
     }
     stage.classList.add('top','spotst');
-    var L=h('div',{class:'spotpic',html:spotSvg(A)}),Rr=h('div',{class:'spotpic',html:spotSvg(B)});
+    var L=h('div',{class:'spotpic',html:spotSvg(def,A)}),Rr=h('div',{class:'spotpic',html:spotSvg(def,B)});
     var wrap=h('div',{class:'spotwrap'},[L,Rr]),msg=note('Found 0 of '+diffs.length),last=0,found=0,hintT=null;
     stage.appendChild(wrap);stage.appendChild(msg);
     setPrompt('Find '+diffs.length+' differences between the pictures!');
@@ -2751,7 +2855,7 @@ var spotGame={id:'spot',name:'Spot the difference',c:'cyan',
       clearTimeout(hintT);
       hintT=setTimeout(function(){
         if(G!==g)return;var d=diffs.filter(function(x){return!x.got;})[0];if(!d)return;
-        [L,Rr].forEach(function(bx){var m=mark(bx,d.at[0],d.at[1],(d.r||12)+4,'hint');setTimeout(function(){m.remove();},3500);});
+        [L,Rr].forEach(function(bx){var m=mark(bx,d.at[0],d.at[1],(d.r||10)+4,'hint');setTimeout(function(){m.remove();},3500);});
         hint();
       },25000);
     }
@@ -2761,10 +2865,10 @@ var spotGame={id:'spot',name:'Spot the difference',c:'cyan',
         if(G!==g||Date.now()-last<350)return;last=Date.now();
         var r=bx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160,y=(e.clientY-r.top)/r.height*100;
         var hitd=null,best=1e9;
-        diffs.forEach(function(d){if(d.got)return;var dd=Math.hypot(d.at[0]-x,(d.at[1]-y)*1.1);if(dd<(d.r||12)+3&&dd<best){best=dd;hitd=d;}});
+        diffs.forEach(function(d){if(d.got)return;var dd=Math.hypot(d.at[0]-x,(d.at[1]-y)*1.1);if(dd<(d.r||10)+4&&dd<best){best=dd;hitd=d;}});
         if(hitd){
           hitd.got=true;found++;sfx('good');
-          [L,Rr].forEach(function(b2){mark(b2,hitd.at[0],hitd.at[1],hitd.r||12,'ring');});
+          [L,Rr].forEach(function(b2){mark(b2,hitd.at[0],hitd.at[1],hitd.r||10,'ring');});
           addFact(hitd.text);msg.textContent='Found '+found+' of '+diffs.length;hint();
           if(found===diffs.length){clearTimeout(hintT);setPrompt('You found them all!');done(1800);}
         }else{
@@ -2781,9 +2885,9 @@ var spotGame={id:'spot',name:'Spot the difference',c:'cyan',
       [L,Rr].forEach(function(b2){b2.style.width=Math.floor(w)+'px';b2.style.height=Math.floor(w/1.6)+'px';});
     }
     window.addEventListener('resize',fit);fit();hint();
+    if(window.__T)g._spot={def:def.name,diffs:diffs};
   }
 };
-
 
 /* ---------- Balloon pop (real time) ---------- */
 var BALLOONCOL=[
@@ -2946,298 +3050,384 @@ function applySeason(){
   else document.documentElement.removeAttribute('data-season');
 }
 
-/* ---------- Christmas words ---------- */
-var XW=[0,
-  [['elf','🧝'],['toy','🧸'],['ice','🧊'],['pie','🥧'],['bow','🎀'],['nut','🌰']],
-  [['star','⭐'],['bell','🔔'],['gift','🎁'],['snow','❄️'],['tree','🎄'],['sock','🧦'],['deer','🦌'],['milk','🥛'],['elf','🧝'],['toy','🧸']],
-  [['star','⭐'],['bell','🔔'],['gift','🎁'],['snow','❄️'],['tree','🎄'],['sock','🧦'],['deer','🦌'],['santa','🎅'],['angel','👼'],['candy','🍬']],
-  [['santa','🎅'],['angel','👼'],['candy','🍬'],['sleigh','🛷'],['candle','🕯️'],['turkey','🦃'],['carrot','🥕'],['cookie','🍪'],['mitten','🧤']],
-  [['sleigh','🛷'],['candle','🕯️'],['turkey','🦃'],['cookie','🍪'],['mitten','🧤'],['snowman','⛄'],['present','🎁'],['reindeer','🦌'],['stocking','🧦']]
-];
-var XSENT={
-  elf:'The elf helps Santa make the toys.',toy:'Santa left a toy under the tree.',ice:'The pond is covered in ice.',pie:'We ate a warm mince pie.',
-  bow:'The present has a red bow on top.',nut:'The squirrel hid a nut in the snow.',star:'We put a star on top of the tree.',bell:'The sleigh bell rings in the night.',
-  gift:'I made a gift for my mum.',snow:'The snow fell on Christmas Eve.',tree:'We put lights on the Christmas tree.',sock:'I hung my sock by the fire.',
-  deer:'The deer pulls the sleigh across the sky.',milk:'We left milk out for Santa.',santa:'Santa comes down the chimney.',angel:'The angel sits at the top of the tree.',
-  candy:'A candy cane has red and white stripes.',sleigh:'Santa rides in a sleigh full of toys.',candle:'The candle glows in the window.',turkey:'We eat turkey for Christmas dinner.',
-  carrot:'We left a carrot for the reindeer.',cookie:'Santa ate the cookie we left for him.',mitten:'I lost one mitten in the snow.',snowman:'We built a snowman with a carrot nose.',
-  present:'I wrapped a present for my friend.',reindeer:'A reindeer has big antlers.',stocking:'My stocking was full on Christmas morning.'
-};
-var xwordsGame={id:'xwords',name:'Christmas words',c:'red',
-  rounds:function(){return 5;},
-  play:function(level,stage,done){
-    var g=G;if(!g.xw)g.xw=shuffle(XW[level]);
-    var w=g.xw[g.i%g.xw.length],word=w[0],n=word.length,extra=[0,0,0,1,2,3][level];
-    if(XSENT[word])SENT[word]=XSENT[word];
-    spellQ(stage,w,extra,done);
-    /* long words: shrink the boxes so they always fit across a phone */
-    var W=Math.min(stage.clientWidth||window.innerWidth,window.innerWidth)-28,m=n+extra,per=m>6?Math.ceil(m/2):m;
-    stage.classList.toggle('xw',n>4);
-    var cap=Math.min(104,window.innerHeight*(m>6?.145:.17));
-    stage.style.setProperty('--lt',Math.floor(Math.max(30,Math.min(cap,(W-(n-1)*8)/n)))+'px');
-    stage.style.setProperty('--lt2',Math.floor(Math.max(44,Math.min(cap,(W-(per-1)*10)/per)))+'px');
-  }
-};
+function homeCats(){return HOMECATS;}
 
-/* ---------- Trim the tree: follow the elves' list ---------- */
-function baubleSvg(col){return '<svg viewBox="0 0 40 46"><rect x="16" y="1" width="8" height="7" rx="2" fill="#c9a23a"/><circle cx="20" cy="26" r="18" fill="'+col+'"/><ellipse cx="13" cy="19" rx="4" ry="6" fill="#fff" opacity=".45"/></svg>';}
-var XDEC=[
-  {id:'red',one:'red bauble',many:'red baubles',html:baubleSvg('#e5483d')},
-  {id:'blue',one:'blue bauble',many:'blue baubles',html:baubleSvg('#3f86d4')},
-  {id:'gold',one:'gold bauble',many:'gold baubles',html:baubleSvg('#f3c43b')},
-  {id:'star',one:'star',many:'stars',html:'⭐'},
-  {id:'bell',one:'bell',many:'bells',html:'🔔'},
-  {id:'bow',one:'bow',many:'bows',html:'🎀'},
-  {id:'sweet',one:'sweet',many:'sweets',html:'🍬'}
-];
-var XSPOTS=[[50,27],[42,39],[58,39],[35,51],[50,51],[65,51],[31,63],[44,63],[56,63],[69,63],[23,77],[36.5,77],[50,77],[63.5,77],[77,77]];
-var XTREE='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><rect x="44" y="86" width="12" height="12" rx="2" fill="#7a4a2a"/>'+
-  '<polygon points="50,40 6,90 94,90" fill="#1f7a45"/><polygon points="50,22 18,64 82,64" fill="#26904f"/><polygon points="50,7 29,38 71,38" fill="#2fa65b"/>'+
-  '<path d="M29 38 q5 5 10 0 q5 5 11 0 q5 5 10 0 q5 5 11 0 l-4 -6 h-34z" fill="#fff" opacity=".85"/><path d="M18 64 q6 6 13 0 q6 6 13 0 q6 6 12 0 q6 6 13 0 q6 6 13 0 l-4 -6 h-56z" fill="#fff" opacity=".85"/>'+
-  '<polygon class="xtop" points="50,0 52.6,6 59,6.4 54,10.4 55.8,16.6 50,13 44.2,16.6 46,10.4 41,6.4 47.4,6"/></svg>';
-function joinAnd(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
-var xtreeGame={id:'xtree',name:'Trim the tree',c:'forest',
-  rounds:function(){return 3;},
-  play:function(level,stage,done){
-    var g=G,kinds=[0,1,2,2,3,3][level],maxEach=[0,4,4,5,5,6][level],trayN=[0,2,3,4,5,6][level];
-    var tray=sample(XDEC,trayN),want={},order=tray.slice(0,kinds),total=0;
-    order.forEach(function(d){var n;do{n=between(1,maxEach);}while(total+n>13);want[d.id]=n;total+=n;});
-    function phrase(d,n){return n+' '+(n===1?d.one:d.many);}
-    var listText='Put '+joinAnd(order.map(function(d){return phrase(d,want[d.id]);}))+' on the tree.';
-    setPrompt(listText);
-    stage.classList.add('top','xtst');
-    var card=h('div',{class:'xlist'},order.map(function(d){return h('span',{class:'xchip'},[h('b',{text:String(want[d.id])}),h('span',{class:'xi',html:d.html})]);}));
-    var box=h('div',{class:'xtreebox',html:XTREE}),msg=note('');
-    var spots=shuffle(XSPOTS.map(function(s,i){return i;})),placed=[],locked=false;
-    function count(id){return placed.filter(function(p){return p.d.id===id;}).length;}
-    function add(d){
-      if(locked||G!==g)return;
-      if(!spots.length){buzz();msg.textContent='The tree is full. Tap a decoration to take it off.';return;}
-      var si=spots.shift(),sp=XSPOTS[si];
-      var el=h('button',{class:'xdec',type:'button','aria-label':'Take off the '+d.one,html:d.html,style:'left:'+sp[0]+'%;top:'+sp[1]+'%'});
-      var p={d:d,el:el,si:si};placed.push(p);
-      el.addEventListener('click',function(){
-        if(locked||G!==g)return;
-        placed.splice(placed.indexOf(p),1);spots.push(si);box.removeChild(el);sfx('soft');msg.textContent='';
-      });
-      box.appendChild(el);ping(Math.min(7,(placed.length-1)%8));msg.textContent='';
-    }
-    var trayEl=h('div',{class:'xtray'});
-    tray.forEach(function(d){
-      var b=h('button',{class:'block xtool',type:'button','aria-label':'Add a '+d.one,html:d.html});
-      b.addEventListener('click',function(){add(d);});
-      trayEl.appendChild(b);
-    });
-    var go=h('button',{class:'block go xdone',type:'button',text:'Done ✓'});
-    go.addEventListener('click',function(){
-      if(locked||G!==g)return;
-      var bad='';
-      order.forEach(function(d){
-        if(bad)return;var have=count(d.id),n=want[d.id];
-        if(have>n)bad='Too many '+d.many+'. The list says '+n+'. Tap one to take it off.';
-        else if(have<n)bad=(have?'You need more '+d.many:'Add the '+d.many)+'. The list says '+n+'.';
-      });
-      if(!bad)tray.forEach(function(d){if(!bad&&!want[d.id]&&count(d.id))bad=d.many.charAt(0).toUpperCase()+d.many.slice(1)+' are not on the list. Tap them to take them off.';});
-      if(bad){g.mistakes++;buzz();msg.textContent=bad;say(bad,true);if(peekB&&card.classList.contains('gone'))showList();return;}
-      locked=true;box.classList.add('lit');sfx('good');
-      var nums=order.map(function(d){return want[d.id];});
-      var fact=nums.length>1?nums.join(' + ')+' = '+total:'You counted '+phrase(order[0],total)+'.';
-      addFact(fact);
-      var line=nums.length>1?joinAnd(order.map(function(d){return phrase(d,want[d.id]);}))+' make '+total+' decorations.':'You counted '+phrase(order[0],total)+'.';
-      msg.textContent=line;say('Lovely! '+line);
-      done(Math.min(6000,2200+line.length*55));
-    });
-    /* Expert: the list hides, so she has to remember it */
-    var peekB=null;
-    function showList(){card.classList.remove('gone');if(peekB)peekB.style.display='none';setTimeout(function(){if(G===g&&!locked)hideList();},5000);}
-    function hideList(){card.classList.add('gone');if(peekB)peekB.style.display='';}
-    if(level>=5){
-      peekB=h('button',{class:'block go alt xpeek',type:'button',text:'👀 Look at the list'});peekB.style.display='none';
-      peekB.addEventListener('click',showList);
-      setTimeout(function(){if(G===g&&!locked){hideList();promptEl.textContent='Can you remember the list?';}},7000);
-    }
-    var side=h('div',{class:'xside'},[card,peekB,msg,trayEl,h('div',{class:'xact'},[go])]);
-    var wrap=h('div',{class:'xtw'},[box,side]);
-    stage.appendChild(wrap);
-    function fit(){
-      if(G!==g){window.removeEventListener('resize',fit);return;}
-      var W=stage.clientWidth-24,H=window.innerHeight-Math.max(60,stage.getBoundingClientRect().top)-20,land=W>H*1.25;
-      wrap.classList.toggle('land',land);
-      var sideH=land?0:side.offsetHeight+12,sz=Math.floor(Math.max(150,land?Math.min(H,W*.5):Math.min(W,H-sideH)));
-      box.style.width=box.style.height=sz+'px';box.style.setProperty('--ds',Math.round(sz*.115)+'px');
-    }
-    fit();setTimeout(fit,60);window.addEventListener('resize',fit);
-    if(AUTO)setTimeout(function(){order.forEach(function(d){for(var i=0;i<want[d.id];i++)add(d);});setTimeout(function(){go.click();},500);},900);
+/* ================= Christmas jigsaw (December only) ================= */
+function jxTree(x,y,s,deco){
+  var o='<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-9" y="-8" width="18" height="26" fill="#7a4a2a"/>'+
+    '<polygon points="0,-98 -82,-6 82,-6" fill="#1f7a45"/><polygon points="0,-140 -62,-54 62,-54" fill="#26904f"/><polygon points="0,-176 -42,-102 42,-102" fill="#2fa65b"/>'+
+    '<path d="M-62 -54 q10 9 20 0 q11 9 21 0 q11 9 21 0 q10 9 21 0 q10 9 21 0 l-8 -9 h-88z" fill="#fff" opacity=".9"/><path d="M-42 -102 q11 8 21 0 q10 8 21 0 q10 8 21 0 q10 8 21 0 l-7 -8 h-70z" fill="#fff" opacity=".9"/>';
+  if(deco){
+    [[-34,-26,'#e5483d'],[30,-22,'#f3c43b'],[-4,-34,'#4c97e6'],[52,-18,'#e5483d'],[-58,-18,'#f3c43b'],[-22,-74,'#f3c43b'],[24,-70,'#e5483d'],[0,-118,'#4c97e6']].forEach(function(b){o+='<circle cx="'+b[0]+'" cy="'+b[1]+'" r="8" fill="'+b[2]+'"/><circle cx="'+(b[0]-2.5)+'" cy="'+(b[1]-2.5)+'" r="2.4" fill="#fff" opacity=".6"/>';});
+    o+='<polygon points="0,-200 6,-184 23,-183 10,-172 14,-155 0,-165 -14,-155 -10,-172 -23,-183 -6,-184" fill="#ffd94a"/>';
   }
+  return o+'</g>';
+}
+function jxSnowman(x,y,s){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-26 -100 l-40 -22 M26 -100 l40 -22 M-58 -118 l-6 -14 M58 -118 l6 -14" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/>'+
+    '<circle cy="-42" r="44" fill="#fff" stroke="#cfd8ea" stroke-width="3"/><circle cy="-104" r="32" fill="#fff" stroke="#cfd8ea" stroke-width="3"/><circle cy="-152" r="24" fill="#fff" stroke="#cfd8ea" stroke-width="3"/>'+
+    '<circle cx="-8" cy="-158" r="3.2" fill="#1f2a44"/><circle cx="8" cy="-158" r="3.2" fill="#1f2a44"/><polygon points="0,-152 26,-147 0,-144" fill="#f0893c"/><path d="M-9 -140 q9 6 18 0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<circle cy="-112" r="3.6" fill="#1f2a44"/><circle cy="-96" r="3.6" fill="#1f2a44"/><circle cy="-50" r="3.6" fill="#1f2a44"/>'+
+    '<path d="M-24 -134 q24 12 48 0 l2 10 q-26 12 -52 0z" fill="#e5483d"/><rect x="12" y="-128" width="12" height="34" rx="3" fill="#e5483d"/>'+
+    '<rect x="-26" y="-178" width="52" height="7" rx="2" fill="#2b2f3a"/><rect x="-16" y="-208" width="32" height="32" fill="#2b2f3a"/><rect x="-16" y="-186" width="32" height="6" fill="#e5483d"/></g>';
+}
+function jxHouse(x,y,s,col){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="24" y="-104" width="16" height="30" fill="#7b4a3a"/><rect x="21" y="-108" width="22" height="7" rx="2" fill="#fff"/>'+
+    '<rect x="-50" y="-60" width="100" height="60" fill="'+col+'"/><polygon points="-62,-58 0,-106 62,-58" fill="#5a3340"/><path d="M-60 -60 L0 -106 L60 -60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<rect x="-11" y="-36" width="22" height="36" rx="2" fill="#7a4a2a"/><circle cx="6" cy="-17" r="2" fill="#f3c43b"/><circle cy="-44" r="7" fill="none" stroke="#2fa65b" stroke-width="4"/><circle cx="0" cy="-37" r="2" fill="#e5483d"/>'+
+    '<rect x="-42" y="-46" width="22" height="20" fill="#ffe27a" stroke="#fff" stroke-width="2"/><rect x="20" y="-46" width="22" height="20" fill="#ffe27a" stroke="#fff" stroke-width="2"/></g>';
+}
+function jxPresent(x,y,s,col,rib){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-24" y="-32" width="48" height="32" fill="'+col+'"/><rect x="-5" y="-32" width="10" height="32" fill="'+rib+'"/><rect x="-24" y="-20" width="48" height="8" fill="'+rib+'"/>'+
+    '<ellipse cx="-9" cy="-37" rx="9" ry="6" fill="'+rib+'"/><ellipse cx="9" cy="-37" rx="9" ry="6" fill="'+rib+'"/><circle cy="-35" r="4" fill="'+rib+'"/></g>';
+}
+function jxStocking(x,y,col){
+  return '<g transform="translate('+x+' '+y+')"><path d="M-9 0 h18 v30 q0 4 4 6 l12 5 q7 4 3 11 q-3 5 -10 4 h-20 q-7 -1 -7 -9z" fill="'+col+'"/><rect x="-12" y="-4" width="24" height="12" rx="3" fill="#fff"/></g>';
+}
+function jxFlakes(n,seed,y1){
+  var o='';for(var i=0;i<n;i++)o+='<circle cx="'+((i*71+seed*37)%400)+'" cy="'+((i*113+seed*19)%(y1||260))+'" r="'+(2+(i%3))+'" fill="#fff" opacity=".85"/>';return o;
+}
+function jxStars(n,seed){
+  var o='';for(var i=0;i<n;i++)o+='<circle cx="'+((i*89+seed*23)%400)+'" cy="'+((i*47+seed*31)%190)+'" r="'+(1.2+(i%3)*.5)+'" fill="#fff8d0"/>';return o;
+}
+var JIGPICS={
+  tree:function(){return '<rect width="400" height="400" fill="#1d2b55"/>'+jxStars(14,1)+'<circle cx="330" cy="70" r="34" fill="#fdf3c8"/><ellipse cx="200" cy="420" rx="330" ry="110" fill="#eef4ff"/>'+jxTree(200,330,1.42,1)+jxPresent(92,362,1.25,'#e5483d','#ffd94a')+jxPresent(312,366,1.1,'#4c97e6','#fff');},
+  snowman:function(){return '<rect width="400" height="400" fill="#8fd0f5"/><circle cx="62" cy="62" r="36" fill="#ffe27a"/><path d="M0 300 Q110 250 220 290 T400 270 V400 H0Z" fill="#fff"/><path d="M0 330 Q150 300 400 330 V400 H0Z" fill="#e6efff"/>'+jxTree(326,318,.7,0)+jxSnowman(176,362,1.42)+jxFlakes(12,3,240);},
+  santa:function(){
+    var o='<rect width="400" height="400" fill="#2f8f5b"/>';
+    for(var i=-400;i<400;i+=80)o+='<path d="M'+i+' 400 l400 -400 h34 l-400 400z" fill="#fff" opacity=".08"/>';
+    o+='<path d="M96 250 q-30 120 104 132 q134 -12 104 -132z" fill="#fff"/><path d="M92 250 q14 40 44 26 q12 44 64 40 q52 4 64 -40 q30 14 44 -26" fill="#eef2fa"/>'+
+       '<circle cx="200" cy="212" r="78" fill="#f6c9a8"/><circle cx="150" cy="226" r="15" fill="#f2a59a" opacity=".7"/><circle cx="250" cy="226" r="15" fill="#f2a59a" opacity=".7"/>'+
+       '<circle cx="172" cy="198" r="8" fill="#1f2a44"/><circle cx="228" cy="198" r="8" fill="#1f2a44"/><circle cx="175" cy="195" r="2.6" fill="#fff"/><circle cx="231" cy="195" r="2.6" fill="#fff"/>'+
+       '<ellipse cx="170" cy="254" rx="36" ry="17" fill="#fff"/><ellipse cx="230" cy="254" rx="36" ry="17" fill="#fff"/><circle cx="200" cy="232" r="15" fill="#e58a7a"/><path d="M184 272 q16 14 32 0" fill="#c8372d"/>'+
+       '<path d="M112 160 Q150 26 262 60 Q330 82 344 168 L300 160 Q270 110 218 132z" fill="#d23c32"/><path d="M112 160 Q150 26 262 60" fill="none" stroke="#b02a23" stroke-width="4"/>'+
+       '<rect x="100" y="134" width="200" height="40" rx="20" fill="#fff"/><circle cx="342" cy="176" r="24" fill="#fff"/>';
+    [[38,42],[362,330],[40,350]].forEach(function(p){o+='<g transform="translate('+p[0]+' '+p[1]+')"><ellipse cx="-14" cy="6" rx="20" ry="9" fill="#1f7a45" transform="rotate(-28)"/><ellipse cx="14" cy="6" rx="20" ry="9" fill="#26904f" transform="rotate(28)"/><circle cx="-5" cy="-4" r="6" fill="#e5483d"/><circle cx="6" cy="-3" r="6" fill="#e5483d"/><circle cy="-11" r="6" fill="#e5483d"/></g>';});
+    return o;},
+  cottage:function(){return '<rect width="400" height="400" fill="#1d2b55"/>'+jxStars(22,5)+'<circle cx="320" cy="64" r="32" fill="#fdf3c8"/><circle cx="308" cy="56" r="7" fill="#ece0ac"/><path d="M0 300 Q120 262 240 292 T400 280 V400 H0Z" fill="#eef4ff"/>'+
+    '<circle cx="232" cy="118" r="11" fill="#cfd6e6" opacity=".8"/><circle cx="246" cy="92" r="14" fill="#cfd6e6" opacity=".7"/><circle cx="266" cy="62" r="17" fill="#cfd6e6" opacity=".55"/>'+
+    jxTree(60,330,.74,0)+jxHouse(186,322,1.7,'#c75146')+jxTree(338,338,1.02,1)+jxSnowman(292,376,.42)+
+    '<path d="M0 352 h96 M0 366 h96 M14 342 v34 M44 342 v34 M74 342 v34" stroke="#8a5a3c" stroke-width="5" fill="none"/><path d="M168 322 q10 40 -30 78 h70 q-30 -40 6 -78z" fill="#d9e4f7"/>'+jxFlakes(16,7,250);},
+  fireside:function(){
+    var o='<rect width="400" height="330" fill="#e9cfa6"/>';
+    for(var i=0;i<400;i+=40)o+='<rect x="'+i+'" width="20" height="330" fill="#e2c292"/>';
+    o+='<rect y="322" width="400" height="78" fill="#8a5a3c"/><rect y="318" width="400" height="8" fill="#6b4329"/>'+
+       '<rect x="16" y="34" width="74" height="92" fill="#1d2b55" stroke="#fff" stroke-width="6"/><circle cx="66" cy="62" r="13" fill="#fdf3c8"/><path d="M53 34 v92 M16 80 h74" stroke="#fff" stroke-width="4"/><circle cx="30" cy="54" r="2" fill="#fff"/><circle cx="40" cy="104" r="2.4" fill="#fff"/><circle cx="76" cy="100" r="2" fill="#fff"/>'+
+       '<rect x="96" y="176" width="208" height="150" fill="#b5523b"/>';
+    for(var r=0;r<7;r++)for(var c=0;c<6;c++)o+='<rect x="'+(96+c*36+(r%2?-18:0))+'" y="'+(178+r*21)+'" width="33" height="18" fill="#c4634a"/>';
+    o+='<rect x="96" y="176" width="208" height="150" fill="none" stroke="#b5523b" stroke-width="4"/><rect x="88" y="176" width="8" height="150" fill="#e9cfa6"/><rect x="304" y="176" width="14" height="150" fill="#e9cfa6"/>'+
+       '<path d="M138 326 v-70 q62 -44 124 0 v70z" fill="#2b1d1a"/><path d="M160 322 l80 -10 M164 310 l72 12" stroke="#7a4a2a" stroke-width="10" stroke-linecap="round"/>'+
+       '<path d="M200 252 q-34 34 -18 62 q-22 -10 -14 -34 q-22 26 4 46 h60 q22 -20 6 -44 q2 18 -12 26 q16 -26 -26 -56z" fill="#f0893c"/><path d="M202 280 q-18 20 -8 40 h24 q10 -18 -16 -40z" fill="#ffd94a"/>'+
+       '<rect x="78" y="158" width="244" height="20" rx="4" fill="#7a4a2a"/>'+
+       '<path d="M84 150 q30 22 58 0 q30 22 58 0 q30 22 58 0 q30 22 58 0" fill="none" stroke="#26904f" stroke-width="10" stroke-linecap="round"/>';
+    [98,142,200,258,302].forEach(function(x,i){o+='<circle cx="'+x+'" cy="'+(i%2?166:152)+'" r="5" fill="'+(i%2?'#ffd94a':'#e5483d')+'"/>';});
+    o+=jxStocking(128,180,'#e5483d')+jxStocking(200,180,'#2f8f5b')+jxStocking(272,180,'#4c97e6')+
+       '<circle cx="200" cy="92" r="34" fill="#fff" stroke="#7a4a2a" stroke-width="7"/><path d="M200 92 v-20 M200 92 l14 8" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="92" r="3" fill="#1f2a44"/>'+
+       '<ellipse cx="200" cy="372" rx="150" ry="20" fill="#c8372d"/><ellipse cx="200" cy="372" rx="112" ry="12" fill="none" stroke="#ffd94a" stroke-width="3"/>'+
+       jxTree(356,330,.9,1)+jxPresent(40,340,1.2,'#4c97e6','#ffd94a')+jxPresent(70,372,1,'#e5483d','#fff')+jxPresent(22,384,.8,'#2f8f5b','#e5483d');
+    return o;},
+  village:function(){
+    var o='<rect width="400" height="400" fill="#101a40"/>'+jxStars(30,9)+'<circle cx="300" cy="82" r="46" fill="#fdf3c8"/>'+
+      '<g fill="#2b1d1a" stroke="#2b1d1a"><path d="M232 96 h34 q8 0 8 -10 v-6 h-20 v8 h-22z"/><path d="M228 104 h50 q8 -2 8 -10" fill="none" stroke-width="3"/><ellipse cx="318" cy="84" rx="13" ry="6"/><ellipse cx="350" cy="74" rx="13" ry="6"/><circle cx="332" cy="76" r="5"/><circle cx="364" cy="66" r="5"/>'+
+      '<path d="M310 88 l-4 12 M324 88 l4 12 M342 78 l-4 12 M356 78 l4 12 M334 72 l-3 -9 M336 72 l4 -8 M366 62 l-3 -9 M368 62 l4 -8 M274 90 l32 -6 M306 84 l32 -10" fill="none" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="369" cy="67" r="2.6" fill="#e5483d"/>'+
+      '<path d="M0 250 Q90 200 190 240 T400 222 V400 H0Z" fill="#c9d8f2"/><path d="M0 300 Q130 268 260 296 T400 286 V400 H0Z" fill="#eef4ff"/>'+
+      jxTree(30,262,.42,0)+jxTree(388,250,.5,0)+jxTree(214,252,.36,0)+
+      '<rect x="150" y="150" width="34" height="96" fill="#b9a58c"/><polygon points="144,152 167,96 190,152" fill="#5a3340"/><path d="M146 152 L167 98 L188 152" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="167" cy="176" r="9" fill="#ffe27a" stroke="#fff" stroke-width="2"/><rect x="160" y="216" width="14" height="30" rx="7" fill="#7a4a2a"/>'+
+      jxHouse(92,262,.66,'#3f86d4')+jxHouse(252,262,.6,'#e0863c')+jxHouse(330,270,.7,'#8a63d2')+
+      jxHouse(64,346,1,'#c75146')+jxHouse(302,352,1.05,'#3ea567')+jxTree(182,372,.74,1)+jxSnowman(226,384,.34)+
+      '<rect x="130" y="286" width="5" height="66" fill="#2b2f3a"/><circle cx="132" cy="282" r="9" fill="#ffe27a"/><circle cx="132" cy="282" r="16" fill="#ffe27a" opacity=".25"/>'+jxTree(380,392,.6,0)+jxFlakes(18,11,230);
+    return o;}
 };
-
-/* ---------- Santa's delivery (real time): find the right house number ---------- */
-var XHOUSE=['#c75146','#3f86d4','#8a63d2','#3ea567','#e0863c','#d4587f','#2a8fa8'];
-var xsleighGame={id:'xsleigh',name:'Santa’s delivery',c:'indigo',
+var JIGLEVEL=[0,{c:2,r:2,pics:['tree','snowman'],ghost:.3},{c:3,r:2,pics:['snowman','santa'],ghost:.26},{c:3,r:3,pics:['santa','cottage'],ghost:.2},{c:4,r:3,pics:['cottage','fireside'],ghost:.12},{c:4,r:4,pics:['fireside','village'],ghost:0}];
+var jigUid=0;
+var jigsawGame={id:'jigsaw',name:'Christmas jigsaw',c:'red',
   rounds:function(){return 1;},
   play:function(level,stage,done){
-    var g=G,DUR=45000,maxN=[0,5,10,20,10,20][level],sums=level>=4,speedK=[0,.13,.17,.22,.26,.31][level],cost=level>=3?1:0;
-    S.bestX=S.bestX||{};
-    var best=S.bestX[level]||0,score=0,running=false,endAt=0,tick=null,found=[],wrongN=0;
-    var target=0,label='',spoken='';
-    function newTarget(first){
-      var n;do{n=between(sums?2:1,maxN);}while(n===target);
-      target=n;
-      if(sums){var a=between(1,n-1);label=a+' + '+(n-a);spoken=a+' plus '+(n-a);g.sum=label+' = '+n;}
-      else{label=String(n);spoken='number '+n;g.sum='';}
-      chipTxt.textContent=label;tgt.classList.remove('swap');void tgt.offsetWidth;tgt.classList.add('swap');
-      promptEl.textContent=sums?'Which house is '+label+'?':'Deliver to number '+label+'!';
-      lastSpoken=sums?'Find the house for '+spoken:'Deliver to '+spoken;
-      if(!first)say(lastSpoken);
-      since=0;
+    var g=G,cfg=JIGLEVEL[level],C=cfg.c,R=cfg.r,N=C*R,P=S.prog||(S.prog={}),kq=P.jig=(P.jig||0)+1;save();
+    var picName=cfg.pics[kq%cfg.pics.length],uid='jig'+(++jigUid),turnOn=level>=2;
+    var w=400/C,hh=400/R,K=Math.min(w,hh)*.2,MG=K*1.15;
+    setPrompt(turnOn?'Drag each piece into the picture. Tap a piece to turn it.':'Drag each piece into the picture.');
+    stage.classList.add('top','jigst');
+    /* which way each tab points */
+    var vs=[],hs=[],r,c;
+    for(r=0;r<R;r++){vs.push([]);hs.push([]);for(c=0;c<C;c++){vs[r].push(Math.random()<.5?1:-1);hs[r].push(Math.random()<.5?1:-1);}}
+    function edge(ax,ay,bx,by,s){
+      if(!s)return 'L'+bx+' '+by;
+      var L=Math.hypot(bx-ax,by-ay),tx=(bx-ax)/L,ty=(by-ay)/L,nx=ty,ny=-tx,m=L/2;
+      function pt(u,v){return (ax+tx*u+nx*v*s).toFixed(1)+' '+(ay+ty*u+ny*v*s).toFixed(1);}
+      return 'L'+pt(m-.38*K,0)+'C'+pt(m-.22*K,.1*K)+' '+pt(m-.9*K,.95*K)+' '+pt(m,K)+'C'+pt(m+.9*K,.95*K)+' '+pt(m+.22*K,.1*K)+' '+pt(m+.38*K,0)+'L'+bx+' '+by;
     }
-    stage.classList.add('top','balst');
-    var sc=h('span',{class:'msc',text:'0'}),bar=h('i'),bestEl=h('span',{class:'mbest',text:best?'Best '+best:'No best yet'});
-    var chipTxt=h('span',{text:''}),tgt=h('span',{class:'btarget xtarget'},[h('span',{class:'xhome','aria-hidden':'true',text:'🏠'}),chipTxt]);
-    var hud=h('div',{class:'mhud'},[sc,tgt,h('div',{class:'tbar'},[bar]),bestEl]);
-    var arena=h('div',{class:'arena night'}),cv=h('canvas',{'aria-label':'Santa flies over the houses. Tap to drop a present on the right house.'});
-    var go=h('button',{class:'block go',type:'button',text:'Start'});
-    arena.appendChild(cv);arena.appendChild(go);
-    stage.appendChild(hud);stage.appendChild(arena);
-    var ctx=cv.getContext('2d'),W=0,H=0,hw=120,hh=100,gapW=18,groundY=0,sx=0,sy=0,houses=[],gift=null,puffs=[],texts=[],flakes=[],stars=[],last=0,t=0,since=0,cool=0,lastN=0;
-    var FALL=.42;
-    newTarget(true);say(lastSpoken);
-    function layout(){
-      var dpr=Math.min(window.devicePixelRatio||1,2),oW=W;
-      W=arena.clientWidth;H=arena.clientHeight;if(W<10||H<10)return;
-      cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      hw=Math.max(96,Math.min(W*.38,H*.42,230));hh=hw*.72;gapW=hw*.16;groundY=H*.9;sx=W*.5;sy=Math.max(46,H*.17,groundY-hh-hw*2.3);
-      if(oW&&oW!==W)houses.forEach(function(o){o.x*=W/oW;});
-      if(!stars.length)for(var i=0;i<26;i++)stars.push([(i*97%100)/100,(i*53%60)/100,1+(i%3)*.5]);
-      if(!flakes.length)for(var j=0;j<22;j++)flakes.push({x:Math.random(),y:Math.random(),v:.05+Math.random()*.06,r:1.5+Math.random()*2});
-      if(!houses.length){var x=W*.08;while(x<W+hw){houses.push(mk(x));x+=hw+gapW;}}
+    function piecePath(r,c){
+      var x0=c*w,y0=r*hh,x1=x0+w,y1=y0+hh;
+      return 'M'+x0+' '+y0+edge(x0,y0,x1,y0,r?-hs[r-1][c]:0)+edge(x1,y0,x1,y1,c<C-1?vs[r][c]:0)+edge(x1,y1,x0,y1,r<R-1?hs[r][c]:0)+edge(x0,y1,x0,y0,c?-vs[r][c-1]:0)+'Z';
     }
-    function mk(x){
-      var n;
-      if(since>=2||Math.random()<.34){n=target;since=0;}
-      else{do{n=between(1,maxN);}while(n===target||n===lastN);since++;}
-      lastN=n;
-      return {x:x,n:n,col:XHOUSE[Math.floor(Math.random()*XHOUSE.length)],ok:0,bad:0};
+    var jig=h('div',{class:'jig'}),tray=h('div',{class:'jtray'}),board=h('div',{class:'jboard'}),msg=h('p',{class:'note jmsg'});
+    var outlines='';
+    for(r=0;r<R;r++)for(c=0;c<C;c++)outlines+='<path d="'+piecePath(r,c)+'"/>';
+    jig.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="'+uid+'">'+JIGPICS[picName]()+'</g></defs></svg>');
+    board.innerHTML='<svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0b1230" opacity=".5"/><use href="#'+uid+'" class="jghost" opacity="'+cfg.ghost+'"/><g class="jlines" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5">'+outlines+'</g><use href="#'+uid+'" class="jfull"/></svg>';
+    jig.appendChild(tray);jig.appendChild(board);jig.appendChild(msg);stage.appendChild(jig);
+    var pieces=[],placed=0,turns=0,lay={sc:1,bx:0,by:0},order=shuffle(Array.apply(null,{length:N}).map(function(_,i){return i;}));
+    for(r=0;r<R;r++)for(c=0;c<C;c++)(function(r,c){
+      var i=r*C+c,d=piecePath(r,c),el=h('div',{class:'jp'});
+      el.innerHTML='<svg viewBox="'+(c*w-MG)+' '+(r*hh-MG)+' '+(w+2*MG)+' '+(hh+2*MG)+'"><clipPath id="'+uid+'c'+i+'"><path d="'+d+'"/></clipPath><g clip-path="url(#'+uid+'c'+i+')"><use href="#'+uid+'"/></g><path class="ol" d="'+d+'" fill="none" stroke="#0b1230" stroke-opacity=".55" stroke-width="5"/><path class="ol" d="'+d+'" fill="none" stroke="#fff" stroke-width="2"/><path class="hit" d="'+d+'" fill="#000" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="'+(K*1.2)+'"/></svg>';
+      var p={i:i,r:r,c:c,el:el,rot:turnOn?rnd(4):0,ang:0,done:false,slot:order.indexOf(i),x:0,y:0,k:1};
+      if(turnOn&&N<=4&&p.rot===0&&i===0)p.rot=1;
+      p.ang=p.rot*90;
+      pieces.push(p);jig.appendChild(el);
+      el.addEventListener('pointerdown',function(e){grab(p,e);});
+    })(r,c);
+    function show(p){p.el.style.left=p.x+'px';p.el.style.top=p.y+'px';p.el.style.transform='translate(-50%,-50%) rotate('+p.ang+'deg) scale('+p.k+')';}
+    function home2(p){var s=lay.slots[p.slot];p.x=s[0];p.y=s[1];p.k=lay.ks;}
+    function cellXY(p){return [lay.bx+(p.c+.5)*w*lay.sc,lay.by+(p.r+.5)*hh*lay.sc];}
+    function fit(){
+      if(G!==g){window.removeEventListener('resize',fit);return;}
+      var W=stage.clientWidth-16,H=window.innerHeight-Math.max(60,stage.getBoundingClientRect().top)-16,land=W>H*1.15,B,tx,ty,tw,th;
+      jig.style.width=W+'px';jig.style.height=H+'px';
+      if(land){B=Math.floor(Math.min(H,W*.56));lay.bx=0;lay.by=(H-B)/2;tx=B+14;ty=0;tw=W-B-14;th=H;}
+      else{B=Math.floor(Math.min(W,H*.56));lay.bx=(W-B)/2;lay.by=0;tx=0;ty=B+14;tw=W;th=H-B-14;}
+      lay.sc=B/400;lay.B=B;
+      board.style.left=lay.bx+'px';board.style.top=lay.by+'px';board.style.width=board.style.height=B+'px';
+      tray.style.left=tx+'px';tray.style.top=ty+'px';tray.style.width=tw+'px';tray.style.height=th+'px';
+      msg.style.left=tx+'px';msg.style.width=tw+'px';msg.style.top=(ty+th-26)+'px';
+      /* the tray: one tidy place for each piece, as big as will fit */
+      var best=1,bs=0,cc,rr;
+      for(cc=1;cc<=N;cc++){rr=Math.ceil(N/cc);var sz=Math.min(tw/cc,(th-6)/rr);if(sz>bs){bs=sz;best=cc;}}
+      rr=Math.ceil(N/best);var big=Math.max(w,hh)*lay.sc*1.28;
+      lay.ks=Math.min(1,bs*.94/big);lay.slots=[];
+      for(var q=0;q<N;q++)lay.slots.push([tx+(tw/best)*((q%best)+.5),ty+((th-6)/rr)*(Math.floor(q/best)+.5)]);
+      pieces.forEach(function(p){
+        p.el.style.width=(w+2*MG)*lay.sc+'px';p.el.style.height=(hh+2*MG)*lay.sc+'px';
+        if(p.done){var xy=cellXY(p);p.x=xy[0];p.y=xy[1];p.k=1;}else home2(p);
+        p.el.classList.remove('glide');show(p);
+      });
     }
-    function onResize(){if(G!==g){window.removeEventListener('resize',onResize);return;}layout();}
-    window.addEventListener('resize',onResize);
-    function drop(){
-      if(!running||gift||cool>0)return;
-      gift={x:sx,y:sy+hw*.12,t:0};sfx('tick');
+    var drag=null;
+    function grab(p,e){
+      e.preventDefault();
+      if(G!==g||p.done||drag||placed===N)return;
+      var jr=jig.getBoundingClientRect();
+      drag={p:p,id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:p.x-(e.clientX-jr.left),oy:p.y-(e.clientY-jr.top),moved:false,t:Date.now()};
+      try{p.el.setPointerCapture(e.pointerId);}catch(x){}
+      p.el.addEventListener('pointermove',move);p.el.addEventListener('pointerup',drop);p.el.addEventListener('pointercancel',drop);
     }
-    cv.addEventListener('pointerdown',function(e){e.preventDefault();drop();});
-    function key(e){if(G!==g){document.removeEventListener('keydown',key);return;}if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){drop();e.preventDefault();}}
-    document.addEventListener('keydown',key);
-    function land(){
-      var roofY=groundY-hh-hw*.22,o=null;
-      houses.forEach(function(q){if(sx>=q.x-gapW*.3&&sx<=q.x+hw+gapW*.3)o=q;});
-      if(!o){texts.push({x:sx,y:groundY-20,t:'Missed!',life:.9,c:'#cfe3ff'});sfx('soft');return;}
-      if(o.n===target&&!o.ok){
-        o.ok=1;score++;sc.textContent=String(score);ping(Math.min(7,score%8));
-        found.push(g.sum||String(o.n));
-        texts.push({x:o.x+hw/2,y:roofY,t:'+1',life:.9,c:'#fff'});
-        for(var k=0;k<10;k++){var a=Math.PI*2*k/10;puffs.push({x:o.x+hw/2,y:roofY,vx:Math.cos(a)*hw*.9,vy:Math.sin(a)*hw*.9-hw*.4,life:.6,c:['#f3c43b','#e5483d','#3ea567'][k%3]});}
-        newTarget();
-      }else if(!o.ok){
-        o.bad=1.2;wrongN++;g.mistakes++;score=Math.max(0,score-cost);sc.textContent=String(score);buzz();cool=.7;
-        texts.push({x:o.x+hw/2,y:roofY,t:'That is '+o.n,life:1.2,c:'#ff9c92'});
-      }
+    function move(e){
+      var d=drag;if(!d||e.pointerId!==d.id)return;
+      if(!d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>9){d.moved=true;d.p.k=1;d.p.el.classList.remove('glide');d.p.el.classList.add('drag');msg.textContent='';}
+      if(d.moved){var jr=jig.getBoundingClientRect();d.p.x=e.clientX-jr.left+d.ox*.4;d.p.y=e.clientY-jr.top+d.oy*.4-lay.B*.03;show(d.p);}
     }
-    function begin(){
-      if(running)return;
-      go.style.display='none';running=true;endAt=Date.now()+DUR;sfx('tick');
-      tick=setInterval(function(){
-        if(G!==g){clearInterval(tick);return;}
-        var left=Math.max(0,endAt-Date.now());
-        bar.style.setProperty('--t',String(left/DUR));
-        if(left<6000)bar.style.background='var(--red)';
-        if(left<=0)finish();
-      },100);
+    function drop(e){
+      var d=drag;if(!d||e.pointerId!==d.id)return;drag=null;
+      var p=d.p;p.el.removeEventListener('pointermove',move);p.el.removeEventListener('pointerup',drop);p.el.removeEventListener('pointercancel',drop);
+      p.el.classList.remove('drag');
+      if(!d.moved){if(e.type==='pointerup')turn(p);return;}
+      var xy=cellXY(p),near=Math.hypot(p.x-xy[0],p.y-xy[1])<Math.min(w,hh)*lay.sc*.62;
+      var onBoard=p.x>lay.bx&&p.x<lay.bx+lay.B&&p.y>lay.by&&p.y<lay.by+lay.B;
+      if(near&&p.rot===0)return place(p);
+      p.el.classList.add('glide');home2(p);show(p);
+      if(near){sfx('soft');say2('Nearly! Tap the piece to turn it round.');}
+      else if(onBoard){g.mistakes++;sfx('soft');say2('Not there. Try another place.');}
     }
-    go.addEventListener('click',begin);
+    var lastSay=0;
+    function say2(t){msg.textContent=t;if(Date.now()-lastSay>9000){lastSay=Date.now();say(t,true);}}
+    function turn(p){
+      if(!turnOn){p.el.classList.remove('wig');void p.el.offsetWidth;p.el.classList.add('wig');return;}
+      p.rot=(p.rot+1)%4;p.ang+=90;turns++;sfx('tick');p.el.classList.add('glide');show(p);
+    }
+    function place(p){
+      var xy=cellXY(p);p.done=true;p.x=xy[0];p.y=xy[1];p.k=1;p.ang=Math.round(p.ang/360)*360;
+      p.el.classList.add('glide','placed');show(p);placed++;ping(Math.min(7,placed%8));msg.textContent='';
+      if(placed===N)finish();
+    }
     function finish(){
-      running=false;clearInterval(tick);document.removeEventListener('keydown',key);
-      g.score=score;g.found=found;g.wrongDrops=wrongN;
-      var newBest=score>best;
-      if(newBest){S.bestX[level]=score;save();}
-      g.endIcon=newBest?'🏆':'🎁';
-      g.endTitle=newBest?'New best score: '+score+'!':'You delivered '+score+' present'+(score===1?'':'s')+'!';
-      g.endNote=newBest?(best?'Your old best was '+best+'.':'That is your first best score.'):'Your best is '+best+'. Can you beat it?';
-      promptEl.textContent='Time is up!';sfx('win');
-      setTimeout(function(){if(G===g)done(300);},1300);
+      g.pieces=N;g.rows=R;g.cols=C;g.turns=turns;g.endIcon='🧩';g.endTitle='You finished the jigsaw!';
+      setTimeout(function(){
+        if(G!==g)return;
+        jig.classList.add('done');sfx('win');promptEl.textContent='You finished the jigsaw!';
+        done(2800);
+      },450);
     }
-    function house(o){
-      var x=o.x,y=groundY-hh,roofH=hw*.34;
-      ctx.fillStyle=o.col;ctx.fillRect(x,y,hw,hh);
-      ctx.fillStyle='#5a3a2c';ctx.fillRect(x+hw*.72,y-roofH*.95,hw*.13,roofH*.7);
-      ctx.fillStyle='#fff';ctx.fillRect(x+hw*.7,y-roofH*.99,hw*.17,roofH*.14);
-      ctx.fillStyle='#4a3340';ctx.beginPath();ctx.moveTo(x-hw*.06,y);ctx.lineTo(x+hw/2,y-roofH);ctx.lineTo(x+hw*1.06,y);ctx.closePath();ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(4,hw*.05);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-hw*.03,y-2);ctx.lineTo(x+hw/2,y-roofH+1);ctx.lineTo(x+hw*1.03,y-2);ctx.stroke();
-      ctx.fillStyle=o.ok?'#ffe27a':'#f6d776';ctx.globalAlpha=o.ok?1:.75;
-      ctx.fillRect(x+hw*.08,y+hh*.56,hw*.2,hh*.26);ctx.fillRect(x+hw*.72,y+hh*.56,hw*.2,hh*.26);ctx.globalAlpha=1;
-      ctx.fillStyle='#5a3a2c';rr(ctx,x+hw*.41,y+hh*.56,hw*.18,hh*.44,4);ctx.fill();
-      /* the number plate */
-      var pw=hw*.6,ph=hh*.44,px=x+(hw-pw)/2,py=y+hh*.06;
-      rr(ctx,px,py,pw,ph,ph*.22);ctx.fillStyle='#fff';ctx.fill();
-      if(o.bad>0){ctx.lineWidth=4;ctx.strokeStyle='#e5483d';ctx.stroke();}
-      if(o.ok){ctx.lineWidth=4;ctx.strokeStyle='#3ea567';ctx.stroke();}
-      ctx.fillStyle='#1f2a44';ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font='700 '+Math.round(ph*.82)+'px Fredoka, Trebuchet MS, sans-serif';ctx.fillText(String(o.n),x+hw/2,py+ph*.54);
-      ctx.textBaseline='alphabetic';
-      if(o.ok){ctx.font=Math.round(hw*.2)+'px system-ui,sans-serif';ctx.fillText('🎁',x+hw*.5,y-roofH*.5);}
-    }
-    function sleigh(){
-      var bob=Math.sin(t*2.2)*4,s=Math.max(26,hw*.3),y=sy+bob;
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font=Math.round(s)+'px system-ui,sans-serif';
-      [1.55,2.5].forEach(function(k){ctx.save();ctx.translate(sx+s*k,y+Math.sin(t*2.2+k)*3);ctx.scale(-1,1);ctx.fillText('🦌',0,0);ctx.restore();});
-      ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx+s*.6,y);ctx.lineTo(sx+s*2.1,y);ctx.stroke();
-      rr(ctx,sx-s*.75,y-s*.05,s*1.5,s*.55,s*.2);ctx.fillStyle='#d23c32';ctx.fill();
-      ctx.strokeStyle='#f3c43b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx-s*.8,y+s*.68);ctx.lineTo(sx+s*.75,y+s*.68);ctx.quadraticCurveTo(sx+s*1.05,y+s*.6,sx+s*.95,y+s*.3);ctx.stroke();
-      ctx.fillText('🎅',sx+s*.1,y-s*.35);
-      ctx.font=Math.round(s*.6)+'px system-ui,sans-serif';ctx.fillText('🎁',sx-s*.5,y-s*.2);
-      ctx.textBaseline='alphabetic';
-    }
-    function frame(ts){
-      if(G!==g){window.removeEventListener('resize',onResize);document.removeEventListener('keydown',key);return;}
-      if(!W)layout();
-      var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;
-      var v=running?W*speedK:W*.04;
-      houses.forEach(function(o){o.x-=v*dt;if(o.bad>0)o.bad-=dt;});
-      houses=houses.filter(function(o){return o.x>-hw*1.3;});
-      var lastH=houses[houses.length-1];
-      if(lastH&&lastH.x<W+gapW)houses.push(mk(lastH.x+hw+gapW));
-      if(cool>0)cool-=dt;
-      if(gift){gift.t+=dt;var roofY=groundY-hh-hw*.2;gift.y=sy+hw*.12+(roofY-sy-hw*.12)*Math.min(1,gift.t/FALL);if(gift.t>=FALL){gift=null;land();}}
-      if(AUTO&&running&&!gift&&cool<=0){houses.forEach(function(o){var cx=o.x+hw/2-v*FALL;if(o.n===target&&!o.ok&&Math.abs(cx-sx)<hw*.15)drop();});}
-      flakes.forEach(function(f){f.y+=f.v*dt;f.x-=.01*dt;if(f.y>1){f.y=0;f.x=Math.random();}});
-      puffs.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=H*.9*dt;p.life-=dt;});puffs=puffs.filter(function(p){return p.life>0;});
-      texts.forEach(function(q){q.y-=36*dt;q.life-=dt;});texts=texts.filter(function(q){return q.life>0;});
-      /* draw */
-      var sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0f1a3a');sky.addColorStop(1,'#2b3f73');
-      ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#fff';stars.forEach(function(s2){ctx.globalAlpha=.5+.4*Math.sin(t*1.3+s2[0]*40);ctx.fillRect(s2[0]*W,s2[1]*H,s2[2],s2[2]);});ctx.globalAlpha=1;
-      ctx.fillStyle='#fdf3c8';ctx.beginPath();ctx.arc(W*.86,H*.12,Math.min(W,H)*.045,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#e9f2ff';ctx.fillRect(0,groundY-2,W,H-groundY+2);
-      /* where the present will fall */
-      ctx.setLineDash([5,7]);ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy+hw*.2);ctx.lineTo(sx,groundY-hh-hw*.36);ctx.stroke();ctx.setLineDash([]);
-      houses.forEach(house);
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(W*.5,groundY+H*.03,W*.7,H*.04,0,0,Math.PI*2);ctx.fill();
-      sleigh();
-      if(gift){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=Math.round(hw*.24)+'px system-ui,sans-serif';ctx.fillText('🎁',gift.x,gift.y);ctx.textBaseline='alphabetic';}
-      ctx.fillStyle='#fff';flakes.forEach(function(f){ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(f.x*W,f.y*H,f.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
-      puffs.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life/.6);ctx.fillStyle=p.c;ctx.fillRect(p.x-3,p.y-3,6,6);});ctx.globalAlpha=1;
-      texts.forEach(function(q){ctx.globalAlpha=Math.min(1,q.life*2);ctx.fillStyle=q.c;ctx.textAlign='center';ctx.font='700 '+Math.round(Math.max(18,hw*.2))+'px Fredoka, Trebuchet MS, sans-serif';ctx.fillText(q.t,q.x,q.y);});ctx.globalAlpha=1;
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(function(){layout();requestAnimationFrame(frame);});
-    if(AUTO)setTimeout(begin,300);
+    fit();setTimeout(fit,80);window.addEventListener('resize',fit);
+    if(window.__T)g._jig={pieces:pieces,cell:cellXY,place:place,lay:lay};
+    if(AUTO){var ai=0,at=setInterval(function(){if(G!==g||ai>=N){clearInterval(at);return;}var p=pieces[ai++];p.rot=0;p.ang=0;place(p);},500);}
   }
 };
-var XMASCAT={id:'xmas',label:'Christmas',icon:'🎄',c:'red',xmas:true,items:[[xwordsGame],[xtreeGame],[xsleighGame]]};
-function homeCats(){return isXmas()?[XMASCAT].concat(HOMECATS):HOMECATS;}
 
-var GAMES=[countGame,lettersGame,shapesGame,nextGame,pairsGame,copyGame,lightGame,moleGame,brickGame,raceGame,capyGame,trolleyGame,spotGame,balloonGame,xwordsGame,xtreeGame,xsleighGame];
+/* ---------- Robot path: plan a list of steps, then watch the robot follow them ---------- */
+var ROBOTSVG='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="9" y="38" width="12" height="36" rx="5" fill="#2b2f3a"/><rect x="79" y="38" width="12" height="36" rx="5" fill="#2b2f3a"/><rect x="20" y="28" width="60" height="58" rx="12" fill="#e6ecf7" stroke="#8b93a8" stroke-width="3"/><rect x="26" y="10" width="48" height="26" rx="10" fill="#4c97e6" stroke="#2f6fb5" stroke-width="3"/><circle cx="40" cy="22" r="6.5" fill="#fff"/><circle cx="60" cy="22" r="6.5" fill="#fff"/><circle cx="40" cy="20" r="3" fill="#1f2a44"/><circle cx="60" cy="20" r="3" fill="#1f2a44"/><path d="M50 42 l15 17 h-9 v17 h-12 v-17 h-9z" fill="#3ea567"/></svg>';
+var RCMD={
+  F:{name:'Forward',say:'forward',col:'--blue',svg:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L33 21 H25 V35 H15 V21 H7Z" fill="#fff"/></svg>'},
+  L:{name:'Turn left',say:'turn left',col:'--orange',svg:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 34 V22 Q30 14 22 14 H15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M17 5 L5 14 L17 23Z" fill="#fff"/></svg>'},
+  R:{name:'Turn right',say:'turn right',col:'--purple',svg:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 34 V22 Q10 14 18 14 H25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M23 5 L35 14 L23 23Z" fill="#fff"/></svg>'}
+};
+var RDX=[0,1,0,-1],RDY=[-1,0,1,0];
+/* shortest program (fewest steps) from the start to the star, picking up the battery first when there is one */
+function robotSolve(m){
+  var n=m.n,need=m.bat?1:0,key=function(x,y,d,b){return((y*n+x)*4+d)*2+b;},seen={},q=[{x:m.sx,y:m.sy,d:m.sd,b:0,p:''}],qi=0;
+  seen[key(m.sx,m.sy,m.sd,0)]=1;
+  while(qi<q.length){
+    var s=q[qi++];
+    if(s.x===m.gx&&s.y===m.gy&&s.b===need)return s.p;
+    if(s.p.length>=18)continue;
+    var nx=s.x+RDX[s.d],ny=s.y+RDY[s.d],opts=[];
+    if(nx>=0&&ny>=0&&nx<n&&ny<n&&!m.rock[ny*n+nx]&&!(nx===m.gx&&ny===m.gy&&s.b!==need&&false))opts.push({x:nx,y:ny,d:s.d,b:(m.bat&&nx===m.bat[0]&&ny===m.bat[1])?1:s.b,p:s.p+'F'});
+    opts.push({x:s.x,y:s.y,d:(s.d+3)%4,b:s.b,p:s.p+'L'});opts.push({x:s.x,y:s.y,d:(s.d+1)%4,b:s.b,p:s.p+'R'});
+    opts.forEach(function(o){var k=key(o.x,o.y,o.d,o.b);if(!seen[k]){seen[k]=1;q.push(o);}});
+  }
+  return null;
+}
+function robotMaze(level){
+  var n=[0,4,4,5,5,6][level],rocksN=[0,0,2,4,6,8][level],lo=[0,2,4,5,7,9][level],hi=[0,4,6,8,10,14][level];
+  var tLo=[0,0,1,2,2,2][level],tHi=[0,1,2,3,5,7][level],best=null;
+  for(var t=0;t<500;t++){
+    var m={n:n,rock:{},sx:rnd(n),sy:rnd(n),sd:rnd(4),bat:null},cells=shuffle(Array.apply(null,{length:n*n}).map(function(_,i){return i;})).filter(function(i){return i!==m.sy*n+m.sx;});
+    for(var r=0;r<rocksN;r++)m.rock[cells[r]]=1;
+    var gi=cells[rocksN];m.gx=gi%n;m.gy=Math.floor(gi/n);
+    if(level>=5){var bi=cells[rocksN+1];m.bat=[bi%n,Math.floor(bi/n)];}
+    var sol=robotSolve(m);if(!sol)continue;
+    var turns=sol.replace(/F/g,'').length;
+    if(sol.charAt(0)!=='F'&&level<=2)continue;
+    if(/LL|RR/.test(sol)&&level<=3)continue;
+    m.sol=sol;
+    if(sol.length>=lo&&sol.length<=hi&&turns>=tLo&&turns<=tHi)return m;
+    if(!best&&sol.length>=2&&sol.length<=hi)best=m;
+  }
+  return best||{n:4,rock:{},sx:0,sy:3,sd:0,gx:0,gy:1,bat:null,sol:'FF'};
+}
+var robotGame={id:'robot',name:'Robot path',c:'sky',
+  rounds:function(){return 3;},
+  play:function(level,stage,done){
+    var g=G,m=robotMaze(level),n=m.n,MAX=Math.min(16,m.sol.length+3),prog=[],busy=false,fails=0,preview=level<=2;
+    g.rsteps=g.rsteps||[];
+    setPrompt(m.bat?'Pick up the battery, then get to the star!':'Get the robot to the star!',(m.bat?'Pick up the battery, then get the robot to the star.':'Get the robot to the star.')+(g.i?'':' Line up the steps, then press go.'));
+    stage.classList.add('top','robst');
+    var board=h('div',{class:'rboard',style:'grid-template-columns:repeat('+n+',1fr)'}),cellEls=[];
+    for(var i=0;i<n*n;i++){
+      var x=i%n,y=Math.floor(i/n),kids=[];
+      if(m.rock[i])kids.push(h('span',{class:'rthing',text:'🌳'}));
+      if(x===m.gx&&y===m.gy)kids.push(h('span',{class:'rthing rstar',text:'⭐'}));
+      if(m.bat&&x===m.bat[0]&&y===m.bat[1])kids.push(h('span',{class:'rthing rbat',text:'🔋'}));
+      var ce=h('div',{class:'rcell'+((x+y)%2?' alt':'')+(x===m.sx&&y===m.sy?' rstart':'')},kids);
+      cellEls.push(ce);board.appendChild(ce);
+    }
+    var ghost=h('div',{class:'rbot rghost',html:ROBOTSVG}),bot=h('div',{class:'rbot',html:ROBOTSVG});
+    board.appendChild(ghost);board.appendChild(bot);
+    var strip=h('div',{class:'rstrip','aria-label':'Your steps'}),msg=note('');
+    var cmds=h('div',{class:'rcmds'});
+    ['L','F','R'].forEach(function(k){
+      var b=h('button',{class:'block rcmd',type:'button','aria-label':RCMD[k].name,style:'--c:var('+RCMD[k].col+');--cd:var('+RCMD[k].col+'-d)'},[h('span',{class:'rci',html:RCMD[k].svg}),h('span',{class:'rcn',text:RCMD[k].name})]);
+      b.addEventListener('click',function(){
+        if(busy||G!==g)return;
+        if(prog.length>=MAX){msg.textContent='That is all the steps you can use. Press Go, or rub some out.';sfx('soft');return;}
+        prog.push(k);sfx('tick');msg.textContent='';paint();
+      });
+      cmds.appendChild(b);
+    });
+    var del=h('button',{class:'block ract rdel',type:'button','aria-label':'Rub out the last step',text:'⌫'});
+    del.addEventListener('click',function(){if(busy||G!==g||!prog.length)return;prog.pop();sfx('tick');msg.textContent='';paint();});
+    var go=h('button',{class:'block ract rgo',type:'button',text:'Go ▶'});
+    go.addEventListener('click',run);
+    var side=h('div',{class:'rside'},[strip,msg,cmds,h('div',{class:'racts'},[del,go])]);
+    var wrap=h('div',{class:'rwrap'},[board,side]);
+    stage.appendChild(wrap);
+    var st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};
+    function put(el,s){el.style.transform='translate('+(s.x*100)+'%,'+(s.y*100)+'%) rotate('+s.ang+'deg)';}
+    function sim(list){
+      var s={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90,bat:0,ok:true,at:-1,trail:[]};
+      for(var j=0;j<list.length;j++){
+        var c=list[j];
+        if(c==='L'){s.d=(s.d+3)%4;s.ang-=90;}
+        else if(c==='R'){s.d=(s.d+1)%4;s.ang+=90;}
+        else{
+          var nx=s.x+RDX[s.d],ny=s.y+RDY[s.d];
+          if(nx<0||ny<0||nx>=n||ny>=n||m.rock[ny*n+nx]){s.ok=false;s.at=j;s.wall=!(nx>=0&&ny>=0&&nx<n&&ny<n);break;}
+          s.x=nx;s.y=ny;s.trail.push(ny*n+nx);
+          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1])s.bat=1;
+        }
+      }
+      return s;
+    }
+    function paint(badAt){
+      strip.innerHTML='';
+      for(var j=0;j<MAX;j++)(function(j){
+        var k=prog[j];
+        if(!k){strip.appendChild(h('span',{class:'rcard empty'}));return;}
+        var cd=h('button',{class:'rcard'+(j===badAt?' bad':''),type:'button','aria-label':'Step '+(j+1)+': '+RCMD[k].name+'. Tap to rub out from here.',html:RCMD[k].svg,style:'background:var('+RCMD[k].col+')'});
+        cd.addEventListener('click',function(){if(busy||G!==g)return;prog.length=j;sfx('tick');msg.textContent='';paint();});
+        strip.appendChild(cd);
+      })(j);
+      cellEls.forEach(function(c){c.classList.remove('trail');});
+      if(preview&&prog.length&&!busy){
+        var s=sim(prog);s.trail.forEach(function(ci){cellEls[ci].classList.add('trail');});
+        ghost.style.opacity=(s.x===m.sx&&s.y===m.sy&&s.d===m.sd)?0:.45;put(ghost,s);
+      }else ghost.style.opacity=0;
+    }
+    function lock(on){busy=on;wrap.classList.toggle('busy',on);}
+    function later(fn,ms){setTimeout(function(){if(G===g)fn();},ms);}
+    function run(){
+      if(busy||G!==g)return;
+      if(!prog.length){msg.textContent='Add some steps first.';sfx('soft');return;}
+      lock(true);ghost.style.opacity=0;cellEls.forEach(function(c){c.classList.remove('trail','hint');});msg.textContent='';
+      var j=0,cards=strip.children,bat=0;
+      st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};put(bot,st);
+      function step(){
+        if(G!==g)return;
+        if(j>0)cards[j-1].classList.remove('now');
+        if(j>=prog.length)return finish(bat);
+        var c=prog[j];cards[j].classList.add('now');
+        if(c==='L'){st.d=(st.d+3)%4;st.ang-=90;sfx('tick');}
+        else if(c==='R'){st.d=(st.d+1)%4;st.ang+=90;sfx('tick');}
+        else{
+          var nx=st.x+RDX[st.d],ny=st.y+RDY[st.d],inside=nx>=0&&ny>=0&&nx<n&&ny<n;
+          if(!inside||m.rock[ny*n+nx]){
+            bot.style.transform='translate('+((st.x+RDX[st.d]*.28)*100)+'%,'+((st.y+RDY[st.d]*.28)*100)+'%) rotate('+st.ang+'deg)';
+            buzz();cards[j].classList.remove('now');
+            return later(function(){put(bot,st);fail('Bump! Step '+(j+1)+' ran into '+(inside?'a tree':'the wall')+'. Tap that step to change it.',j);},260);
+          }
+          st.x=nx;st.y=ny;ping(Math.min(7,j%8));
+          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1]&&!bat){bat=1;var be=board.querySelector('.rbat');if(be)be.classList.add('got');}
+        }
+        put(bot,st);j++;later(step,470);
+      }
+      later(step,250);
+    }
+    function reset(){st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};put(bot,st);var be=board.querySelector('.rbat');if(be)be.classList.remove('got');}
+    function fail(text,badAt){
+      g.mistakes++;fails++;msg.textContent=text;say(text,true);
+      later(function(){
+        reset();lock(false);paint(badAt);
+        if(fails>=3){var s=sim(m.sol.split(''));s.trail.forEach(function(ci){cellEls[ci].classList.add('hint');});}
+      },1300);
+    }
+    function finish(bat){
+      if(st.x===m.gx&&st.y===m.gy&&(!m.bat||bat)){
+        var N=prog.length,shortest=N<=m.sol.length;
+        g.rsteps.push(N);if(shortest)g.rshort=(g.rshort||0)+1;
+        board.classList.add('won');sfx('good');
+        var line='You did it in '+N+' step'+(N===1?'':'s')+'!'+(shortest?' That is the shortest way.':'');
+        msg.textContent=line;say(line);
+        addFact('Program '+(g.i+1)+': '+prog.map(function(k){return RCMD[k].say;}).join(', ')+'.');
+        return done(2600);
+      }
+      if(st.x===m.gx&&st.y===m.gy)return fail('The robot needs the battery first.');
+      fail(prog.length>=MAX?'The robot did not reach the star. Rub some steps out and try another way.':'The robot stopped before the star. What comes next?');
+    }
+    function fit(){
+      if(G!==g){window.removeEventListener('resize',fit);return;}
+      var W=stage.clientWidth-20,H=window.innerHeight-Math.max(60,stage.getBoundingClientRect().top)-16,land=W>H*1.2;
+      wrap.classList.toggle('land',land);
+      var B=land?Math.min(H,W*.5):Math.min(W,H-side.offsetHeight-12);
+      B=Math.floor(Math.max(170,B)/n)*n;
+      board.style.width=board.style.height=B+'px';board.style.setProperty('--cell',(B/n)+'px');
+      side.style.width=land?Math.min(W-B-20,600)+'px':Math.min(W,560)+'px';
+    }
+    paint();reset();fit();setTimeout(fit,60);window.addEventListener('resize',fit);
+    if(window.__T)g._robot={m:m,sim:sim};
+    if(AUTO)setTimeout(function(){prog=m.sol.split('');paint();setTimeout(run,300);},700);
+  }
+};
+
+var GAMES=[countGame,lettersGame,shapesGame,nextGame,pairsGame,copyGame,lightGame,moleGame,brickGame,raceGame,capyGame,trolleyGame,spotGame,balloonGame,jigsawGame,robotGame];
 
 
 /* ---------- puzzles: a fresh layout every time, never the same one twice ---------- */
@@ -3272,15 +3462,7 @@ function startPuzzle(def){
 }
 function puzzleDone(def,stage,into){
   markSolved(def.id);countPlay(G);save();
-  var hm=h('button',{class:'block go'+(canPlay(def.id)?' alt':''),type:'button',text:'Choose a game'});
-  hm.addEventListener('click',home);
-  var btns=[hm];
-  if(canPlay(def.id)){
-    var nx=h('button',{class:'block go',type:'button',text:'Next puzzle'});
-    nx.addEventListener('click',function(){startPuzzle(def);});
-    btns.push(nx);
-  }else btns.unshift(h('p',{class:'note',text:'Time to try a different game!'}));
-  (into||stage).appendChild(h('div',{class:'endbtns'},btns));
+  (into||stage).appendChild(endButtons('Next puzzle',canPlay(def.id)?function(){startPuzzle(def);}:null));
 }
 function note(text){return h('p',{class:'note',text:text||''});}
 function actKeys(onDel,onGo){
@@ -3306,6 +3488,15 @@ function typeBox(o){
   return inp;
 }
 
+/* The word list: real words of three, four and five letters, packed end to end and sorted.
+   Abbreviations, names, foreign words and rude words are left out; British spellings are in. */
+var WORDS={3:'aahabsaceactaddadoadsaftageagoahaaidailaimairaleallalpampandantanyapeappaptarcarearkarmartashaskaspateaukaweawlaxeayebaabadbagbahbanbapbarbatbaybedbeebegbetbibbidbigbinbiobitbizboabobbodbogboobopbotbowboxboybrabrobrrbudbugbunbusbutbuybyecabcadcamcancapcarcatcawcobcodcogconcoocopcotcowcoxcoycrycubcudcuecupcurcutdabdaddamdaydeldendewdiddiedigdimdindipdocdoedogdondotdrydubdudduedugduhduodyeeareatebbeekeeleggegoekeelfelkelmemuendeoneraereerreveeweeyefabfadfanfarfatfaxfedfeefenfewfezfibfigfinfirfitfixfluflyfobfoefogfopforfoxfrofryfunfurgabgaggalgapgasgaygeegelgemgetgiggnugobgodgoogotgumgungutguygymhadhaghamhashathawhayhemhenherhewhexheyhidhimhiphishithmmhobhoehoghophothowhubhuehughuhhumhuticeicyilkillimpinkinnionireirkitsivyjabjagjamjarjawjayjetjibjigjobjogjotjoyjugjutkegkenkeykidkinkipkitkoilabladlaglaplawlaxlaylealedleelegleiletlidlieliplitlobloglooloplotlowluglyemacmadmanmapmarmatmawmaxmaymehmenmetmewmidmixmobmodmommoomopmowmudmugmumnabnagnahnannapnaynetnewnibnilnipnitnodnornotnownubnunnutoafoakoaroatoddodeoffoftohmoiloldoneoohoptorborcoreouroutovaoweowlownpadpalpanpapparpatpawpaypeapecpegpenpepperpetpewpiepigpinpippitplypodpoppotpowpoxproprypubpugpunpuppusputragramranrapratrawrayredrefreprevribridrigrimriprobrocrodroerotrowrubruerugrunrutryesacsadsagsapsatsawsaxsayseaseesetsewsheshhshysimsinsipsirsissitsixskiskyslysobsonsopsowsoyspaspystysubsuesumsunsuptabtadtagtantaptartattaxteateetenthethytictietiltintiptoetogtomtontootoptortottowtoytrytubtugtumtuttuxtwoughumpurnusevanvatvegvetvexviavievimvowwadwagwanwarwaswaxwaywebwedweewetwhowhywigwinwitwizwoewokwonwoowowwryyakyamyapyawyayyeayenyepyesyetyewyinyipyobyonyouyukyumyupzapzedzenzigzipzitzoo',4:'abetableablyabutacedacesacheachyacidacmeacneacreactsaddsadzeafaragaragedagesagogagueahemahoyaideaidsailsaimsairsairyajarakinalasalesalgaallsallyalmsaloealpsalsoaltoalumamenamidammoamokampsanewanonanteantiantsapedapesapexappsapseaquaarcharcsareaaresariaaridarksarmsarmyartsartyashyasksaspsatomatopauksauntauraautoavidavowawayawedawesawlsawryaxedaxesaxisaxleayesbaasbabebabybackbadebagsbailbaitbakebaldbalebalkballbalmbandbanebangbankbansbapsbarbbardbarebarfbarkbarnbarsbasebashbaskbassbathbatsbawlbaysbeadbeakbeambeanbearbeatbeaubeckbedsbeefbeenbeepbeesbeetbegsbellbeltbendbentbergbestbetabetsbevybiasbibsbidebidsbierbiffbikebilebilkbillbindbinsbiosbirdbitebitsblabblahbledblewblipblobblocblogblotblowblueblurboarboasboatbobsbodebodsbodybogsboilboldboltbombbondbonebonybookboomboonboorboosbootbopsborebornboshbossbothbotsboutbowlbowsboxyboysbozobragbranbrasbratbraybredbrewbriebrigbrimbrosbrowbuckbudsbuffbugsbulbbulkbullbumpbungbunkbunsbuntbuoyburnburpburrburybushbuskbustbusybutsbuttbuysbuzzbyesbytecabscadscafecagecakecalfcallcalmcamecampcamscanecanscantcapecapscarbcardcarecarpcarscartcasecashcaskcastcatscavecawscedecellcentchapcharchatchefchewchicchinchipchitchocchopchowchubchugchumcitecitycladclamclanclapclawclayclefclipclodclogclopclotcloyclubcluecoalcoatcoaxcobscodacodecodscogscoilcoincolacoldcoltcomacombcomeconeconkcookcoolcoopcooscootcopecopscopycordcorecorkcorncostcosycotscoupcovecowlcowscozycrabcragcramcrewcribcroccropcrowcrudcruxcubecubscudscuedcuescuffcullcultcupscurbcurdcurecurlcurscurtcuspcusscutecutscyancystczardabsdadsdaftdaisdaledamedampdamsdangdankdaredarkdarndartdashdatadatedaubdawndaysdazedeaddeafdealdeandeardebtdeckdecodeeddeemdeepdeerdeftdefydelidelldemodensdentdenydeskdewsdewydialdibsdicedieddiesdietdigsdilldimedimsdinedingdinsdintdipsdiredirtdiscdishdiskdivadivedockdocsdododoerdoesdoffdogsdoledolldoltdomedonedonsdoomdoordorkdormdorydosedotedotsdourdovedowndozedozydrabdragdratdrawdregdrewdripdropdrubdrumdualdubsduckductdudedudsduelduesduetduffdukedulldulydumbdumpdunedungdunkduosdupeduskdustdutydyeddyerdyeseachearlearnearseaseeasteasyeatseaveebbsechoeddyedgeedgyediteelseggsegosekedekeselkselmselseemiremitemusendsenvyeonsepeeepicerasergoerrsespyetcheuroeveneverevesevilewerewesexamexitexpoeyedeyereyesfacefactfadefadsfafffailfairfakefallfamefangfansfarefarmfastfatefatsfaunfauxfawnfazefearfeatfedsfeedfeelfeerfeesfeetfellfeltfendfensfernfestfetafetefeudfiatfibsfieffifefigsfilefillfilmfilofindfinefinkfinsfirefirmfirsfishfistfitsfivefizzflabflagflakflanflapflatflawflaxflayfleafledfleeflewflexflipflitfloeflogflopflowflubfluefluxfoalfoamfobsfocifoesfogsfogyfoilfoldfolkfondfontfoodfoolfootfopsfordforeforkformfortfoulfourfowlfoxyfrayfreefretfrogfromfuelfullfumefundfunkfurlfursfuryfusefussfuzzgabsgaffgagagagsgaingaitgalagalegallgalsgameganggapegapsgarbgashgaspgategavegawkgawpgaysgazegeargeedgeekgeesgeldgelsgemsgenegentgermgetsgheegibegiftgigsgildgillgiltgirdgirlgistgivegladglamgleeglenglibglobglowglueglumglutgnatgnawgnusgoadgoalgoatgobsgodsgoergoesgoldgolfgonegonggoodgoofgoongoopgoregorygoshgoutgowngrabgradgramgrangraygrewgreygridgrimgringripgritgrowgrubguffgulfgullgulpgumsgunkgunsgurugushgustgutsguysgymshackhagshahahailhairhakehalehalfhallhalohalthamshandhanghankhardhareharkharmharpharthashhasphatehatshaulhavehawkhawshayshazehazyheadhealheaphearheatheckheedheelheftheirheldhelmhelphemphemshensherbherdhereherohershewnhewshidehighhikehillhilthimshindhinthipshirehisshitshivehoaxhobohobshockhoeshogsholdholeholyhomehonehonkhoodhoofhookhoophoothopehopshornhosehosthourhowlhowshubshuedhueshuffhugehugshulahulkhullhumphumshunghunkhunthurlhurthushhuskhutshymnhypeibexibisicedicesickyiconideaidleidlyidoliffyilksillsimamimpsinchinfoinksinkyinnsintoionsiotairisirksironisleismsitchitemjabsjackjadejagsjailjambjamsjapejarsjawsjaysjazzjeanjeepjeerjelljerkjestjetsjibejibsjigsjiltjinxjivejobsjockjoeyjogsjoinjokejoltjotsjowljoysjudojugsjumpjunkjuryjustjutejutskalekartkeelkeenkeepkegskelpkenskeptkerbkeyskhankickkidskillkilnkilokiltkindkingkinkkinskipskisskitekitskiwikneeknewknitknobknotknowkohlkooklabslacelacklacyladsladylagslaidlainlairlakelamalamblamelamplandlanelanklapslardlarklashlasslastlatelathlaudlavalawnlawslayslazelazyleadleafleakleanleapleasleekleerleesleftlegsleislendlenslentlesslestletslevyliarlicelicklidolidsliedlienlieslieulifeliftlikeliltlilylimblimelimolimplinelinklinolintlionlipsliralirelisplistliveloadloafloamloanlobelobslochlocilocklodeloftlogologsloinlolllonelonglookloomloonlooplooslootlopelopslordloreloselosslostlotsloudloutlovelowsluckludolugelugslulllululumplunglurelurklushlutelynxlyremacemacsmademagimaidmailmaimmainmakemalemallmaltmamamanemansmanymapsmaremarkmarsmartmashmaskmassmastmatematsmaulmawsmaximayomaysmazemazymeadmealmeanmeatmeekmeetmegameldmeltmemememomendmensmenumeowmeremesameshmessmetemewlmewsmicamicemienmiffmildmilemilkmillmimemindmineminiminkmintminxmiremisomissmistmitemittmoanmoatmobsmockmodemodsmojomoldmolemoltmomsmonkmonomoodmoonmoormoosmootmopemopsmoremornmoshmossmostmotemothmovemownmowsmuchmuckmudsmugsmulemullmumsmungmuonmurkmusemushmuskmussmustmutemuttmynamythnaannabsnagsnailnamenansnapenapsnavenavynaysnearneatneckneedneonnerdnestnetsnewsnewtnextnibsnicenicknighninenipsnitsnodenodsnoelnoirnonenooknoonnopenormnosenoshnosynotenounnovanubsnullnumbnunsnutsoafsoaksoarsoathoatsobeyoboeoddsodesodoroffsogreohmsoilsoilyoinkokayokraoldsomenomitonceonesonlyontoonusonyxoopsoozeoozyopalopenoptsopusoralorbsorcaorcsoresoryxorzoouchoursoustoutsovalovenoverovumowedowesowlsownsoxenpacepackpactpadspagepaidpailpainpairpalepallpalmpalspanepangpanspantpapapapspareparkparspartpasspastpatepathpatspavepawnpawspayspeakpealpearpeaspeatpeckpecspeekpeelpeeppeerpegspeltpenspentpeonpepsperkpermpertpesopestpetspewsphewpickpicspiedpierpiespigspikepilepillpinepingpinkpinspintpipepipspitapithpitspityplanplaypleapledplodplopplotplowployplugplumpluspockpodspoempoetpogopokepokypolepollpolopomppondpongponypoohpoolpoorpopepopsporeporkportposeposhpostposypotspoufpourpoutprampraypreppreyprimprodprompropprosprowpubspucepuckpuffpugspukepullpulppumapumppunkpunspuntpunypupapupspurepurlpurrpushputsputtpyrequadquayquidquipquitquizracerackracyraftrageragsraidrailrainrakerampramsrangrankrantrapsraptrarerashrasprateratsraveraysrazereadrealreamreaprearredoredsreedreefreekreelrefsreinrelyrendrentrepsrestrevsrhearibsricerichrideridsriferiffriftrigsrilerimsrindringrinkriotriperipsriseriskriteroadroamroanroarroberobsrockrocsroderodsroesrolerollromproofrookroomrootroperoserosyrotaroterotsroutrouxroverowsrubsrubyruderuedruesruffrugsruinrulerumprunerungrunsruntruserushruskrustrutssacksacssafesagasagesagosagssaidsailsakesalesaltsamesandsanesangsanksapssarisashsasssatesavesawnsawssaysscabscamscanscarscumsealseamsearseasseatsectseedseekseemseenseepseerseesselfsellsemisendsentserfsetssewnsewsshahshamshedshershinshipshodshoeshooshopshotshowshunshutsicksidesiftsighsignsilksillsilosiltsimssinesingsinksinssipssiresirssitesitssizeskewskidskimskinskipskisskitslabslamslapslatslawslaysledslewslidslimslipslitslobsloeslogslopslotslowslugslumslursmogsmugsnagsnapsnipsnobsnotsnowsnubsnugsoaksoapsoarsobssocksodasofasoftsoilsoldsolesolosomesongsonssoonsootsopssoresortsoulsoupsoursownsowsspamspansparspasspatspayspecspedspewspinspitspotspryspudspunspurstabstagstarstaystemstepstewstirstopstowstubstudstunsubssuchsucksudssuedsuersuessuetsuitsulksumosumpsumssungsunksunssupssuresurfsussswabswagswamswanswapswatswayswigswimswotswumsynctabstacktacotacttadstagstailtaketalctaletalktalltametamptangtanktanstapetapstarptarstarttasktatstauttaxiteaktealteamtearteastechteedteemteenteestelltemptendtenstenttermterntesttextthanthatthawtheethemthentheythinthisthouthudthugthustickticstidetidytiedtiertiestifftiletilltilttimetinetingtinstinttinytipstiretoadtoedtoestofftofutogatogstoiltoldtolltombtometomstonetongtonstooktooltoottopstoretorntorstorttosstotetotstourtouttowntowstoystramtraptraytreetrektrimtriotriptrodtrottruetsartubatubetubstucktufttugstumstunatuneturfturntusktutstututweetwigtwintwittwostyketypetypotyreuglyulnaumpsundounituntouponurgeurnsuseduserusesvainvalevampvanevansvaryvasevastvatsvealveerveilveinvendventverbveryvestvetovetsvialvibeviceviedvierviesviewvilevinevisavoidvolevoltvotevowswadewadswaftwagewagswaifwailwaitwakewalkwallwandwanewantwardwarewarmwarnwarpwarswartwarywashwaspwattwavewavywaxywaysweakweanwearwebswedsweedweekweepweerweesweirweldwellweltwendwentweptwerewestwetswhamwhatwheewhenwhetwhewwheywhimwhipwhirwhizwhoawhomwhoswickwidewifewigswikiwildwilewillwiltwilywimpwindwingwinkwinswipewirewirywisewishwispwithwitswoeswokewokswolfwombwoodwoofwoolwooswordworeworkwormwornwovewrapwrenwrityaksyamsyangyankyapsyardyarnyawnyeahyearyeasyellyelpyensyepsyetiyewsyipsyobsyogayogiyokeyolkyoreyouryousyowlyuckyuksyuleyupsyurtzanyzapszealzedszerozestzigszinczingzipszitszonezoomzoos',5:'abackabaseabashabateabbeyabbotabetsabhorabideabodeabortaboutaboveabuseabutsabuzzabyssachedachesachooacidsacingacmesacnedacornacredacresacridactedactoracuteadageadaptaddedadderaddleadeptadieuadiosadminadmitadobeadoptadoreadornadultadzesaegisaeonsaffixafireafootafoulafteragainagapeagateagaveagentagileagingaglowagonyagreeaheadaidedaideraidesailedaimedaioliairedaislealarmalbumalderalertalgaealgalaliasalibialienalignalikealiveallayalleyallotallowalloyaloesaloftalohaalonealongaloofaloudalphaaltaralteraltosalumsamassamazeamberambleamendamigoaminoamissamityamongamourampleamplyamuseangelangerangleangryangstanimeaniseankleannexannoyannulanodeanonsantedantesanticantisantsyanvilaortaapaceapartaphidapingapneaappleapplyapronapsesaptlyaquasarborarcedardorareasarenaargonargueariasarisearmedarmoraromaarosearrayarrowarsonartsyascotashedashenashesasideaskedaskeraskewaspenasperaspicassayassetasteratlasatollatomsatoneatriaatticaudioauditaugeraughtaugurauntsauralaurasautosavailavertavianavoidavowsawaitawakeawardawareawashawfulawingawokeaxialaxiomaxlesazurebaaedbabesbacksbaconbadgebadlybagelbaggybailsbaitsbaizebakedbakerbakesbaldsbaledbalesbalksbalkyballsbalmsbalmybalsabanalbandsbandybanesbangsbanjobanksbarbsbardsbaredbarerbaresbarfsbargebarksbarmybarnsbaronbasalbasedbaserbasesbasicbasilbasinbasisbasksbastebatchbathebathsbatikbatonbattybawlsbayedbayoubeachbeadsbeadybeaksbeamsbeansbeardbearsbeastbeatsbeausbebopbecksbeechbeefsbeefybeepsbeetsbefitbeganbegetbeginbegotbegunbeigebeingbelaybelchbeliebellebellsbellybelowbeltsbenchbendsbendybentsberetbergsberryberthberylbesetbestsbetasbevelbezelbhajibiblebicepbidesbidetbiffsbigotbijoubikedbikerbikesbilgebilksbillsbillybindsbingebingobiomebipedbipodbirchbirdsbirthbisonbiterbitesbittyblabsblackbladeblameblandblankblareblaseblastblazebleakbleatbleedbleepblendblessblimpblindblinkblipsblissblitzbloatblobsblockblocsblogsblokeblondbloodbloomblotsblownblowsbluedbluerbluesbluffbluntblurbblursblurtblushboardboarsboastboatsbobbybodedbodesbogeyboggybogiebogusboilsboltsbombsbondsbonedbonesbongobonnybonusbooedbooksboomsboonsboorsboostboothbootsbootyboraxboredboresborneboronbosombossybotchboughboundboutsbowedbowelbowerbowlsboxedboxenboxerboxesbozosbracebragsbraidbrainbrakebrandbrashbrassbratsbravebravobrawlbrawnbraysbrazebreadbreakbreambreedbrewsbribebrickbridebriefbrierbrigsbrillbrimsbrinebringbrinkbrinybriskbroadbroilbrokebroodbrookbroombrothbrownbrowsbruinbruntbrushbrutebucksbuddybudgebuffsbuggybuglebuildbuiltbulbsbulgebulksbulkybullsbullybumpsbumpybunchbungsbunksbunnybuntsbuoysburkaburlyburnsburntburpsburroburrsburstbusesbushybusksbustsbuttsbuxombuyerbylawbytesbywaycabalcabbycabercabincablecacaocachecacticadetcadgecadrecafescagedcagercagescageycairncakedcakescallscalmscalvecalyxcamelcameocampscampycanalcandycanedcanescannycanoecanoncantocapedcapercapescaponcaratcarbscardscaredcarercarescaretcargocarobcarolcarpscarrycartscarvecasescaskscastecastscatchcatercattycaulkcausecavedcavercavescavilcawedceasecedarcededcedescelebcellocellscentschafechaffchainchairchalkchampchantchaoschapschardcharmcharschartchasechasmchatscheapcheatcheckcheekcheepcheerchefschemochesschestchewschewychickchidechiefchildchilichillchimechimpchinachinochinschipschirpchitschivechockchocschoirchokechompchopschordchorechosechowschubschuckchugschumpchumschunkchurlchurnchuteciderciliacinchcircacitedcitescivetciviccivilclackclaimclampclamsclangclankclansclapsclashclaspclassclawsclayscleanclearcleatclefscleftclerkclickcliffclimbclimeclingclinkclipscloakclockclodsclogsclompcloneclonkclopscloseclothclotscloudcloutcloveclowncloysclubscluckcluedcluesclumpclungclunkcoachcoalscoastcoatscobracocoacodascodedcodercodescodexcoilscoinscolascoldscoliccoloncolorcoltscomascombocombscomercomescometcomfycomiccommaconchcondoconescongaconiccooedcookscoolscoopscootscopedcopercopescopsecoralcordscoredcorercorescorgicorkscorkycornscornycorpscostscouchcoughcouldcountcoupecoupscourtcovencovercovescovetcoveycowedcowercowlscoxedcoxescoyercoylycrabscrackcraftcragscrampcramscranecrankcrashcrasscratecravecrawlcrazecrazycreakcreamcredocreedcreekcreelcreepcremecrepecreptcresscrestcrewscribscrickcriedcriercriescrimecrimpcrinecrispcroakcrockcrocscroftcronecronkcronycrookcrooncropscrosscroupcrowdcrowncrowscrudecruelcruetcrumbcrushcrustcryptcubbycubedcubescubiccubitcuffscuingcullscultscumincupidcuppacurbscurdscuredcurescuriocurlscurlycurrycursecurvecurvycushycuspscutercutiecutupcyclecyniccystsczarsdaddydaffydailydairydaisydalesdallydamesdampsdancedandydangsdareddaresdarksdarnsdartsdateddatesdatumdaubsdauntdawnsdazeddazesdealsdealtdeansdearsdearydeathdebardebitdebtsdebugdebutdecafdecaldecaydecksdecordecoydecrydeemsdeepsdeersdefogdegasdeicedeifydeigndeistdeitydelaydelisdellsdeltadelvedemobdemondemosdemurdenimdensedentsdepotdepthderbydesksdeterdetoxdeucedevildialsdiarydiceddicerdiceydietsdigitdillsdillydimerdimesdimlydinardineddinerdinesdingodingsdingydinkydintsdiodedippydirerdirgedirtydiscodiscsdisksditchditsydittodittydivandivasdiveddiverdivesdivotdivvydizzydocksdodgedodgydodosdoersdoffsdoggydogmadoilydoingdoleddolesdollsdollydoltsdomeddomesdonordonutdoomsdoorsdoozydopeydorksdorkydormsdoseddosesdoteddotesdottydoubtdoughdousedovesdowdydoweldowerdownsdownydowrydowsedozendrabsdraftdragsdraindrakedramadrankdrapedrawldrawndrawsdreaddreamdregsdressdrieddrierdriesdriftdrilldrinkdripsdrivedroiddrolldronedrooldroopdropsdrossdrovedrowndrubsdruiddrumsdrunkdrupedryaddryerdrylydualsducalducatduchyducksduckydudeddudesduelsduetsduffsdukesdullsdullydummydumpsdumpyduncedunesdungsdunksdupeddupesduskydustsdustyduvetdwarfdweebdwelldweltdyersdyingeagereagleearedearlsearlyearnseartheasedeaseleaseseateneatereavesebbedebonyedemaedgededgeredgesedictedifyeditseerieeggedeggeregreteidereightejectekingelandelateelbowelderelectelegyelfinelideeliteelopeeludeelvesemailembedemberemceeemeryemirsemitsemojiemoteemptyenactendedendowenemaenemyenjoyennuienrolensueenterentryenvoyepeesepicsepochepoxyequalequiperaseerectergoterodeerrederroreruptessayesteretherethicethosethyletudeeurosevadeevenseventeveryevictevilsevokeewersexactexaltexamsexcelexertexileexistexitsexpatexpelexposextolextraexudeexultfablefacedfacesfacetfactsfadedfaderfadesfaffsfailsfaintfairsfairyfaithfakedfakerfakesfakirfallsfalsefamedfancyfangsfarcefaredfarerfaresfarmsfastsfatalfatedfatesfatlyfattyfaultfaunafaunsfavorfawnsfaxedfaxesfazedfazesfearsfeastfeatsfecalfecesfecitfeedsfeelsfeignfeintfellafellsfelonfeltsfemurfencefendsferalfernsferryfestsfetalfetchfetedfetesfetidfetusfeudsfeverfewerfiatsfiberfibreficusfiefsfieldfiendfieryfiferfifesfifthfiftyfightfilchfiledfilerfilesfiletfillsfillyfilmsfilmyfilthfinalfinchfindsfinedfinerfinesfinksfinnyfiredfiresfirmsfirstfishyfistsfiverfivesfixedfixerfixesfizzyfjordflackflagsflailflairflakeflakyflameflankflansflapsflareflashflaskflatsflawsflaysfleasfleckfleerfleesfleetfleshflewsflickfliedflierfliesflingflintflipsflirtflitsfloatflockfloesflogsfloodfloorflopsfloraflossflourfloutflownflowsflubsfluesflufffluidflukeflukyflumeflungflunkflushfluteflybyfoalsfoamsfoamyfocalfocusfoggyfoilsfoistfoldsfoliofolksfollyfontsfoodsfoolsfootsfootyforayforcefordsforesforgeforgoforksformsforteforthfortsfortyforumfoulsfoundfountfoursfowlsfoxedfoxesfoyerfrailframefrancfrankfraudfraysfreakfreedfreerfreesfreshfretsfriarfriedfriesfrillfriskfritzfrizzfrockfrogsfrondfrontfrostfrothfrownfrozefruitfrumpfryerfudgefuelsfuguefullsfullyfumedfumesfundsfungifunksfunkyfunnyfurlsfurorfurryfusedfusesfussyfustyfutonfuzzygabbygablegaffegaffsgailygainsgaitsgalasgalesgallsgamedgamergamesgammagamutgangsgapedgapesgappygarbsgasesgaspsgassygatedgatergatesgatorgaudygaugegauntgauzegauzygavelgawksgawkygawpsgayergazedgazergazesgearsgeckogeeksgeekygeesegeestgeldsgenesgeniegeniigenregentsgenusgeodegeoidgermsgermygetupgheesghostghoulgiantgibedgibergibesgiddygiftsgildsgillsgiltsgirdsgirlsgirlygirthgistsgivengivergivesgizmogladegladsglandglareglassglazegleamgleanglideglintglitzgloatglobeglobsgloomgloryglossgloveglowsgluedgluesglueygluonglutsglyphgnarlgnashgnatsgnawsgnomegoadsgoalsgoatsgodlygoersgofergoinggoldsgolemgolfsgollygonergongsgonzogoodsgoodygooeygoofsgoofygoonsgoosegoosygoredgoresgorgegorsegougegourdgoutygownsgrabsgracegradegradsgraftgrailgraingramsgrandgransgrantgrapegraphgraspgrassgrategravegravygraysgrazegreatgrebegreedgreengreetgreysgridsgriefgriftgrillgrimegrimygrindgrinsgripegripsgristgritsgroangroingroomgropegrossgroupgroutgrovegrowlgrowngrowsgrubsgruelgruffgrumpgruntguanoguardguavaguessguestguideguildguileguiltguisegulaggulchgulfsgullsgullygulpsgumbogummygunkyguppygurusgushygustogustsgustygutsyguyedhabithackshaikuhailshairshairyhakeshalalhaledhalerhaleshallshaloshaltshalvehammyhandshandyhangshankshappyhardshardyharedharemharesharksharmsharpsharpyharshhartshaspshastehastyhatchhatedhaterhateshaulshaunthavenhaveshavochawedhawkshayedhazedhazelhazesheadsheadyhealsheapsheardhearsheartheathheatsheaveheavyhedgeheedsheelsheftsheftyheirsheisthelixhellohelmshelpshencehengehennaherbsherdsheresheronheroshertzhewedhewerhexedhexerhexeshidedhiderhideshighshijabhikedhikerhikeshillshillyhiltshindshingehintshippohippyhiredhireshitchhivedhiveshoardhoaryhobbyhoboshockshoisthokeyhokumholdsholedholeshollyhomedhomeshomeyhoneshoneyhonkshonorhoodshoofshookshookyhoopshootshopedhopeshordehornshorsehosedhoseshostahostshotelhotlyhoundhourshousehovelhoverhowdyhowlshubbyhuffshuffyhugerhulashulkshullshumanhumidhumorhumphhumpshumushunchhunkshunkyhuntshurlshurryhurtshuskshuskyhutchhydrahydrohyenahymnshypedhyperhypeshyraxiciericilyicingiconsidealideasidiomidiotidledidleridlesidolsidylliglooimageimamsimbueimpelimperimplyinaneinaptinboxincurindexindieineptinertinferinfixinfosinfraingotinlayinletinnerinputinsetinterintroinureioniciotasirateirkedironsironyislesisletissueitchyitemsiviediviesivoryjacksjadedjadesjailsjambsjammyjapedjaperjapesjauntjawedjazzyjeansjeepsjeersjellsjellyjerksjerkyjestsjettyjeweljibedjibesjiffyjiltsjivedjiverjivesjocksjoeysjoinsjointjoistjokedjokerjokesjokeyjollyjoltsjoltyjoulejoustjowlsjowlyjoyedjudgejuicejuicyjulepjumbojumpsjumpyjunksjuntajurorkanjikapokkappakaputkaratkarmakartskayakkazookebabkeelskeenskeepskendokerbsketchkeyedkhakikhanskickskiddokillskilnskiloskiltskindskingskinkskioskkitedkiteskittykiwisklutzknackknavekneadkneedkneelkneesknellkneltknifeknitsknobsknockknollknotsknownknowsknurlkoalakohlskookskookykormakraftkrillkudoskudzulabellaborlacedlaceslacksladedladenladlelairdlairslaitylakerlakeslamaslambslamedlamerlameslampslancelandslaneslankylapellapselarchlardslardylargelargolarkslarvalaserlassolastslatchlatedlaterlatexlathelathslatkelattelaudslaughlavaslawnslaxerlaxlylayerlayuplazedlazesleachleadsleafsleafyleaksleakyleansleantleapsleaptlearnleaseleashleastleaveledgeleechleeksleersleeryleftsleftylegalleggylegitlemmalemonlemurlendslentoleperletupleveelevelleverlianaliarslibellibralickslidosliegeliensliferlifesliftsligerlightlikedlikenlikerlikeslilacliltslimbolimbslimedlimeslimitlimoslimpslinedlinenlinerlineslingolinkslintslionslipidlippylispslistsliterlithelitrelivedlivenliverliveslividllamaloadsloafsloamsloamyloansloathlobarlobbylobedlobeslocallochslockslocumlocuslodeslodgeloftsloftylogicloginlogonlogosloinslollslollylonerlongslooksloomsloonsloonyloopsloopylooselootslopedloperlopeslordsloreslorislorryloserloseslottolotusloupelouselousyloutslovedloverlovesloveylowedlowerlowlyloyallucidlucksluckylucreluffalugedlugeslullsluluslumenlumpslumpylunarlunchlungelungslupuslurchluredlureslurgyluridlurkslustyluteslyinglymphlyreslyricmacawmacedmacesmachomacromadammadlymafiamagicmagmamagusmaidsmailsmaimsmainsmaizemajormakermakesmalesmallsmaltsmaltymamasmambamambomammamammymanedmanesmangamangemangomangymaniamanicmanlymannamanormansemantamaplemarchmaresmargemarksmarlymarrymarshmartsmasksmasonmastsmatchmatedmatermatesmateymathsmattematzomaulsmauvemavenmaxedmaxesmaximmaxismaybemayormazermazesmealsmealymeansmeantmeanymeatsmeatymedalmediamedicmeetsmeldsmeleemelonmeltsmemesmemosmendsmenusmeowsmercymeresmergemeritmerrymesasmesonmessymetalmetedmetermetesmetremetromewedmewlsmezzomicasmicromidgemidstmiffsmightmilesmilksmilkymillsmimedmimermimesmimicmincemindsminedminerminesminimminisminkeminksminormintsmintyminusmiredmiresmirinmirthmisermissymistsmistymitermitesmitremittsmixedmixermixesmoansmoatsmochamocksmodalmodelmodemmodesmoggymogulmoistmolarmoldsmoldymolesmoltsmommymoneymonksmonthmoochmoodsmoodymooedmoonsmoorsmoosemootsmopedmopesmopeymoralmoraymorelmornsmoronmorphmoseymossymotelmotesmotetmothsmotifmotormottomouldmoultmoundmountmournmousemousymouthmovedmovermovesmoviemowedmowermoxiemucksmuckymucusmuddymuftimuggymulchmulesmullsmultimummymumpsmunchmungsmuonsmuralmurksmurkymusesmushymusicmuskymustsmustymutedmutermutesmuttsmynasmyrrhmythsnaansnachonadirnaiadnailsnaivenakednamednamernamesnannynapesnappynasalnastynatalnattynavalnavelnavesnearsneathnecksneedsneedyneighnerdsnerdynervenervynestsnevernewelnewernewlynewsynewtsnexusnicernichenicksnieceniftynightninesninjaninnyninthnippynitronittynoblenodalnoddynodesnoelsnohownoisenoisynomadnoncenonesnonetnooksnoonsnoosenormsnorthnosednosesnotchnotednotesnounsnovasnovelnubbynudgenullsnumbsnursenuttynylonnymphoakenoaredoasesoasisoatenoathsobeseobeysoboesoccuroceanocherochreoctaloctetodderoddlyodiumodorsodouroffaloffedofferoftenogresoiledoileroinksokapiokaysokrasoldenolderoldieoliveologyomegaomensomitsoniononsetoohedoomphoozedoozesopalsopensoperaopineoptedopticoralsorangorateorbitorcasorderorganosierotherotteroughtounceoustsoutdooutedouterouzelovalsovaryovateovensoversovertovineovoidovuleowingowletownedowneroxbowoxideozonepacedpacerpacespackspactspadrepaeanpaganpagedpagerpagespailspainspaintpairspaledpaleopalerpalespallspallypalmspalsypandapanedpanelpanespangspanicpansypantopantspapalpapaspaperparchparedparkaparksparryparsepartspartypashapastapastepastspastypatchpatenpatespathspatiopatlypatsypattypausepavedpavespawedpawnspayeepayerpeacepeachpeakspeakypealspearlpearspeatypecanpeckspedalpeekspeelspeepspeerspeevepekoepeltspenalpencepennepennypeonspeonypeppyperchperilperksperkypermsperrypeskypesospestopestspetalpetitpettyphagephasephialphishphloxphonephonyphotopianopickspickypiecepierspietapietypiggypikedpikerpikespilafpiledpilespillspilotpinchpinedpinespineypingspinkspinnypintopintspinuppiouspipedpiperpipespipitpiquepistepitaspitchpithypitonpittapivotpixelpixiepizzaplaceplaidplainplaitplaneplankplansplantplateplayaplaysplazapleadpleaspleatpliedplierpliesplodsplonkplopsplotsplowsployspluckplugsplumbplumeplumpplumsplunkplushpoachpockspoemspoetspointpoisepokedpokerpokespokeypolarpolespoliopolkapollspolospolyppondspongspoochpoolspopespoppapoppypopupporchporedporerporesporkyportsposedposerposespositpossepostspottypouchpoufspoundpourspoutspoutypowerpoxespramsprangprankprateprawnprayspreenprepspresspreyspricepridepriedpriesprimeprimoprimpprintprionpriorpriseprismprivyprizeprobeprodspromopromsprongproofpropsproseproudproveprowlprowsproxyprudeprunepsalmpsychpuckspudgypuffspuffypukedpukespukkapullspulpspulpypulsepumaspumpspunchpunkspuntspupaepupalpupilpuppypureepurerpurgepurlspurrspursepushyputtsputtypygmypylonpyresquackquadsquaffquailquakequalmquarkquartquashquasiquaysqueenquellqueryquestqueuequickquidsquietquiffquillquiltquipsquirkquitequitsquoitquotaquoterabbirabidracedracerracesracksradarradiiradioradixradonraftsragedragesraidsrailsrainsrainyraiserajahrakedrakerrakesrallyramenrampsranchrangerangyranksrantsrapidraredrarerraresraspsraspyratedraterratesratiorattyravedravelravenraverravesrawerrayonrazedrazesrazorreachreactreadsreadyrealmrealsreamsreapsrearmrearsrebelrebidrebusrebutrecapreconrecurrecutredidredlyreedyreefsreeksreekyreelsreferrefitrefryregalrehabreignrejigrelaxrelayrelicremapremitremixrenalrendsrenewrentsrepayrepelreplyreproreranrerunresetresewresinresitrestsretchretieretroretryreuserevelrevuerewedrheasrhinorhymericedricesriderridesridgeriferriffsrifleriftsrightrigidrigorriledrilesrimedrindsringsrinksrinseriotsripenriperrisenriserrisesrisksriskyritesritzyrivalriverrivetroachroadsroamsroansroarsroastrobedrobesrobinrobotrocksrockyrodeoroguerolesrollsrompsrondoroofsrooksroomsroomyroostrootsropedroperropesrosesrosinrotasrotorrougeroughroundrouseroustrouteroutsrovedroverrovesrowanrowdyrowedrowerroyalrubleruddyruderruffsrugbyruingruinsruledrulerrulesrumbarummyrumorrumpsrunesrungsrunicrunnyruntsrupeeruralrusesrusksrustsrustysabersablesabresackssadlysafersafessagassagersagessaggysailssaintsakersakessaladsalessalonsalsasaltssaltysalvesalvosambasamessandssandysanersantasappysargesarissassysataysatedsatessatinsatyrsaucesaucysaunasautesavedsaversavessavorsavvysawedsawersaxessayerscabsscaldscalescalpscalyscampscamsscansscantscarescarfscarsscaryscenescentschwascionscoffscoldsconescoopscootscopescorescornscourscoutscowlscramscrapscreescrewscrubscrumscubascuffscullscumssealsseamsseamysearsseatssebumsectssedansedgeseedsseedyseeksseemsseepsseerssegueseizeselfssellssemissendssennasenorsensesepalsepiaserfssergeserifserumserveservosetupsevenseversewedsewershackshadeshadyshaftshahsshakeshakyshaleshallshaltshameshamsshankshapeshardsharesharksharpshaveshawlsheafshearshedssheensheepsheersheetshelfshellshiedshiershiesshiftshillshineshinsshinyshipsshireshirkshirtshiveshoalshockshoesshoneshookshoosshootshopsshoreshornshortshotsshoutshoveshownshowsshowyshredshrewshrubshrugshuckshunsshuntshushshutsshyershylysickssidedsidessidlesiegesievesiftssighssightsigmasignssilkssilkysillssillysilossiltssiltysincesinessinewsingesingssinkssinussiredsirensiressisalsisessitarsitedsitessixessixthsixtysizedsizersizesskateskeetskeinskewsskidsskiedskierskiesskiffskillskimpskimsskinsskintskipsskirtskitsskiveskulkskullskunkslabsslackslainslakeslamsslangslantslapsslashslateslatsslaveslayssledssleeksleepsleetsleptslewssliceslickslideslierslimeslimsslimyslingslinkslipsslitsslobssloesslogssloopslopeslopssloshslothslotsslowsslugsslumpslumsslungslunkslurpslursslushslylysmacksmallsmartsmashsmearsmellsmeltsmilesmirksmitesmithsmocksmogssmokesmokysmotesnacksnafusnagssnailsnakesnakysnapssnaresnarksnarlsneaksneersnidesniffsnipesnipssnobssnoopsnootsnoresnortsnotssnoutsnowssnowysnubssnuffsnugssoakssoapssoapysoarssobersockssodassofassoftysoggysoilssolarsoledsolessolidsolossolvesonarsongssonicsonlysonnysoothsootysoppysorersoressorrysortssoulssoundsoupssoupysourssousesouthsowedsowerspacespadespamsspankspanssparesparksparsspasmspatespatsspawnspaysspeakspearspeckspecsspeedspellspeltspendspentspewsspicespicyspiedspierspiesspiffspikespikyspillspiltspinespinsspinyspirespitespitsspitzsplatsplaysplitspoilspokespoofspookspoolspoonspoorsporesportspotsspoutspratsprayspreesprigspudsspumespurnspursspurtsquabsquadsquatsquibsquidstabsstackstaffstagestagsstaidstainstairstakestalestalkstallstampstandstankstaphstarestarkstarsstartstashstatestavestayssteadsteakstealsteamsteedsteelsteepsteersteinstemsstenostentstepssternstewsstickstiesstiffstilestillstiltstingstinkstintstirsstoatstockstoicstokestolestomastompstonestonystoodstoolstoopstopsstorestorkstormstorystoutstovestowsstrapstrawstraystrepstrewstripstropstrumstrutstubsstuckstudsstudystuffstumpstungstunkstunsstuntstylesuavesuckssudsysuedesuetysugarsuingsuitesuitssulkssulkysullysumacsumpssunnysunupsupersuprasurahsurersurfssurgesurlysushisutraswabsswagsswainswamiswampswankswansswapsswardswarmswashswathswatsswaysswearsweatswedesweepsweetswellsweptswiftswigsswillswimsswineswingswipeswirlswishswoonswoopswordsworeswornswotsswungsylphsyncssynodsyruptabbytablatabletabootabortacittackstackytacostaffytaigatailstainttakentakertakestalertalestalkstalkytallytalontalustamedtamertamestampstangotangstangytankstansytapastapedtapertapestapirtardytaredtarottarpstarrytarsitartstaskstastetastytatertattytaunttaupetawnytaxedtaxertaxestaxistaxonteachteakstealsteamstearstearyteasetechyteddyteemsteensteenyteethtelextellstellytempotempstempttenchtendstenettenontenortensetenthtentstepeetepidtermsternsterraterseteststestytetratextsthankthawstheesthefttheirthemetherethermthesethetathickthiefthighthinethingthinkthinsthirdthongthornthosethousthreethrewthrobthroethrowthrumthudsthugsthumbthumpthymetiaratibiatickstidaltidedtidestierstiffstigertighttildetiledtilertilestillstilthtiltstimedtimertimestimidtinedtinestingetingstinnytintstipsytiredtirestitantitchtithetitletizzytoadstoadytoasttodaytoddytoffstogastoiletoilstokentollstombstomestonaltonedtonertonestongstonictonnetoolstoothtootstopaztopedtopertopictoquetorchtorsotortetortstorustotaltotedtotemtotertotestouchtoughtourstoutstowedtoweltowertownstoxictoxintoyedtracetracktracttradetrailtraintraittramptramstrapstrashtrawltraystreadtreattreedtreestrekstrendtresstriadtrialtribetricetricktriedtriertriestriketrilltrimstriostripetripstritetrolltromptrooptropetrothtrotstrouttrovetrucetrucktruedtruertruestrulytrumptrunktrusstrusttruthtrysttubaltubastubbytubedtubertubestuckstuftstuftytuliptulletummytumortunastunertunestunictupleturboturfsturnsturpstuskstutortuttitutustuxestwaintwangtweaktweedtweentweettwerptwicetwigstwilltwinetwinstwirltwisttwitstwixttyingtykestypedtypestypostyresudderulcerultraumberumbraumpedunarmunaryunbarunboxuncapuncleuncutunderundidundueunfedunfitunfixunifyunionuniteunitsunityunjamunlitunmanunmetunpegunpenunpinunsayunsetuntieuntilunwedunwonunzipupenduppedupperupseturbanurgedurgerurgesurineusageusersusherusingusualusurpusuryuteriutteruvulavaguevalesvaletvalidvalorvaluevalvevampsvampyvanesvapidvaporvasesvastsvaultvauntveersveganveilsveinsveinyvelumvenalvendsvenomventsvenueverbsvergeversaversevervevestsvetchvetervexedvexesvialsvibesvicarvicesvideoviewsvigilvigorvilervillavillivimenvinesvinylviolaviperviralvireovirusvisasvisitvisorvistavitalvividvixenvocabvocalvoguevoicevoidsvoilavoilevolesvoltsvomitvotedvotervotesvouchvowedvowelvowervyingwackowackywadedwaderwadeswaferwaftswagedwagerwageswagonwahoowaifswailswaistwaitswaivewakedwakenwakeswalkswallswallywaltzwandswanedwaneswanlywantswardswareswarmswarnswarpswartswartywashywaspswastewatchwaterwattswavedwaverwaveswaxedwaxenwaxesweanswearswearyweavewebbyweberwedgeweedsweedyweeksweenyweepsweepyweestweighweirdweirsweldswellswellyweltswendswetlywhackwhalewhamswharfwhatswheatwheelwhelkwhelpwhenswherewhetswhichwhiffwhilewhimswhinewhinywhipswhirlwhirswhiskwhistwhitewhizzwholewhompwhoopwhorlwhosewickswidenwiderwideswidowwidthwieldwifeswikiswildswiledwileswillswiltswimpswimpywincewinchwindswindywingswinkswipedwiperwipeswiredwireswisedwiserwiseswispswispywitchwithywittywiveswizenwokenwolfswomanwombswomenwonkywoodswoodywooedwooerwoofswoolswoozywordswordyworksworldwormswormyworryworseworstworthwouldwoundwovenwowedwrackwrapswrathwreakwreckwrenswrestwringwristwritewritswrongwrotewrungwryerwrylywurstxenonxylemyachtyahooyamenyanksyappyyardsyarnsyawedyawnsyearnyearsyeastyellsyelpsyesesyetisyieldyikesyodelyogicyogisyokedyokelyokesyolksyoungyoursyouthyowlsyuccayuckyyummyyurtszappyzebrazeroszestszestyzilchzincszingyzippyzlotyzonalzonedzoneszooms'};
+function isWord(w){
+  var L=w.length,d=WORDS[L];if(!d)return false;
+  var lo=0,hi=d.length/L-1;
+  while(lo<=hi){var m=(lo+hi)>>1,x=d.substr(m*L,L);if(x===w)return true;if(x<w)lo=m+1;else hi=m-1;}
+  return false;
+}
 /* A. Guess the word */
 function scoreGuess(guess,word){
   var res=[],rem=word.split(''),i,k;
@@ -3383,6 +3574,11 @@ var wordPuz={id:'word',name:'Guess the word',
       if(cur.length<L){
         msg.textContent='Type '+L+' letters first.';sfx('soft');
         var R=rows[st.g.length].el;R.classList.remove('shake');void R.offsetWidth;R.classList.add('shake');
+        return;
+      }
+      if(cur!==word&&!isWord(cur)){
+        msg.textContent='That is not a word I know. Try another.';sfx('soft');
+        var R2=rows[st.g.length].el;R2.classList.remove('shake');void R2.offsetWidth;R2.classList.add('shake');
         return;
       }
       st.g.push(cur);cur='';
@@ -3497,7 +3693,7 @@ var sortPuz={id:'sort',name:'Sort it',
 };
 
 /* C. Word garden: common words set the goal; any real word is accepted */
-var GARDEN={"achst":"ash cash cast cat catch cats chat has hat hats sat that|aah acc acct act acts aha asst att attach casa casts cha chats hash hast hatch sac sacs sash sass scat scats shah shahs stacc stash stat stats tach tact tass tat tats thatch","amnpt":"ant man map mat nap pan pant pat tan tap|amp amt ana anat ann anna anta app apt ataman atm atman att attn mam mama mamma mana manana manat manna manta naan natant pam pampa panama pap papa tam tamp tana tat","odght":"dog dot good got hog hood hot odd too|dodo doggo dogtooth god godhood goo hod hoo hoodoo hoot oho ooh otto tho tod tog toot tooth tot","inpst":"inn its pin pins pip pit sip sit snip spin tin tins tip tips|iii init innit inns insist insists inst int inti intis nisi nit nits pint pints pipit pipits pippin pippins pips pits psi psis sin sins sips sis sits snips snit snits spins spit spits stint stints tint tints titi titis","edhnt":"den dent end hen need net teeth ten tend tent the then|dded deed detent detente edh entente ethene heed heeded hent nee needed netted ted tee teen teethe tended tenet tenne tenth teth thee","ubnst":"bun buns bus but nun nut nuts sun tub|bub bubs bunt bunts buss bust busts buts butut bututs nub nubs nuns snub snubs stub stubs stun stuns stunt stunts sub subs sunn suns suss tubs tun tuns tut tuts tutu tutus usu","ohpst":"hoop hop hops hot pop post pot pots shop shot spot stop too top tops|hoo hoops hoot hoots hosp host hosts hotpot hotpots hots hotshot hotshots oho ohs ooh oohs oops opp opt opts otto pho phot photo photos phots pooh poohs pops pos posh poss posts potshot potshots potto pottos shoo shoos shoot shoots shops shots soot sooth sooths sop soph sops sot sots spots stoop stoops stops stoss tho toot tooth toots tosh toss tosspot tot tots","ednrs":"den dress end ends need red see seed seen send|dded deed deer dense der dree dresser dressers dresses ere erne ernes err errs esse nee needed needs nerd nerds ness nesses redd redden rede redness redress reds reed rend render renders rends resend seeded seeder seeders seeds seer seeress sees sender sends sene sense senses sere serene sneer sneers","idgnp":"did dig din dip inn pig pin pip|dding digging ding dinning dipping dpi gid gig gigging ginning ign iii ind indign inning nipping pidgin piggin pigging ping pinning piping pippin pipping","ampst":"map maps mat mats pass past pasta pat sat stamp tap taps|amass amp amps amt app apps apt asap asp asps asst atm att mam mama mamas mamma mams mass mast masts pam pampa pampas pap papa papas paps pastas pasts pats sap saps sass spa spam spams spas spasm spasms spat spats stamps stat stats tam tamp tamps tams tapas tass tat tats","enpst":"nest net nets pen pens pet pets see seen sent set step ten tent test|entente ententes epee epees esp esse nee ness nesses nests peen peens peep peeps penne pensee pent pep peps pest pests seep seeps sees sene sennet sense senses sente sepses sept septet septets septs sestet sestets sets sett settee settees setts spent steep steepen steeps stent stents steppe steppes steps stet stets tee teen teens tees tenet tenets tenne tens tense tenses tents tepee tepees testee testees testes tests tsetse tsetses","odgln":"dog doll gold good log long nod noon odd old|dodo doggo dol don dong god gong goo googol goon logo logon loll loo loon nog nolo non","acrst":"art car cars cart cast cat cats rat rats sat star start|acc acct act acts arc arcs arr arras arts asst astr att attar attract attracts caracara carat carats carcass carts casa cascara cascaras casts cataract crass rata sac sacra sacs sass scar scars scat scats stacc stars starts stat stats strata tact tar tars tartar tartars tass tat tats tract tracts trass","ealst":"ate east eat eats late less let sea seal seat see sell set tale tea tell test|alae alate ale alee ales allee allele alleles asses assess assesses asset assets atlases attest attests ease easel easels eases eel eels elate elates ell ells else esse estate estates eta etas lase lases lasses latest latte lattes lea leal leas lease leases least lee lees leet lessee lessees lesses lets sale sales sallet sallets sasses sate sateless sates seals seas seats seel seels sees sells sestet sestets seta setae sets sett settee settees settle settles setts slate slates sleet sleets stale stales stases state states steal steals steel steels stela stelas stele steles stellate stet stets tael tales tasse tassel tassels tasses tasset tassets taste tastes tattle tattles teal teals teas tease teasel teasels teases tee tees tel tells telltale tels tesla teslas testa testas testate testates testee testees testes tests tsetse tsetses","aeprt":"ape art ate ear eat paper part pat pea pear rat tap tape tea tear trap treat|aerate apart app appear apt apter are area arete arr arrear att attar eater era errata eta pap papa paperer par para parapet pare parer parr parterre pate patter peart peat prate prater prepare pretreat rap raper rapparee rappee rapper rapt rare rata rate rater ratter rattrap reap reaper rear reata repaper repartee repeat repeater taper tapper tappet tar tare tarp tarpaper tartar tartrate tat tater tatter terra tetra trapper treater","odntw":"dot down nod noon not now odd own ton too tow town two won wood wow|dodo don dow downtown non nowt onto otto tod toot tot wont woo wot","taehm":"ate eat hat heat mat meat meet met tame tea team teeth that the them|amt atm att emmet eta hamate hate heath mahatma mammet mate matte meta mete tam tat teammate tee teem teethe teth thee theme theta","odlpt":"doll dot loop lot odd old plot pod pool pop pot told too tool top|dodo dol dollop dolt loll lollop loo loot lop lotto opp opt otto plod plop pol poll polo pood potto tod toll toot tot","obltw":"blow boo boot bow bowl lot low owl too tool tow two wool wow|blob blot blotto bob boll bolo bolt bot bott bowwow lob lobo loll loo loot lotto obb otto toll toot tot woo wot","odlrw":"doll door low odd old owl rod roll row wood wool word world wow|dodo dol dolor dor dow droll drool loll loo lord odor ord ordo roo rood wold woo","tenor":"net not note otter root rot ten tent toe ton tone too torn tree|enroot entente enter enteron entree ert eterne netter nonet onto ort otto rennet rent renter rete retene retort retro rooter rote rotenone rotor rotten rotter rte tee teen teeter tenet tenne tenno tenon tenor tenter terete tern terr terrene terret terror tetter toner tonne toot tooter tor tore torero torr torrent tort torte tot tote totter totterer treen tret tron trot trotter","taben":"ant ate bat beat bent bet eat neat net tan tea ten tent|abate abet anat anent anta ante antenna antennae att attn bant bate batt batten beaten beet bennet beta betta eaten enate entente eta etna natant neaten tab tana tannate tat tee teen tenant tenet tenne","adnps":"add and dad nap naps pad pan panda pans pass sad sand snap|adds ana anas ann anna annas app apps asap asp asps assn dada dadas dads dap naan naans pads panada pandas pap papa papas paps sands sans sap saps sass snaps spa span spans spas","ebflt":"bee bell belt bet elf fee feel feet fell felt left let tell|beef beet beetle befell bel belle betel bleb ebb eel eff effete eft ell feeble fete fettle flee fleet lee leet tee tel","aclmp":"all call calm camp cap clap lamp lap llama map pal palm|acc ala alp alpaca amp app appall cal calla calpac cam clam clamp lac lam lama mac mall malm mam mama mamma mammal pall palp pam pampa pap papa papal","ebstw":"bee bees best bet see set sew sweet test web west wet|beet beets beset besets bests bets ebb ebbs esse ewe ewes sees sestet sestets sets sett settee settees setts sews stet stets stew stews sweets tee tees testee testees testes tests tsetse tsetses twee tweet tweets webs wee wees wets wettest","adlpy":"add all dad day lady lap lay pad pal pay play|ala allay ally allyl alp app appall apply dada daddy dally dap dyad lad paddy pall palp pap papa papal papaya pappy payday playa pya yap yappy","laefp":"all apple elf fall feel fell flap lap leaf pal peel|ala alae ale alee alfalfa allee allele alp appall appeal appel appellee eel ell falafel fallal feal fella flea flee lapel lea leal leap lee paella pale pall palp papal peal pelf plea","ebdno":"bed bee bend bone den doe done end need none one|bedded been benne bobbed bode boned bonne dded deb deed dobbed donee donne donnee ebb ebon eddo eon neb nee needed neon nodded node oboe ode odeon","oclnw":"clown cool cow low noon now owl own won wool wow|coco cocoon col coll colon con conn coo cowl loco loll loo loon nolo non woo","edfls":"elf fed fee feed feel fell less see seed sell sled|dded deed def del dele dell dells eel eels eff effs eld ell ells else esse feds feeds feels fees fells fess fesses flee flees lee lees lessee lessees lesses seeded seedless seeds seel seels sees self selfless sells sledded sleds","odfrt":"door dot food foot fort odd rod roof root rot too|dodo doff dor foo for ford fordo fro odor off oft oof ord ordo ort otto roo rood rotor tod toff toft toot tor torr tort tot trod trot","egmst":"egg eggs gem get meet mess met see set stem test|egest egests emmet emmets esse esteem esteems gee gees geese gems gets meets meg megs mem meme memes mems meseems messes mestee mete metes mtge seem seems sees sem sememe sestet sestets sets sett settee settees setts stems stet stets stge tee teem teems tees testee testees testes tests tmeses tsetse tsetses","ehnos":"hen hens hose none nose one see seen she shoe shoes|eon eons esse hone hones hoses nee neon ness nesses noes nones nonsense noose nooses noses noshes oneness ones sees sene sense senses sheen shes shone sone sones","ehrst":"her here rest see set she teeth test the three tree|ere err errs ersh erst ert esse ester esters ether heres heths reest rests rete rhet rte seer seeress sees seethe seethes sere sestet sestets sets sett settee settees setter setts sheer sheers sheet sheets shes steer steers stere stet stets street streets stress stresses tee tees teeter teeters teethe teethes terete terr terret terse testee testees tester testers testes tests teth tether tethers teths tetter thee thees there these theses threes thresh thresher threshes trees tres tress tresses tret tsetse tsetses","ielnp":"inn lie line lip nine pie pile pin pine pip pipe|iii ill inline lei lien lii lin linen linin linn nil ninepin penile penni pilei pili pill pipeline pippin","ohlpw":"hoop hop how loop low owl pool pop who wool wow|hollow holp hoo howl loll lollop loo lop oho ooh opp pho plop plow pol poll polo pooh pow powwow whoop whop woo","abdny":"add and any baby bad ban band bay dad day|aba abb abba aby ana ann anna baa baba banana bandanna bandy banyan dab dada daddy dandy dyad naan nab nanny nay","adhls":"add all ash dad dash had hall has sad salad|aah adds aha ala alas dada dadas dads dah dahl dahls dahs halal halala hallah hallahs halls hash lad lads lash lass sal salads salsa salsas sash sass shad shads shah shahs shall slash","daimn":"add aid and dad did dim din mad mid mind|adman admin amid dada daman diam ind madam madman maid maidan midi naiad","admry":"add arm dad day mad may ram ray yam yard|armada army arr array dada daddy damar dammar dram drama dray dryad dyad madam mam mama mamma mammary mammy mar mara marry maya mayday rad radar rya yardarm","eagps":"age ape egg eggs page pea peas peg sea see|agape agee ages apes appease appeases apse apses asepses asses assess assesses ease eases epee epees esp esse gape gapes gases gasses gee gees geese pages pase passage passages passe passes peag peags peep peeps pegs pep peps sage sages sasses seas seep seepage seeps sees sepses spae","ahlpt":"all hall hat lap pal pat path tall tap that|aah aha ala alp alpha alt app appall apt atlatl att halal halala hallah halt hap lat lath pah palatal pall palp pap papa papal phat plat tala tat","ebgls":"bee bees beg bell egg eggs leg less see sell|begs bel belle belles bells bels bleb blebs bless blesses ebb ebbs eel eels ell ells else esse gee gees geese gel gels glebe glebes glee lee lees leges legless legs lessee lessees lesses seel seels sees sells","obnrw":"boo born bow brown noon now own row won wow|bob bonbon bonobo boon boor bor boron borrow bowwow bro brow non nor obb orb rob roo woo worn","ocdkl":"clock cod cold cook cool doll lock look odd old|clod coco col coll coo doc dock dodo dol kolo koodoo kook loco loll loo","ocrtw":"cot cow crow root rot row too tow two wow|coco coo coot cor corr oct orc ort otto roc rococo roo rotor toot tor torr tort tot trot trow woo wort wot","ndefi":"den din dine end fin find fine inn need nine|defend defended define defined denied dinned effendi fen fend fiend finned ind indeed indef indene indie infin nee needed nide niff","idprt":"did dip dirt drip pip pit rid rip tip trip|dir dit dpi iii pipit rit titi","odmnp":"moo mood moon mop nod noon odd pod pond pop|dodo dom don doom mod mom mon mono nom non opp pom pomp pompom pood","eilmt":"let lie lime meet melt met tell tie tile time|eel elem elemi elite ell elm emit emmet item lee leet lei lemme lite little mel melee mem meme mete mettle mile millet millieme millime mime mite tee teem tel title tittle","neitw":"inn net new nine ten tent tin twin went win|entente entwine init innit int intent inti intine intwine nee newt nineteen nit nitwit teen tenet tenne tine tint tween twine ween weenie wen wienie","nikot":"ink inn into knit knot noon not onion tin ton|inion init initio innit int inti ion kin kinin kink kino ninon nit non nook notion oink onto tint","eabsy":"base bee bees bye easy eye sea see yes|abase abases abbe abbes abbess abbesses abbey abbeys abysses asses assess assesses aye ayes babe babes bases basses bey beys byes ease eases ebb ebbs essay essays esse eyas eyases eyes sasses seas sees yea yeas yeses","tabho":"bat bath boat boot both hat hot that too|abbot att baht batt booth bot bott hoot oat oath otto tab taboo tat tattoo tho toot tooth tot","ablmy":"all baby ball bay lamb lay llama may yam|aba abb abba abl aby ala alb alba allay ally allyl amyl baa baba bal bally balm balmy blab blamably lab lablab lam lama mall malm mam mama mamba mamma mammal mammy maya myall","eadft":"ate date eat fade fed fee feed feet tea|dated dded dead deaf deed def defeat defeated deft eff effete eft eta fate fatted feat feta fete taffeta tatted ted tee","daeln":"add and dad den end land lead lend need|addend addenda addle aneled dada dale dandle dded dead deaden deal dean dedal deed del dele dell eland eld ennead lad lade laden ladle leaden needed needle","ademp":"add ape dad damp mad made map pad pea|amp app dada dame dammed damped dap dead edamame edema madam madame mam mama mamma mapped mead padded pam pampa pap papa","dagor":"add dad dog door drag good odd road rod|ado ardor dada dado dag dago darg dodo doggo doodad dor dora dorado gad goad god grad odor ogdoad ord ordo rad radar rood","adhrt":"add art dad dart had hard hat rat that|aah aha arr att attar dada dah dat data drat haar hardhat hart rad radar rah rata rath tad tahr tar tartar tat thar trad","eagtv":"age ate eat egg gate gave get tea vet|agate agave agee ave eatage eave eta eve gavage gee tee veg vegetate","saehw":"ash has saw sea see sew she was wash|ashes asses assess assesses awash awes ease eases esse ewes hash hashes haws hawse hawses heehaws hews sash sashes sass sasses saws seas sees seesaw seesaws sews shah shahs shaw shes shew shews shh ssh swash swashes washes waws wees","tahin":"ant hat hint hit tan than that thin tin|ait anat anta anti att attain attaint attn init innit int inti natant ninth nit tahini tain taint tana tanh tannin tat tint titan titania titi titian","anrty":"ant any art ran rat ray tan tray yarn|ana anat ann anna anta arr arrant array arty att attar attn atty naan nanny nary natant natty nay rant rata ratan rattan ratty rya tana tantara tantra tar tarn tarry tartan tartar tarty tat tatty tayra tyranny tyrant","ibept":"bib bit bite pie pip pipe pit tie tip|bibb bitt iii petit petite piet pipette pipit tippet titi","obnpt":"boo boot noon not pop pot ton too top|bob bonbon bonobo boon bop bot bott non obb onto opp opt otto pontoon potto toot tot","odemr":"doe dome door moo mood more odd rod room|demo demode dodder dodo doer dom doom dor dorm dormer eddo emo erode error memo mod modded mode modem mom moor ode odor ord order ordered orderer ordo ore redo rode rodeo roe rom romeo roo rood roomer","idhps":"did dip dish hid hip his pip ship sip|dips dis dpi hips hispid hiss iii phi phis phish pips pish psi psid psis ships sips sis","odhpr":"door drop hood hoop hop odd pod pop rod|dodo dor dorp droop hod hoo hoodoo hor horror odor oho ooh opp ord ordo pho pood pooh poor pro prod prop propr rho roo rood","idkns":"did din ink inn kid kind kiss sink skin|dink dins dis disk disks iii ind inns kids kidskin kin kinds kinin kink kinks nisi sin sinks sins sis siskin siskins ski skid skids skink skinks skins skis","dilmo":"did dim doll lid mid mild mood odd old|dido dill dodo dol dom doom idiom idol lido midi mod mold olid","tehlo":"hot let lot teeth tell the toe too tool|helot holt hoot hotel leet lethe loot lotto otto tee teethe tel teth thee theol tho thole tole toll toot tooth tootle tot tote","ehlps":"help less peel see sell she sheep shell sleep|eel eels ell ells else epee epees esp esse heel heelless heels hells helpless helps hep lee lees lessee lessees lesses peels peep peeps pep peps seel seels seep seeps sees sells sepses shells shes sleeps spell spells","nekow":"knee know new none noon now one own won|enow eon keen ken keno knew known nee neon non nook ween wen wonk","ofglw":"fog glow golf log low owl wolf wool wow|flog flow fol foll follow foo fool fowl goo goof googol logo logoff loll loo off oof wog woo woof","uglmp":"gum lump mug mum plug plum pull pump pup|glum gull gulp lug lull lulu mull mump muumuu plump pug pul pulp ump","ohktw":"hook hot how too took tow two who wow|hoo hoot kook koto kowtow oho ooh otto tho toot tooth tot wok woo wot","ohmnt":"hot month moo moon moth noon not ton too|hon hoo hoot mho mom mon mono moot mot motmot motto nom non ohm oho onto ooh otto tho tom toot tooth tot","tilos":"its list lit lost lot sit slot too tool|lilt lilts lists loot loots loti lots lotto ostosis otitis otto silt silts sits slit slits slots soloist soloists soot sot sots still stills stilt stilts stool stools stoss til till tills tilt tilts titi titis titlist titlists toil toils toll tolls tools toot toots toss tot tots","niosw":"inn noon now onion own snow soon win won|inion inns ion ions ninon nisi non noons owns sin sins snows son sons sown swoon swoons winnow winnows wino winos wins","omprt":"moo mop pop pot room root rot too top|mom moor moot mort mot motmot motor motto opp opt ort otto pom pomp pompom poor port potoroo potto pro prom promo prompt prop propr rom romp roo rotor tom toot tor torpor torr tort tot tromp troop trot","eabdg":"age badge bead bed bee beg edge egg|abbe adage agee babe bade baggage bagged bedded begged dabbed dded dead deb debag deed deg degage ebb egad gabbed gadded gagged gee","ablnp":"all ball ban lap nap pal pan plan|aba abb abba abl ala alb alba alp ana ann anna annal app appall baa baba bal banal banana bap blab lab lablab naan nab pall palp pap papa papal","acder":"add car card care dad ear race read|acc accede ace acre adder arc arcade are area areca arr arrear cad cade cadre caracara carder career carer ceca cedar dace dada dare darer dead dear decade decare dread drear era racer rad radar rare reader rear reread","tacno":"ant cat coat cot not tan ton too|acct act anat anatto annatto anta att attn cannot cant cantata canto canton coact concoct cont contact conto coot cotta cotton ctn natant oat oct octan octant onto otto taco tact tana tanto tat tattoo toccata toot tot","daflo":"add dad doll fold food load odd old|ado aldol dada dado daff dodo doff dol doodad fad fado fld flood lad offload","dahno":"add and dad had hand hood nod odd|ado dada dado dah dodo don dona donna doodad doodah hhd hod hoodoo","adswy":"add dad day sad saw say was way|adds assay assays away dada dadas daddy daddys dads daw daws days dyad dyads sass sassy saws says sway sways wad wads waw waws ways yaw yaws","aemnr":"arm ear man mane name near ram ran|amen ana ane anear ann anna are area arena arr arrear earn earner enema era mam mama mamma mana manana manna manner mar mara mare maremma mean merman naan nae rammer ranee rare ream reamer rear rename","aflnt":"all ant fall fan fat flat tall tan|aft ala alfalfa alt ana anat ann anna annal anta atlatl att attn faff fallal fatal flan lantana lat naan naff natal natant natl tala tana tat","rafmo":"arm far farm from ram roar roof room|afar armor aroma arr faro for fora form fro mar mara mfr moor mora oar ora raff roam rom roo","oaglt":"ago goal goat got log lot too tool|agog allot alto atoll galloot galoot gloat glottal goa goo googol gotta logo loll loo loot lota lotto oat olla otto tattoo tog toga tola toll toot tot total","pails":"lap lip pail pal pass pip sip slip|alp alps aplasia aplasias app appall appalls apps apsis asap asp asps laps lips lisp lisps pails paisa paisas palais pall pallia palls palp pals pap papa papal papas papilla paps pili pill pills pips psi psia psis salpa salpas sap saps sips slap slaps slips spa spall spas spill spills spp","lakow":"all koala look low owl walk wall wool|ala alk allow alow awl kola kolo law loll loo olla wallow","almrt":"all arm art llama mat ram rat tall|ala alar alarm alt altar amt arr atlatl atm att attar lam lama lar lat malar mall malm malt mam mama mamma mammal mar mara marl mart rall rata ratal tala tam tar tartar tat tram","anstw":"ant ants sat saw swan tan want was|ana anas anat ann anna annas anta assn asst att attn awn awns naan naans natant sans sass saws stat statant stats swans swat swats tana tans tass tat tats taw taws twas twats wan wanna wants wast wat watt watts waw waws","ebdfw":"bed bee dew fed fee feed few web|bedded bedew beef dded deb deed def dweeb ebb eff ewe webbed wed wedded wee weed","obdgw":"bog boo bow dog good odd wood wow|bob bod bowwow dob dodo doggo dogwood dow gob gobo god goo obb wog woo","ibdmr":"bib bird did dim mid rib rid rim|bibb bid birr brim dib dir ibid iii midi midrib mim mir","obdty":"body boo boot boy dot odd too toy|bob bobby bod booty bot bott dob dobby dodo dotty obb obdt otto tod toddy tody toot tot toyboy yob yobbo yod","ebgty":"bee beg bet bye egg eye get yet|beet beget bey byte ebb gee gey tee yegg","ibgnr":"bib big bin bring grin inn rib ring|bibb biggin binning birr brig gib gibing gig gigging ginning grig grigri grinning ign iii inning nib ribbing rig rigging ringing","obgrt":"bog boo boot got robot root rot too|bob boor bor borg bort bot bott bro gob gobo goo gro grog grot grotto obb orb org ort otto rob roo rotor tog toot tor torr tort tot trot","ocdhw":"cod cow hood how odd who wood wow|choc chow chowchow coco coho coo dhow doc dodo dow hoc hod hoo hooch hoodoo och oho ooh woo","defgo":"doe dog edge fed feed food good odd|dded deed def deg dodge dodo doff doge dogged doggo eddo fogdog fogged geod geode god ode","edfhr":"fed fee feed free her herd here red|dded deed deer def deferred deferrer deffer der dree edh eff ere err feeder heder heed heeded herder redd rede reed reef reefer ref refer referee referred referrer reffed","idlnw":"did din inn lid wild will win wind|dill iii ill ind lii lin linin linn nil","efgly":"egg elf eye fee feel fell leg yell|eel eff elegy ell felly fey flee fley gee gel gey glee gley lee leggy ley lye yegg","efmnt":"fee feet meet men met net ten tent|eff effete eft emf emmet entente fem feme femme fen fete mem meme mene mete mneme nee tee teem teen tenement tenet tenne","efsty":"eye fee feet see set test yes yet|eff effete effs eft efts esse eyes fees fess fesses fest fests fete fetes fey sees sestet sestets sets sett settee settees setts stet stets tee tees testee testees testes tests testy tsetse tsetses yeses yest","eglnt":"egg get leg let net tell ten tent|eel ell eng enl entente gee gel gene genet gent genteel gentle glee gleet glen lee leet lent nee neg nettle tee teen tel teleg telnet tenet tenge tenne","oehmp":"home hoop hop hope moo mop poem pop|emo hoo hoopoe memo mho mom mope ohm oho ooh oomph ope opp pho pom pome pomp pompom pooh pope","oelmn":"lemon melon mole moo moon none noon one|emo enol eon leno leone loll lone loo loom loon memo mol moll mom mon mono neon noel nolo nom non oenomel ole oleo omen","leosw":"less lose low owl sell slow well wool|eel eels ell ells else lee lees lessee lessees lesses loess loll lolls loo loos loose looses losel loses loss losses lossless lows ole oleo oles owls seel seels sells sewellel slew slews sloe sloes slows sol sole soles solo solos sols swell swells wells wools","oeptw":"pop pot toe too top tow two wow|ope opp opt otto owe poet pope poppet potto pow powwow toot tope topee tot tote woe woo wot","iflpt":"fit flip lift lip lit pip pit tip|fill fillip flit iii ill lii lilt pili pill pipit tiff til till tilt titi","oghnw":"hog how noon now own who won wow|gong goo goon gown hon hong hoo nog nohow non oho ooh wog woo","ihmst":"him his hit its miss mist sit this|hims hiss hist hits iii imit ism isms mim mishit mishits mists mitis mitt mitts shim shims shits sim sims sis sits smith smiths titi titis","oklrt":"look lot roll root rot too took tool|kolo kook kor koto loll loo loot lotto ort otto roo rook rotl rotor toll toot tor torr tort tot troll trot","olnty":"lot noon not only ton too tool toy|loll lolly loo loon loony loot lotto nolo non nylon onto otto toll tolly tolyl tony toot tot yon","torsy":"root rot sort story too toy toys try|ort orts otto roost roosts roots rotor rotors rots soot sooty sorts sot sots stor storys stoss str stroy sty stys syst toot toots tootsy tootsys tor torr torrs tors torso torsos tort torts toss tot tots trot trots troy troys trys tryst trysts ttys tyro tyros","abcdl":"add all bad ball cab call dad|aba abaca abb abba abl acc ala alb alba baa baba bal bald ballad blab cabal cad cal calla clad dab dada lab lablab lac lad","abcnr":"ban barn cab can car crab ran|aba abaca abb abba abbr abr acc ana ann anna arb arc arcana arr baa baba banana banc bar barb barranca bra bran cabana canc cancan canna caracara carbarn naan nab narc","dabhi":"add aid bad dad did had hid|bid dab dada dah dib hhd ibid","abdpt":"add bad bat dad pad pat tap|aba abb abba adapt app apt att baa baba bap batt dab dada dap dat data pap papa tab tad tat","eabkp":"ape bake beak bee keep pea peak|abbe akee apeak babe beep ebb eek eke epee kea kebab keek kep peba peek peep peke pep","acehp":"ape cap cape each heap pea peach|aah acc ace ache aha apace apache app cache ceca cha chap chape cheap ephah hae hap pace pacha pah pap papa peace","dagil":"add aid dad did dig glad lid|algid dada dag diag dial dill gad gadid gid gild lad laid","daikp":"add aid dad did dip kid pad|dada dak dap dpi kadi paid ppd","damot":"add dad dot mad mood odd toad|ado dada dado dat data dato dodo dom doodad doom madam mod tad tod","eafrs":"ear ears fee free safe sea see|are area areas ares arrases arrear arrears asses assess assesses ease eases eff effs era eras erase eraser erases ere err errs esse fare fares fear fears fees fess fesses frae frees rare rares rear rears reef reefer reefs ref refer referee referees referrer refs safes sasses seafarer sear sears seas seer seeress sees sere serf serfs","eaktw":"ate eat take tea wake week wet|akee awake awe eek eke eta ewe kea keek teak tee tweak twee tweet weak wee weka","paeny":"ape nap pan pay pea pen penny|apnea app epee nape nappe nappy neap paean pane panne pap papa papaya pappy payee pean peen peep penna penne pep peppy pya pye yap yappy yep","tafop":"fat foot pat pot tap too top|afoot aft apt atop att ftp oat oft opt otto potato potto tat tattoo toff toft toot tot","pagit":"gap pat pig pip pit tap tip|app apt pap papa pipit pita pitapat pitta ptg","aglpw":"all gap lap pal paw wag wall|aga ala alg alga algal alp app appall awl gag gaga gal gala gall gawp lag law pall palp pap papa papal pawl pawpaw plagal waw","ahmny":"any ham hay man many may yam|aah aha amah ana ann anna ayah hammy mam mama mamma mammy mana manana manna maya myna naan nah nanny nay yah","ahpsy":"ash happy has hay pass pay say|aah aha app apps asap ashy asp asps assay assays ayah ayahs hap hash hasp hasps hays hypha pah pap papa papas papaya papayas pappy pappys paps pash pasha pashas pays pya pyas sap sappy saps sash sashay sashays sass sassy says shah shahs shay shays spa spas spay spays yah yap yappy yaps","aimpr":"aim air arm map pair ram ramp|ami amimia amp app arapaima aria arr imam impair maim mam mama mamma mar mara maria pam pampa pap papa par para parr pram rap ria","oamnw":"moo moon noon now own won wow|ammo anoa anon mammon moa moan mom mon mono mow nom noma non woman woo","bcetu":"bee bet but cub cube tub tube|beet bub butte butut cubeb ebb","obckt":"boo book boot cook cot too took|bob bock bot bott cob coco coo cookbook coot kob kobo kook koto obb oct otto toot tot","ebdhs":"bed bee bees see seed she shed|bedded beds dded deb debs deed ebb ebbs edh esse heed heeded heeds seedbed seedbeds seeded seeds sees sheds shes","ubdgm":"bud bug dug gum mud mug mum|bub dub dud dumb dumdum muumuu","ibdnt":"bib bin bit did din inn tin|bibb bid bind bitt dib dint dit ibid iii ind init innit int inti nib nit nitid tidbit tint titi","eblwy":"bee bell bye eye web well yell|bel belle belly bey bleb blew ebb eel ell ewe lee ley lye webby wee welly yew","ubfnr":"bun burn fun fur nun rub run|bub buff bur burr furfur furn nub ruff urn","ibknp":"bib bin ink inn pin pink pip|bibb bikini iii kin kinin kink kip nib pipkin pippin","ubmpt":"bump but mum pump pup put tub|bub butut mump mut mutt muumuu pub putt tum tut tutu ump","icdep":"dice did dip ice pie pip pipe|cedi decide decided deicide die dipped dpi eide epic iii pic pice piece pipped","ocdet":"cod cot doe dot odd toe too|coco cocotte codded code coed coo cooee coot cote deco decoct doc dodo dote dotted eddo oct octet ode otto tod toot tot tote totted","ocdgm":"cod cog dog good moo mood odd|coco com comdg comm coo coom doc dodo doggo dom doom god goo mod mog mom","ocdnr":"cod corn door nod noon odd rod|coco cocoon codon con concord condo condor conn coo cor cord cordon corr croon doc dodo don donor dor non nor odor orc ord ordn ordo roc rococo rondo roo rood","ocgpt":"cog cot got pop pot too top|coco coo coop coot cop goo goop oct opp opt otto poco pogo potto tog toot topog tot","pchio":"chip chop hip hoop hop pip pop|coop cop hiphop hippo opp phi pho pic poco poi pooch pooh","ickpt":"kick kit pick pip pit tick tip|cit iii kip pic pipit tic tiki titi","edgmn":"den edge egg end gem men need|dded deed deem deg deme emend eng gee gene genned meed meg mem meme mend mended mene mneme nee needed neg","edgsu":"due edge egg eggs see seed use|dded deed deg dude dudes dues edges esse gee gees geese guess guesses sedge sedges seeded seeds sees segue segues sue suede sues susses used uses","edist":"see seed set side test tide tie|dded deed deist deists desist desists detest die dies diesis diet diets dissed disses edit edited edits eide esse ides issei seeded seeds sees seise sestet sestets sets sett settee settees setts sides sises site sites steed steeds stet stets stetted ted teds tee tees tested testee testees testes testis tests tides ties tsetse tsetses"};
+var GARDEN={"achst":"ash cash cast cat catch cats chat has hat hats sat that|aah act acts aha attach casts chats haha hash hatch sac sacs sash sass shah shahs stash tact tat tats thatch","amnpt":"ant man map mat nap pan pant pat tan tap|amp app apt mama mamma manna manta naan nan pap papa tamp tat","odght":"dog dot good got hog hood hot odd too|dodo dogtooth god godhood goo hoodoo hoot ooh tog toot tooth tot","inpst":"inn its pin pins pip pit sip sit snip spin tin tins tip tips|inns insist insists nip nips nit nits pint pints pipit pipits pippin pippins pips pits sin sins sips sis sits snips spins spit spits stint stints tint tints","edhnt":"den dent end hen need net teeth ten tend tent the then|deed deeded dented detent detente ended entente ethene heed heeded needed netted tee teed teen teethe teethed tended tenet tented tenth thee","ubnst":"bun buns bus but nun nut nuts sun tub|bunt bunts bust busts buts butt butts nub nubs nuns snub snubs stub stubs stun stuns stunt stunts sub subs suns suss tubs tut tuts tutu tutus","ohpst":"hoop hop hops hot pop post pot pots shop shot spot stop too top tops|hoops hoot hoots host hosts hotpot hotpots hotshot hotshots ooh oops opt opts photo photos pooh pops posh posts potshot potshots shoo shoos shoot shoots shops shots soot sooth sop sops spots stoop stoops stops toot tooth toots toss tosspot tot tots","ednrs":"den dress end ends need red see seed seen send|deed deeded deer deers dens dense denser dressed dresser dressers dresses ended ere err erred errs needed needs nerd nerds redden reddened redness redress reds reed rend render rendered renderer renders rends reseed reseeded reseeds resend seeded seeder seeders seeds seer seeress seers sees sender senders sends sense sensed senses serene serener sneer sneered sneers","idgnp":"did dig din dip inn pig pin pip|digging ding dinging dining dinning dipping gig gigging indign inning nip nipping pidgin piggin pigging ping pinging pining pinning piping pippin pipping","ampst":"map maps mat mats pass past pasta pat sat stamp tap taps|amass amp amps app apps apt asp asps mama mamas mamma mass mast masts pampas pap papa papas paps pastas pasts pats sap saps sass spa spam spams spas spasm spasms spat spats stamps tamp tamps tapas tat tats","enpst":"nest net nets pen pens pet pets see seen sent set step ten tent test|entente ententes epee epees nests peep peeps penne pensee pent pep peps pest pests seep seeps sees sennet sense senses sepses septet septets sestet sestets sets settee settees spent steep steepen steepens steepest steeps stent stents steppe steppes steps tee teen teens tees tenet tenets tens tense tenses tensest tents tepee tepees testee testees testes tests tsetse tsetses","odgln":"dog doll gold good log long nod noon odd old|dodo don god gong goo googol goon logo logon loll loo loon","acrst":"art car cars cart cast cat cats rat rats sat star start|act acts arc arcs arts attract attracts caracara carat carats carcass carts cascara cascaras casts cataract crass sac sacs sass scar scars stars starts strata tact tar tars tart tartar tartars tarts tat tats tract tracts tsar","ealst":"ate east eat eats late less let sea seal seat see sell set tale tea tell test|ale ales allele alleles assess assesses asset assets atlases attest attests ease easel easels eases eel eels elate elates else estate estates lasses latest latte lattes lea leas lease leases least lee lees lessee lessees lesses lest lets sale sales sallet sallets saltest sasses sate sateless sates seals seas seats sees sells sestet sestets sets settee settees settle settles slate slates sleet sleets stale stales stalest stases state states steal steals steel steels stellate tales tallest tassel tassels tasset tassets taste tastes tattle tattles teal teals teas tease teasel teasels teases tee tees tells telltale testate testates testee testees testes tests tsetse tsetses","aeprt":"ape art ate ear eat paper part pat pea pear rat tap tape tea tear trap treat|aerate apart app appear apt are area arrear eater era errata pap papa paperer par parapet pare parterre pate patter peat prate prater prepare preparer pretreat rap rapparee rappee rapper rapt rare rarer rate rater ratter rattrap reap reaper reappear rear repaper repartee repeat repeater retreat taper tapper tappet tar tarp tarpaper tart tartar tarter tartrate tat tater tatter tearer terra tetra trapper treater","odntw":"dot down nod noon not now odd own ton too tow town two won wood wow|dodo don downtown onto toot tot woo","taehm":"ate eat hat heat mat meat meet met tame tea team teeth that the them|hamate hate heath mahatma mammet mate matte mete tat teammate tee teem teethe thee theme theta","odlpt":"doll dot loop lot odd old plot pod pool pop pot told too tool top|dodo dollop dolt loll lollop loo loot lop lotto opt plod plop poll polo toll toot tot","obltw":"blow boo boot bow bowl lot low owl too tool tow two wool wow|blob blot blotto bob bolt bot bowwow lob loll loo loot lotto toll toot tot woo","odlrw":"doll door low odd old owl rod roll row wood wool word world wow|dodo droll drool loll loo lord odor woo","tenor":"net not note otter root rot ten tent toe ton tone too torn tree|enroot entente enter enteron entree eterne netter nonet onto reenter rennet rent renter retene retort retro rooter rote rotenone rotor rotten rottener rotter tee teen teeter tenet tenon tenoner tenor tenter terete tern terrene terret terror tetter toner tonne toot tooter tor tore torero torrent tort torte tot tote toter totter totterer trot trotter","taben":"ant ate bat beat bent bet eat neat net tan tea ten tent|abate abet ante antenna antennae batten beaten beet bennet beta eaten entente neaten tab tannate tat tee teen tenant tenet","adnps":"add and dad nap naps pad pan panda pans pass sad sand snap|adds ads app apps asp asps dads naan naans nan nans pads panada pandas pap papa papas paps sands sap saps sass snaps spa span spans spas","ebflt":"bee bell belt bet elf fee feel feet fell felt left let tell|beef beet beetle befell belle ebb eel effete feeble fete fettle flee fleet lee tee","aclmp":"all call calm camp cap clap lamp lap llama map pal palm|alp alpaca amp app appall calpac cam clam clamp lama mac mall mama mamma mammal pall pap papa papal","ebstw":"bee bees best bet see set sew sweet test web west wet|beet beets beset besets bests bets ebb ebbs ewe ewes sees sestet sestets sets settee settees sews stew stews sweetest sweets tee tees testee testees testes tests tsetse tsetses twee tweet tweets webs wee wees weest wets wettest","adlpy":"add all dad day lady lap lay pad pal pay play|allay ally alp app appall apply daddy dally lad pall pally pap papa papal papally papaya payday playa yap yappy yay","laefp":"all apple elf fall feel fell flap lap leaf pal peel|ale alfalfa allele alp appall appeal appellee eel falafel fallal fella flea flee lapel lea leap lee paella pale pall papal peal plea","ebdno":"bed bee bend bone den doe done end need none one|bedded been bended bobbed bode boded bonded boned booed deed deeded dobbed donnee ebb ebbed ended eon needed neon nodded node oboe ode","oclnw":"clown cool cow low noon now owl own won wool wow|cocoon colon con coo cowl loll loo loon woo","edfls":"elf fed fee feed feel fell less see seed sell sled|deed deeded dell dells eel eels else feds feeds feels fees felled fells fled flee flees led lee lees lessee lessees lesses seeded seedless seeds sees self selfless selfs sells sledded sleds","odfrt":"door dot food foot fort odd rod roof root rot too|dodo doff for ford fro odor off oft rotor toff toot tor tort tot trod trot","egmst":"egg eggs gem get meet mess met see set stem test|esteem esteems gee gees geese geest gems gets meets meme memes meseems messes mestee mete metes seem seems sees sememe sestet sestets sets settee settees stems tee teem teems tees testee testees testes tests tmeses tsetse tsetses","ehnos":"hen hens hose none nose one see seen she shoe shoes|eon eons hoe hoes hone hones hoses neon nones nonsense noose nooses noses noshes oneness ones sees sense senses sheen shone","ehrst":"her here rest see set she teeth test the three tree|ere err errs ester esters ether ethers heres hers reset resets rester rests retest retests seer seeress seers sees seethe seethes sestet sestets sets settee settees setter setters sheer sheerer sheerest sheers sheet sheets sher steer steerer steers street streets stress stresses tee tees teeter teeters teethe teethes terete terret terse terser tersest testee testees tester testers testes tests tether tethers tetter thee thees there theres these theses threes thresh thresher threshes trees tress tresses tsetse tsetses","ielnp":"inn lie line lip nine pie pile pin pine pip pipe|ill inline lei lien linen nil ninepin nip penile pill pipeline pippin","ohlpw":"hoop hop how loop low owl pool pop who wool wow|hollow howl loll lollop loo lop ooh plop plow poll polo pooh pow powwow whoop woo","abdny":"add and any baby bad ban band bay dad day|baa banana bandanna bandy banyan dab daddy dandy naan nab nan nanny nay yay","adhls":"add all ash dad dash had hall has sad salad|aah adds ads aha alas alls dads haha halal halala hallah hallahs halls hash lad lads lash lass salads salsa salsas sash sass shah shahs shall slash","daimn":"add aid and dad did dim din mad mid mind|admin amid dam madam madman maid maidan naiad","admry":"add arm dad day mad may ram ray yam yard|armada army array daddy dam dammar drama dryad madam mama mamma mammary mammy mar marry mayday radar yardarm yay","eagps":"age ape egg eggs page pea peas peg sea see|agape ages apes appease appeases apse apses asepses assess assesses ease eases epee epees gape gapes gases gasses gee gees geese pages passage passages passes peep peeps pegs pep peps sage sages sasses seas seep seepage seeps sees sepses","ahlpt":"all hall hat lap pal pat path tall tap that|aah aha alp alpha app appall apt atlatl haha halal halala hallah halt lath palatal pall pap papa papal tat","ebgls":"bee bees beg bell egg eggs leg less see sell|begs belle belles bells bless blesses ebb ebbs eel eels else gee gees geese gel gels glee lee lees legless legs lessee lessees lesses sees sells","obnrw":"boo born bow brown noon now own row won wow|bob bonbon bonobo boon boor boron borrow bowwow bro brow nor orb rob woo worn","ocdkl":"clock cod cold cook cool doll lock look odd old|clod coo doc dock dodo koodoo kook loll loo","ocrtw":"cot cow crow root rot row too tow two wow|coo coot croc orc roc rococo rotor toot tor tort tot trot woo","ndefi":"den din dine end fin find fine inn need nine|defend defended define defined denied dined dinned effendi ended fen fend fended fiend fined finned indeed indene indie needed","idprt":"did dip dirt drip pip pit rid rip tip trip|pipit","odmnp":"moo mood moon mop nod noon odd pod pond pop|dodo don doom mod mom mono pomp pompom","eilmt":"let lie lime meet melt met tell tie tile time|eel elite elm emit item lee lei little melee meme mete mettle mile millet millieme millime mime mite tee teem title tittle","neitw":"inn net new nine ten tent tin twin went win|entente entwine intent intine intwine newt nineteen nit nitwit teen tenet tine tint tween twine weenie wienie","nikot":"ink inn into knit knot noon not onion tin ton|initio ion kin kink nit nook notion oink onto tint","eabsy":"base bee bees bye easy eye sea see yes|abase abases abbess abbesses abbey abbeys abysses assess assesses aye ayes babe babes bases basses byes ease eases ebb ebbs essay essays eyes sasses seas sees yea yeas yeses","tabho":"bat bath boat boot both hat hot that too|abbot booth bot hoot oat oath tab taboo tat tattoo toot tooth tot","ablmy":"all baby ball bay lamb lay llama may yam|ably allay ally baa balm balmy blab blamably lab lablab lama mall mama mamba mamma mammal mammy yay","eadft":"ate date eat fade fed fee feed feet tea|added dated dead deaf deed deeded defeat defeated deft effete faded faffed fate fated fatted feat feta fete feted taffeta tatted tee teed","daeln":"add and dad den end land lead lend need|added addend addenda addle addled aneled annealed dale dandle dandled dead deaden deadened deal dean deed deeded dell eland ended ennead lad laded laden ladle ladled landed leaded leaden leaned led needed needle needled","ademp":"add ape dad damp mad made map pad pea|added amp aped app dam dame dammed damped dead edamame edema madam madame mama mamma mapped mead padded pap papa","dagor":"add dad dog door drag good odd road rod|ado ardor dodo doodad dorado goad god grad odor ogdoad radar","adhrt":"add art dad dart had hard hat rat that|aah aha data drat haha hardhat hart radar tad tar tart tartar tat","eagtv":"age ate eat egg gate gave get tea vet|agate agave eatage eave eve gavage gee tee veg vegetate","saehw":"ash has saw sea see sew she was wash|ashes assess assesses awash awes ease eases ewes hash hashes haws heehaws hews sash sashes sass sasses saws seas sees seesaw seesaws sews shah shahs shh swash swashes washes wees","tahin":"ant hat hint hit tan than that thin tin|anti attain attaint ninth nit tahini taint tannin tat tint titan titania titian","anrty":"ant any art ran rat ray tan tray yarn|arrant array arty naan nan nanny natty nay rant rattan ratty tantara tantra tar tarry tart tartan tartar tat tatty tyranny tyrant yay","ibept":"bib bit bite pie pip pipe pit tie tip|petit petite pipette pipit tippet titbit","obnpt":"boo boot noon not pop pot ton too top|bob bonbon bonobo boon bop bot onto opt pontoon toot tot","odemr":"doe dome door moo mood more odd rod room|demo demode demoed dodder doddered dodo doer domed doom doomed dorm dormer erode eroded error memo mod modded mode modem mom mooed moor moored odder ode odor odored order ordered orderer ore redo reorder rode rodeo roe roomed roomer","idhps":"did dip dish hid hip his pip ship sip|dips hips hispid hiss phish pips ships sips sis","odhpr":"door drop hood hoop hop odd pod pop rod|dodo droop hoodoo horror odor ooh pooh poor pro prod prop","idkns":"did din ink inn kid kind kiss sink skin|dins disk disks inks inns kids kidskin kin kinds kink kinks kins sin sinks sins sis siskin siskins ski skid skids skins skis","dilmo":"did dim doll lid mid mild mood odd old|dill dodo doom idiom idol lido mod mold","tehlo":"hot let lot teeth tell the toe too tool|hoot hotel loot lotto tee teethe thee toll toot tooth tootle tot tote","ehlps":"help less peel see sell she sheep shell sleep|eel eels else epee epees heel heelless heels helpless helps lee lees lessee lessees lesses peels peep peeps pep peps seep seeps sees sells sepses shells sleeps spell spells","nekow":"knee know new none noon now one own won|eon keen ken knew known neon nook woken","ofglw":"fog glow golf log low owl wolf wool wow|flog flow follow fool fowl goo goof googol logo logoff loll loo off woo woof","uglmp":"gum lump mug mum plug plum pull pump pup|glum gull gulp lug lull lulu mull muumuu plump pug pulp ump","ohktw":"hook hot how too took tow two who wow|hoot kook kowtow ooh toot tooth tot wok woo","ohmnt":"hot month moo moon moth noon not ton too|hoot mom mono moot motmot motto ohm onto ooh tom toot tooth tot","tilos":"its list lit lost lot sit slot too tool|lilt lilts lists loot loots lots lotto ostosis otitis silt silts sits slit slits slots soloist soloists soot still stills stilt stilts stool stools til till tills tilt tilts titlist titlists toil toils toll tolls tools toot toots toss tot tots","niosw":"inn noon now onion own snow soon win won|inns ion ions noons onions owns sin sins snows son sons sown swoon swoons winnow winnows wins","omprt":"moo mop pop pot room root rot too top|mom moor moot motmot motor motto opt pomp pompom poor port potoroo pro prom promo prompt prop romp rotor tom toot tor torpor tort tot tromp troop trot","eabdg":"age badge bead bed bee beg edge egg|adage added aged baaed babe bade badged baggage bagged beaded bedded begged dabbed dead deed deeded degage ebb ebbed edged egged gabbed gadded gagged gee geed","ablnp":"all ball ban lap nap pal pan plan|alp app appall baa banal banana bap blab lab lablab naan nab nan pall pap papa papal","acder":"add car card care dad ear race read|accede acceded ace aced acre acred added adder arc arcade arcaded arced are area arrear cad cadre caracara carded carder cared career careered carer cedar dare dared dead deader dear dearer decade decare dread dreaded eared era raced racer radar rare rared rarer reader rear reared reread","tacno":"ant cat coat cot not tan ton too|act anatto annatto cannot cant cantata canto canton concoct contact coot cotton oat octant onto taco tact tat tattoo toccata toot tot","daflo":"add dad doll fold food load odd old|ado dodo doff doodad fad flood lad offload","dahno":"add and dad had hand hood nod odd|ado dodo don doodad doodah hoodoo","adswy":"add dad day sad saw say was way|adds ads assay assays away daddy dads days sass sassy saws says sway sways wad wads ways yaw yay","aemnr":"arm ear man mane name near ram ran|amen are area arena arrear earn earner enema era mama mamma manna manner mar mare maremma mean meaner merman naan namer nan nearer ramen rammer rare rarer ream reamer rear rearm rename reran","aflnt":"all ant fall fan fat flat tall tan|aft alfalfa atlatl faff fallal fatal flan lantana naan nan natal tat","rafmo":"arm far farm from ram roar roof room|afar armor aroma for form fro mar moor oar roam","oaglt":"ago goal goat got log lot too tool|agog allot alto atoll galloot galoot gloat glottal goo googol logo loll loo loot lotto oat tattoo tog toga toll toot tot total","pails":"lap lip pail pal pass pip sip slip|alp alps aplasia aplasias app appall appalls apps asp asps laps lips lisp lisps pails palais pall pallia palls pals pap papa papal papas papilla paps pill pills pips sap saps sips slap slaps slips spa spas spill spills","lakow":"all koala look low owl walk wall wool|allow awl law loll loo wallow","almrt":"all arm art llama mat ram rat tall|alarm altar atlatl lama mall malt mama mamma mammal mar mart tar tart tartar tat tram","anstw":"ant ants sat saw swan tan want was|naan naans nan nans sass sawn saws statant swans swat swats tans tat tats wan wants watt watts","ebdfw":"bed bee dew fed fee feed few web|bedded beef beefed deed deeded dweeb ebb ebbed ewe webbed wed wedded wee weed weeded","obdgw":"bog boo bow dog good odd wood wow|bob bod bowwow dodo dogwood gob god goo woo","ibdmr":"bib bird did dim mid rib rid rim|bid brim midrib","obdty":"body boo boot boy dot odd too toy|bob bobby bod booty bot dodo dotty toddy toot tot toyboy yob","ebgty":"bee beg bet bye egg eye get yet|beet beget byte ebb gee tee","ibgnr":"bib big bin bring grin inn rib ring|biggin binning bribing brig bringing gibing gig gigging grigri grinning inning nib ribbing rig rigging ringing","obgrt":"bog boo boot got robot root rot too|bob boor bot bro gob goo grotto orb rob rotor tog toot tor tort tot trot","ocdhw":"cod cow hood how odd who wood wow|choc chow chowchow coo doc dodo hoodoo ooh woo","defgo":"doe dog edge fed feed food good odd|deed deeded defog defogged dodge dodged dodo doff doffed dogged edged egged fogdog fogged geed geode god goofed ode offed","edfhr":"fed fee feed free her herd here red|deed deeded deer deferred deferrer deffer ere err erred feeder feer freed freer heed heeded herded herder reed reef reefed reefer ref refer referee refereed referred referrer reffed","idlnw":"did din inn lid wild will win wind|dill ill nil","efgly":"egg elf eye fee feel fell leg yell|eel elegy flee gee gel glee lee leggy lye","efmnt":"fee feet meet men met net ten tent|effete entente fen fete meme mete tee teem teen tenement tenet","efsty":"eye fee feet see set test yes yet|effete eyes fees fest fests fete fetes sees sestet sestets sets settee settees tee tees testee testees testes tests testy tsetse tsetses yeses","eglnt":"egg get leg let net tell ten tent|eel entente gee gel gene gent genteel gentle glee glen lee lent nettle tee teen telnet tenet","oehmp":"home hoop hop hope moo mop poem pop|hoe hoopoe memo mom mope ohm ooh oomph pomp pompom pooh pope","oelmn":"lemon melon mole moo moon none noon one|eon loll lone loo loom loon memo mom mono neon noel oenomel omen","leosw":"less lose low owl sell slow well wool|eel eels else lee lees lessee lessees lesses loll lolls loo loos loose looses loses loss losses lossless lows owls sells sewellel slew slews sloe sloes slows sole soles solo solos swell swells wells wools","oeptw":"pop pot toe too top tow two wow|opt owe poet pope poppet pow powwow toot tot tote woe woo","iflpt":"fit flip lift lip lit pip pit tip|fill fillip flit ill lilt pill pipit tiff til till tilt","oghnw":"hog how noon now own who won wow|gong goo goon gown nohow ooh woo","ihmst":"him his hit its miss mist sit this|hims hiss hits isms mishit mishits mists mitt mitts sim sims sis sits smith smiths","oklrt":"look lot roll root rot too took tool|kook loll loo loot lotto rook rotor toll toot tor tort tot troll trot","olnty":"lot noon not only ton too tool toy|loll lolly loo loon loony loot lotto nylon onto toll toot tot yon","torsy":"root rot sort story too toy toys try|roost roosts roots rotor rotors rots soot sooty sorts sty toot toots tootsy tor tors torso torsos tort torts toss tot tots trot trots tryst trysts","abcdl":"add all bad ball cab call dad|baa bald ballad blab cabal cad clad dab lab lablab lad","abcnr":"ban barn cab can car crab ran|arc arcana baa banana bar barb barranca bra bran cabana cancan caracara carb carbarn naan nab nan","dabhi":"add aid bad dad did had hid|bid dab","abdpt":"add bad bat dad pad pat tap|adapt app apt baa bap dab data pap papa tab tad tat","eabkp":"ape bake beak bee keep pea peak|babe beep ebb eek eke epee kebab peek peep pep","acehp":"ape cap cape each heap pea peach|aah ace ache aha apace apache app cache chap cheap haha pace pap papa peace","dagil":"add aid dad did dig glad lid|dial dill gild lad laid","daikp":"add aid dad did dip kid pad|paid","damot":"add dad dot mad mood odd toad|ado dam data dodo doodad doom madam mod tad","eafrs":"ear ears fee free safe sea see|are area areas ares arrear arrears assess assesses ease eases era eras erase eraser erasers erases ere err errs fare farer fares fear fearer fears feer fees freer frees rare rarer rares rear rears reassess reef reefer reefers reefs ref refer referee referees referrer refers refs safer safes sasses seafarer sear sears seas seer seeress seers sees serf serfs","eaktw":"ate eat take tea wake week wet|awake awe eek eke ewe teak tee tweak twee tweet weak wee","paeny":"ape nap pan pay pea pen penny|apnea app epee nape nappy paean pane pap papa papaya payee peep penne pep peppy yap yappy yep","tafop":"fat foot pat pot tap too top|afoot aft apt atop oat oft opt potato tat tattoo toff toot tot","pagit":"gap pat pig pip pit tap tip|app apt pap papa pipit pita pitapat pitta","aglpw":"all gap lap pal paw wag wall|alga algal alp app appall awl gag gaga gal gala gall gawp lag law pall pap papa papal pawpaw plagal","ahmny":"any ham hay man many may yam|aah aha haha hammy mama mamma mammy manna myna naan nah nan nanny nay yay","ahpsy":"ash happy has hay pass pay say|aah aha app apps ashy asp asps assay assays haha hash hasp hasps hays pap papa papas papaya papayas paps pasha pashas pays sap sappy saps sash sashay sashays sass sassy says shah shahs spa spas spay spays yap yappy yaps yay","aimpr":"aim air arm map pair ram ramp|amimia amp app arapaima aria imam impair maim mama mamma mar pap papa par pram rap","oamnw":"moo moon noon now own won wow|ammo anon mammon moan mom mono mow mown woman woo","bcetu":"bee bet but cub cube tub tube|beet butt ebb","obckt":"boo book boot cook cot too took|bob bot cob coo cookbook coot kook toot tot","ebdhs":"bed bee bees see seed she shed|bedded beds deed deeded ebb ebbed ebbs heed heeded heeds seedbed seedbeds seeded seeds sees sheds","ubdgm":"bud bug dug gum mud mug mum|dub dud dumb dumdum muumuu","ibdnt":"bib bin bit did din inn tin|bid bind dint nib nit tidbit tint titbit","eblwy":"bee bell bye eye web well yell|belle belly blew ebb eel ewe lee lye webby wee welly yew","ubfnr":"bun burn fun fur nun rub run|buff burr furfur nub ruff urn","ibknp":"bib bin ink inn pin pink pip|bikini kin kink kip nib nip pipkin pippin","ubmpt":"bump but mum pump pup put tub|butt mutt muumuu pub putt tum tut tutu ump","icdep":"dice did dip ice pie pip pipe|decide decided deice deiced deicide diced die died dipped eddied epic iced piece pieced pied piped pipped","ocdet":"cod cot doe dot odd toe too|cocotte codded code coded coo cooed coot deco decoct decocted decode decoded doc dodo dote doted dotted octet ode toed toot tooted tot tote toted totted","ocdgm":"cod cog dog good moo mood odd|coo doc dodo doom god goo mod mom","ocdnr":"cod corn door nod noon odd rod|cocoon con concord condo condor coo cord cordon croc croon doc dodo don donor nor odor orc roc rococo rondo","ocgpt":"cog cot got pop pot too top|coo coop coot cop goo goop opt pogo tog toot tot","pchio":"chip chop hip hoop hop pip pop|coop cop hiphop hippo pooch pooh","ickpt":"kick kit pick pip pit tick tip|kip pipit tic","edgmn":"den edge egg end gem men need|deed deeded deem deemed edged egged ended gee geed gene genned meme mend mended needed","edgsu":"due edge egg eggs see seed use|deed deeded dude duded dudes dues edged edges egged gee geed gees geese guess guessed guesses sedge sedges seeded seeds sees segue segued segues sue sued suede sues sussed susses used uses","edist":"see seed set side test tide tie|deed deeded deist deists deities desist desisted desists detest detested detests die died dies diesis diet dieted diets dissed disses ditties eddied eddies edit edited edits seeded seediest seeds sees sestet sestets sets settee settees sided sides sises site sited sites steed steeds stetted sties teddies tee teed tees tested testee testees testes testiest testis tests tided tides tidied tidies tidiest tied ties tsetse tsetses"};
 var SETS=Object.keys(GARDEN).sort();
 var gardenPuz={id:'garden',name:'Word garden',
   open:function(stage,p){
@@ -3522,7 +3718,7 @@ var gardenPuz={id:'garden',name:'Word garden',
       if(cur.length<3)bad='Make it three letters or more.';
       else if(cur.indexOf(mid)<0)bad='Use the yellow letter too.';
       else if(st.found.indexOf(cur)>=0)bad='You have that one already.';
-      else if(words.indexOf(cur)<0)bad='That is not a word I know.';
+      else if(words.indexOf(cur)<0&&!isWord(cur))bad='That is not a word I know.';
       if(bad){msg.textContent=bad;sfx('soft');inp.setValue('');return;}
       st.found.push(cur);msg.textContent=SENT[cur]||'';say(SENT[cur]?cur+'. '+SENT[cur]:cur);inp.setValue('');
       if(st.found.length>=GOAL)st.done=true;
@@ -3564,7 +3760,7 @@ function advPlan(){
   return[
     {area:0,def:lettersGame,n:3},
     {area:1,def:countGame,n:3},
-    {area:2,def:[shapesGame,nextGame,spotGame][d%3],n:d%3===2?1:3},
+    {area:2,def:[shapesGame,nextGame,spotGame,robotGame][d%4],n:[3,3,1,2][d%4]},
     {area:3,def:[pairsGame,lightGame,trolleyGame][d%3],n:[1,3,2][d%3]},
     {area:4,def:copyGame,n:1}
   ];
@@ -3640,7 +3836,7 @@ function advFinish(A){
   $app.appendChild(h('div',{class:'end withlearn'},[
     h('div',{class:'endhead'},[h('div',{class:'big',text:'🏅'}),h('div',{},[h('h2',{text:'Adventure complete!'}),h('p',{text:'Reading, numbers, thinking, memory and making. A new adventure is ready tomorrow.'})])]),
     card,
-    h('div',{class:'endbtns'},[homeButton()])
+    h('div',{class:'endwrap'},[h('div',{class:'endbtns one'},[homeButton(true)])])
   ]));
 }
 
@@ -3661,7 +3857,6 @@ function tileIcon(id){
   if(id==='count')return h('span',{class:'ico',text:'1 2 3'});
   if(id==='letters')return h('span',{class:'ico',text:'a b c'});
   if(id==='moles')return h('span',{class:'ico molei','aria-hidden':'true',html:moleSvg('mole')});
-  if(id==='xwords'||id==='xtree'||id==='xsleigh')return h('span',{class:'ico emo','aria-hidden':'true',text:{xwords:'🔔',xtree:'🎄',xsleigh:'🎅'}[id]});
   var svg={
     shapes:'<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff"/></svg><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/></svg>',
     next:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/></svg><svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="8" fill="#fff"/></svg><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="14 12"/></svg>',
@@ -3672,6 +3867,7 @@ function tileIcon(id){
     race:'<svg viewBox="0 0 100 100"><g fill="#fff"><rect x="32" y="8" width="36" height="62" rx="12"/><rect x="24" y="16" width="8" height="14" rx="3"/><rect x="68" y="16" width="8" height="14" rx="3"/><rect x="24" y="48" width="8" height="14" rx="3"/><rect x="68" y="48" width="8" height="14" rx="3"/></g><rect x="37" y="22" width="26" height="11" rx="4" fill="#1f6c96"/><rect x="47" y="8" width="6" height="62" fill="#e0584b"/><g fill="#fff" opacity=".55"><rect x="10" y="76" width="6" height="16"/><rect x="84" y="76" width="6" height="16"/><rect x="47" y="78" width="6" height="14"/></g></svg>',
     capy:'<svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="11" fill="#f39a2b"/><ellipse cx="55" cy="4" rx="5" ry="2.4" fill="#3ea567"/><ellipse cx="28" cy="32" rx="7" ry="5" fill="#5a3a1c"/><ellipse cx="72" cy="32" rx="7" ry="5" fill="#5a3a1c"/><rect x="20" y="28" width="60" height="58" rx="22" fill="#e8c49a"/><rect x="29" y="56" width="42" height="26" rx="13" fill="#cfa477"/><ellipse cx="43" cy="63" rx="4" ry="2.4" fill="#3b2614"/><ellipse cx="57" cy="63" rx="4" ry="2.4" fill="#3b2614"/><g fill="none" stroke="#3b2614" stroke-width="2.6" stroke-linecap="round"><path d="M33 46 q4 -4 8 0"/><path d="M59 46 q4 -4 8 0"/><path d="M45 73 q5 4 10 0"/></g></svg>',
     balloons:'<svg viewBox="0 0 100 100"><path d="M30 62 Q28 80 36 96" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M66 58 Q70 78 62 96" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="30" cy="38" rx="19" ry="23" fill="#fff"/><ellipse cx="66" cy="34" rx="17" ry="21" fill="#fff" opacity=".75"/><ellipse cx="23" cy="29" rx="4" ry="7" fill="#b9548f" opacity=".35"/></svg>',
+    robot:'<svg viewBox="0 0 100 100"><path d="M50 22 V10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#fff"/><rect x="18" y="22" width="64" height="50" rx="12" fill="#fff"/><circle cx="37" cy="44" r="8" fill="#2a8fd0"/><circle cx="63" cy="44" r="8" fill="#2a8fd0"/><rect x="36" y="58" width="28" height="6" rx="3" fill="#2a8fd0"/><rect x="30" y="76" width="40" height="18" rx="6" fill="#fff" opacity=".8"/></svg>',
     trolley:'<svg viewBox="0 0 100 100"><path d="M6 22 H18 L28 66 H86 L94 34 H24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="82" r="7" fill="#fff"/><circle cx="78" cy="82" r="7" fill="#fff"/><circle cx="46" cy="40" r="9" fill="#fff" opacity=".7"/><circle cx="66" cy="44" r="8" fill="#fff" opacity=".7"/></svg>',
     spot:'<svg viewBox="0 0 100 100"><g fill="#fff"><rect x="4" y="22" width="42" height="56" rx="6" opacity=".9"/><rect x="54" y="22" width="42" height="56" rx="6" opacity=".9"/></g><circle cx="25" cy="44" r="8" fill="#22a6a1"/><circle cx="75" cy="44" r="8" fill="#e0584b"/><circle cx="75" cy="44" r="15" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/></svg>',
     word:'<svg viewBox="0 0 100 100"><g fill="#fff"><rect x="3" y="34" width="29" height="29" rx="6"/><rect x="36" y="34" width="29" height="29" rx="6" opacity=".6"/><rect x="69" y="34" width="29" height="29" rx="6" opacity=".3"/></g></svg>',
@@ -3701,7 +3897,7 @@ function diffSlider(){
 var HOMECATS=[
   {id:'words',label:'Words',icon:'📖',c:'blue',items:[[lettersGame],[wordPuz,1],[gardenPuz,1]]},
   {id:'numbers',label:'Numbers & shapes',icon:'🔢',c:'red',items:[[countGame],[shapesGame],[copyGame]]},
-  {id:'think',label:'Thinking & memory',icon:'🧠',c:'green',items:[[nextGame],[sortPuz,1],[pairsGame],[lightGame],[trolleyGame],[spotGame]]},
+  {id:'think',label:'Thinking & memory',icon:'🧠',c:'green',items:[[nextGame],[sortPuz,1],[pairsGame],[lightGame],[trolleyGame],[spotGame],[robotGame]]},
   {id:'quick',label:'Quick fingers',icon:'⚡',c:'purple',items:[[moleGame],[balloonGame],[brickGame],[raceGame],[capyGame]]}
 ];
 var openCat=null;
@@ -3765,6 +3961,14 @@ function home(fromPop){
   adv.addEventListener('click',function(){sfx('tick');startAdventure();});
   applySeason();
   var xm=isXmas(),doors=h('div',{class:'doors'+(xm?' five':'')});
+  if(xm){
+    /* December: the Christmas jigsaw has a door of its own */
+    var jd=h('button',{class:'block tile door xmas'+(canPlay('jigsaw')?'':' rest'),type:'button'},[
+      h('span',{class:'doorico','aria-hidden':'true',text:'🎄'}),
+      h('span',{class:'doortxt'},[h('span',{class:'nm',text:'Christmas jigsaw'}),h('span',{class:'doorsub',text:canPlay('jigsaw')?sleepsText():'Played twice today'})])]);
+    jd.addEventListener('click',function(){if(!canPlay('jigsaw'))return nudge(jd);sfx('tick');openCat=null;startGame(jigsawGame);});
+    doors.appendChild(jd);
+  }
   homeCats().forEach(function(cat){
     var free=cat.items.filter(function(e){return canPlay(e[0].id);}).length;
     var d=h('button',{class:'block tile door'+(cat.xmas?' xmas':''),type:'button',style:'--c:var(--'+cat.c+');--cd:var(--'+cat.c+'-d)'},[
@@ -3805,13 +4009,10 @@ function roundEnd(){
   $app.innerHTML='';stamp();
   var title=g.endTitle||'Well done!',card=learnCard(g);
   sfx('win');say(title);
-  var again=null;
-  if(canPlay(g.def.id)){again=h('button',{class:'block go alt',type:'button',text:'Play again'});again.addEventListener('click',function(){startGame(g.def);});}
   $app.appendChild(h('div',{class:'end'+(card?' withlearn':'')},[
     h('div',{class:'endhead'},[h('div',{class:'big',text:g.endIcon||'⭐'}),h('div',{},[h('h2',{text:title}),g.endNote?h('p',{text:g.endNote}):null])]),
     card?card.el:null,
-    h('div',{class:'endbtns'},[homeButton(),again]),
-    again?null:h('p',{class:'note',text:'You have played this twice today. Try a different game!'}),
+    endButtons('Play again',canPlay(g.def.id)?function(){startGame(g.def);}:null),
     isXmas()?snowLayer():null
   ]));
 }
@@ -3825,7 +4026,7 @@ function allDone(){
     h('p',{class:'addlbl',text:'Grown-ups: press and hold to add more time'}),
     h('div',{class:'addtime'},[10,20,30].map(function(m){
       return holdButton('+'+m+' minutes',function(){
-        rollDay();S.bonus+=m*60;save();sfx('good');
+        rollDay();S.bonus+=m*60;S.plays=null;save();sfx('good');
         say(m+' more minutes. Have fun!',true);home();
       });
     }))
@@ -3861,7 +4062,7 @@ function parent(){
   var mins=Math.floor(S.used/60);
   w.appendChild(h('p',{text:'Played today: '+mins+' min. Every game and puzzle can be played as often as she likes until the limit. Then the current round finishes and everything closes for the day.'}));
   w.appendChild(segRow('Daily limit',[[0,'Off'],[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min'],[45,'45 min']],S.limit,function(v){S.limit=v;}));
-  w.appendChild(segRow('Extra time today',[[S.bonus,(S.bonus/60)+' min added'],[S.bonus+600,'Add 10 min']],S.bonus,function(v){S.bonus=v;}));
+  w.appendChild(segRow('Extra time today',[[S.bonus,(S.bonus/60)+' min added'],[S.bonus+600,'Add 10 min']],S.bonus,function(v){if(v>S.bonus)S.plays=null;S.bonus=v;}));
   w.appendChild(segRow('Each game twice a day',[[true,'On'],[false,'Off']],S.rotate!==false,function(v){S.rotate=v;}));
   w.appendChild(h('h3',{text:'Screen'}));
   w.appendChild(segRow('Colours',[['dark','Dark'],['light','Light']],S.theme,function(v){S.theme=v;}));
@@ -3930,7 +4131,7 @@ home();
 /* installed app: work offline, and ask the browser to keep her progress */
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-if(location.search.indexOf('test=1')>=0)window.__T={home:home,startGame:startGame,startPuzzle:startPuzzle,G:function(){return G;},S:S,g:{countGame:countGame,lettersGame:lettersGame,shapesGame:shapesGame,nextGame:nextGame,pairsGame:pairsGame,copyGame:copyGame,lightGame:lightGame,moleGame:moleGame,brickGame:brickGame,raceGame:raceGame,capyGame:capyGame,trolleyGame:trolleyGame,spotGame:spotGame,balloonGame:balloonGame,xwordsGame:xwordsGame,xtreeGame:xtreeGame,xsleighGame:xsleighGame,wordPuz:wordPuz,sortPuz:sortPuz,gardenPuz:gardenPuz}};
+if(location.search.indexOf('test=1')>=0)window.__T={home:home,startGame:startGame,startPuzzle:startPuzzle,G:function(){return G;},S:S,g:{countGame:countGame,lettersGame:lettersGame,shapesGame:shapesGame,nextGame:nextGame,pairsGame:pairsGame,copyGame:copyGame,lightGame:lightGame,moleGame:moleGame,brickGame:brickGame,raceGame:raceGame,capyGame:capyGame,trolleyGame:trolleyGame,spotGame:spotGame,balloonGame:balloonGame,jigsawGame:jigsawGame,robotGame:robotGame,wordPuz:wordPuz,sortPuz:sortPuz,gardenPuz:gardenPuz}};
 })();
 </script>
 </body>
