@@ -324,6 +324,54 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .parent .go{align-self:flex-start;font-size:20px;padding:14px 28px}
 
 /* ---------- v3 additions ---------- */
+.tlay{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.tleft{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+@media (orientation:landscape){
+  .tlay{flex-direction:row;justify-content:center;align-items:center;gap:26px}
+  .tleft{width:40%;max-width:420px;flex:none}
+  .tleft .cart{width:100%}
+  .tlay .shelf{flex:1;width:auto;max-width:560px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tlay .shelf .choice.food .item{font-size:min(9vh,52px)}
+}
+
+.choices .choice.wide{min-width:var(--cw,0);min-height:var(--ch,0)}
+.trow{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;flex:none}
+.trow .note{flex:1;min-height:0;max-width:22em}
+.trow .go{padding:9px 16px;font-size:clamp(15px,3.4vmin,21px);min-height:44px;white-space:nowrap}
+.slay{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.scol{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:600px}
+@media (orientation:landscape){
+  .slay{flex-direction:row-reverse;justify-content:center;align-items:center;gap:24px}
+  .scol{flex:1;max-width:440px}
+  .scol .bands{gap:8px}
+  .scol .note{min-height:2.8em}
+  .band{padding:6px 14px}
+}
+
+/* ---------- nothing moves when something new appears ----------
+   Every message, clue, sentence and late button has its place kept from the start of the round. */
+.prompt{line-height:1.2;min-height:calc(2.4em + 4px);display:grid;place-items:center}
+@media (orientation:landscape){.prompt{min-height:calc(1.2em + 4px)}}
+.stage .note{display:grid;place-items:center}
+@media (orientation:portrait){.stage .note{min-height:2.8em}}
+.rside .note,.gcol .note{min-height:2.8em}
+.sentence{display:grid;place-items:center;min-height:calc(2.7em + 16px);box-sizing:border-box}
+@media (orientation:landscape){.sentence{min-height:calc(1.35em + 16px)}}
+.sentence.sgap{visibility:hidden;animation:none;width:100%}
+.wslot{display:grid;place-items:center;height:64px;width:100%;flex:none}
+.wslot>*{grid-area:1/1;margin:0}
+.wslot .note{min-height:0;z-index:1}
+.wslot .note:not(:empty)+.show{visibility:hidden}
+.wslot .show .go{padding:10px 22px;font-size:clamp(17px,3.8vmin,24px)}
+.wlay.result .wslot{height:auto}
+.band.todo{background:none;border:3px dashed rgba(167,174,194,.4);animation:none;padding:7px 13px}
+.band.todo b,.band.todo span{visibility:hidden}
+.band{min-height:calc(min(8vmin,50px) + 20px);box-sizing:border-box}
+.found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:440px}
+.found span{min-width:0!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 6px;font-size:clamp(16px,3.6vmin,23px)}
+.btarget{min-width:6.4em;justify-content:center;box-sizing:border-box}
+.xtarget{min-width:0}
+
 /* robot path */
 .stage.robst{padding:8px 10px 12px;overflow:hidden}
 .rwrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
@@ -1098,7 +1146,19 @@ function choiceQ(stage,o,done){
     return b;
   }
   o.choices.forEach(function(c){row.appendChild(mk(c));});
+  var ss=o.word?sentenceSlot(o.word):null;if(ss)stage.appendChild(ss);
   stage.appendChild(row);
+  if(row.querySelector('.wide')&&row.isConnected){
+    var mw=0,mh=0,probe=h('div',{class:row.className,style:'position:absolute;visibility:hidden;pointer-events:none;left:0;top:0'});
+    stage.appendChild(probe);
+    o.choices.concat(spare).forEach(function(c){
+      var t=h('button',{class:'block choice'+(c.wide?' wide':''),type:'button'},[c.node.cloneNode(true)]);
+      probe.appendChild(t);mw=Math.max(mw,t.offsetWidth);mh=Math.max(mh,t.offsetHeight);
+    });
+    stage.removeChild(probe);
+    var lim=Math.max(120,stage.clientWidth-32);
+    row.style.setProperty('--cw',Math.min(mw,lim)+'px');row.style.setProperty('--ch',mh+'px');
+  }
 }
 function numOpt(v){return{node:h('span',{class:'num',text:String(v)}),ok:false,label:String(v)};}
 function ltrOpt(x){return{node:h('span',{class:'ltr',text:x}),ok:false,label:x};}
@@ -1259,7 +1319,8 @@ function spellQ(stage,w,extra,done){
   stage.appendChild(h('div',{class:'slots'+five},slotEls));
   var tiles=letters.concat(sample(ABC.filter(function(x){return letters.indexOf(x)<0;}),extra));
   do{tiles=shuffle(tiles);}while(tiles.slice(0,letters.length).join('')===word);
-  var row=h('div',{class:'choices'+five});
+  var row=h('div',{class:'choices'+five}),ss=sentenceSlot(word);
+  if(ss)stage.appendChild(ss);
   function mkTile(ch){
     var b=h('button',{class:'block ltile',type:'button',text:ch});
     b.addEventListener('click',function(){
@@ -1341,15 +1402,19 @@ light:'Turn on the light, please.',elephant:'The elephant has a long trunk.',gra
 rocket:'The rocket zooms into space.',umbrella:'Take an umbrella when it rains.'
 };
 /* show the sentence with the word in bold, read it aloud, and return how long to wait before moving on */
+/* An empty, invisible place for the example sentence, put on screen when the round starts,
+   so that nothing moves when the sentence appears. */
+function sentenceSlot(word){return SENT[word]?h('p',{class:'sentence sgap','aria-hidden':'true'},[h('span')]):null;}
 function example(word,parent,before){
   var s=SENT[word];
   if(!s)return 1700;
-  var p=h('p',{class:'sentence'});
+  var p=parent.querySelector('.sentence.sgap'),inner;
+  if(p){p.classList.remove('sgap');p.removeAttribute('aria-hidden');inner=p.firstChild;inner.textContent='';}
+  else{inner=h('span');p=h('p',{class:'sentence'},[inner]);if(before&&before.parentNode===parent)parent.insertBefore(p,before);else parent.appendChild(p);}
   s.split(/(\s+)/).forEach(function(tok){
     var bare=tok.toLowerCase().replace(/[^a-z]/g,'');
-    p.appendChild(bare===word?h('b',{text:tok}):document.createTextNode(tok));
+    inner.appendChild(bare===word?h('b',{text:tok}):document.createTextNode(tok));
   });
-  if(before&&before.parentNode===parent)parent.insertBefore(p,before);else parent.appendChild(p);
   say(word+'. '+s);
   return Math.min(6500,1900+s.length*70);
 }
@@ -2687,13 +2752,24 @@ var trolleyGame={id:'trolley',name:'Shopping trolley',c:'olive',
     stage.classList.add('top');
     var basket=h('div',{class:'basket'}),cloth=h('div',{class:'cloth','aria-hidden':'true'});
     var cart=h('div',{class:'cart'},[h('div',{class:'basketwrap'},[basket,cloth]),h('div',{class:'cartbase',html:CARTSVG})]);
-    var msg=note(''),shelf=h('div',{class:'shelf'}),peek=null;
-    stage.appendChild(cart);stage.appendChild(msg);stage.appendChild(shelf);
+    var msg=note(''),shelf=h('div',{class:'shelf'}),peeked=false,ghosts=[];
+    /* everything that will appear later has its place from the start: the food in the trolley,
+       the buttons on the shelf and the peek button are all there, just not visible yet */
+    want.forEach(function(f){var it=h('span',{class:'item',text:f[0]});it.style.visibility='hidden';basket.appendChild(it);});
+    pickd.forEach(function(){var gb=h('button',{class:'block choice food',type:'button',disabled:'disabled','aria-hidden':'true'},[h('span',{class:'item',text:'·'})]);gb.style.visibility='hidden';ghosts.push(gb);shelf.appendChild(gb);});
+    var peek=h('button',{class:'block go alt',type:'button',text:'Peek in the trolley'});peek.style.visibility='hidden';
+    peek.addEventListener('click',function(){
+      if(busy)return;cloth.classList.remove('on');busy=true;
+      setTimeout(function(){if(G===g){cloth.classList.add('on');busy=false;}},1600);
+      peek.style.visibility='hidden';
+    });
+    stage.appendChild(h('div',{class:'tlay'},[h('div',{class:'tleft'},[cart,h('div',{class:'trow'},[msg,peek])]),shelf]));
     setPrompt('Watch what goes in the trolley!');
     want.forEach(function(f,i){
       setTimeout(function(){
         if(G!==g)return;
-        basket.appendChild(h('span',{class:'item newin',text:f[0]}));
+        var it=basket.children[want.indexOf(f)];
+        it.style.visibility='';it.classList.add('newin');
         say(f[1]);msg.textContent=f[0]+' '+f[1];
       },1500+i*per);
     });
@@ -2720,19 +2796,11 @@ var trolleyGame={id:'trolley',name:'Shopping trolley',c:'olive',
             setTimeout(function(){
               if(G!==g)return;
               b.classList.remove('wrongflash');b.disabled=true;b.classList.add('nope');busy=false;
-              if(wrong===2&&!peek){
-                peek=h('button',{class:'block go alt',type:'button',text:'Peek in the trolley'});
-                peek.addEventListener('click',function(){
-                  if(busy)return;cloth.classList.remove('on');busy=true;
-                  setTimeout(function(){if(G===g){cloth.classList.add('on');busy=false;}},1600);
-                  peek.remove();
-                });
-                stage.appendChild(peek);
-              }
+              if(wrong===2&&!peeked){peeked=true;peek.style.visibility='';}
             },1100);
           }
         });
-        shelf.appendChild(b);
+        shelf.replaceChild(b,ghosts.shift());
       });
     },1500+n*per+900);
   }
@@ -3328,7 +3396,7 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
       var b=h('button',{class:'block rcmd',type:'button','aria-label':RCMD[k].name,style:'--c:var('+RCMD[k].col+');--cd:var('+RCMD[k].col+'-d)'},[h('span',{class:'rci',html:RCMD[k].svg}),h('span',{class:'rcn',text:RCMD[k].name})]);
       b.addEventListener('click',function(){
         if(busy||G!==g)return;
-        if(prog.length>=MAX){msg.textContent='That is all the steps you can use. Press Go, or rub some out.';sfx('soft');return;}
+        if(prog.length>=MAX){msg.textContent='No more room. Press Go, or rub some out.';sfx('soft');return;}
         prog.push(k);sfx('tick');msg.textContent='';paint();
       });
       cmds.appendChild(b);
@@ -3392,7 +3460,7 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
           if(!inside||m.rock[ny*n+nx]){
             bot.style.transform='translate('+((st.x+RDX[st.d]*.28)*100)+'%,'+((st.y+RDY[st.d]*.28)*100)+'%) rotate('+st.ang+'deg)';
             buzz();cards[j].classList.remove('now');
-            return later(function(){put(bot,st);fail('Bump! Step '+(j+1)+' ran into '+(inside?'a tree':'the wall')+'. Tap that step to change it.',j);},260);
+            return later(function(){put(bot,st);fail('Bump! Step '+(j+1)+' hit '+(inside?'a tree':'the wall')+'. Tap that step to change it.',j);},260);
           }
           st.x=nx;st.y=ny;ping(Math.min(7,j%8));
           if(m.bat&&nx===m.bat[0]&&ny===m.bat[1]&&!bat){bat=1;var be=board.querySelector('.rbat');if(be)be.classList.add('got');}
@@ -3420,7 +3488,7 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
         return done(2600);
       }
       if(st.x===m.gx&&st.y===m.gy)return fail('The robot needs the battery first.');
-      fail(prog.length>=MAX?'The robot did not reach the star. Rub some steps out and try another way.':'The robot stopped before the star. What comes next?');
+      fail(prog.length>=MAX?'Not at the star yet. Rub some steps out and try again.':'The robot stopped before the star. What comes next?');
     }
     function fit(){
       if(G!==g){window.removeEventListener('resize',fit);return;}
@@ -3566,7 +3634,7 @@ var wordPuz={id:'word',name:'Guess the word',
       }else if(land){
         c=Math.floor(Math.min((sh-gap*(TRIES-1))/TRIES,64,(sw*.3-gap*(L-1))/L));
         var kw=sw-(c+gap)*L-28;
-        k=Math.floor(Math.min(84,(kw-9*kg)/10,(sh-extraH)/3/1.42));
+        k=Math.floor(Math.min(84,(kw-9*kg)/10,(sh-64-14-2*kg-8)/3/1.42));
       }else{
         k=Math.floor(Math.min(84,(sw-9*kg)/10));
         c=Math.floor(Math.min(64,(sw-gap*(L-1))/L,(sh-k*1.65*3-kg*2-extraH-14-gap*(TRIES-1))/TRIES));
@@ -3610,7 +3678,7 @@ var wordPuz={id:'word',name:'Guess the word',
       extra.innerHTML='';extra.appendChild(h('span',{class:'cluepic',text:st.e}));
       var ptxt=st.won?'You got it! The word is '+word+'.':'The word was '+word+'.';
       promptEl.textContent=ptxt;lastSpoken=ptxt;say(ptxt);
-      if(SENT[word]){var sp=h('p',{class:'sentence'});SENT[word].split(/(\s+)/).forEach(function(tok){var b2=tok.toLowerCase().replace(/[^a-z]/g,'');sp.appendChild(b2===word?h('b',{text:tok}):document.createTextNode(tok));});side.insertBefore(sp,side.firstChild);setTimeout(function(){if(G===g)say(SENT[word]);},1800);}
+      if(SENT[word]){var spi=h('span'),sp=h('p',{class:'sentence'},[spi]);SENT[word].split(/(\s+)/).forEach(function(tok){var b2=tok.toLowerCase().replace(/[^a-z]/g,'');spi.appendChild(b2===word?h('b',{text:tok}):document.createTextNode(tok));});side.insertBefore(sp,side.firstChild);setTimeout(function(){if(G===g)say(SENT[word]);},1800);}
       if(st.won)sfx('win');
       fit();
       puzzleDone(wordPuz,stage,side);
@@ -3621,7 +3689,7 @@ var wordPuz={id:'word',name:'Guess the word',
       b.addEventListener('click',function(){st.shown=true;save();extra.innerHTML='';promptEl.textContent=promptText();say('Here is a clue.');});
       extra.appendChild(b);
     }
-    var side=h('div',{class:'wside'},[msg,extra,kb]);
+    var side=h('div',{class:'wside'},[h('div',{class:'wslot'},[msg,extra]),kb]);
     var lay=h('div',{class:'wlay'},[board,side]);
     stage.appendChild(lay);
     paint();
@@ -3653,11 +3721,14 @@ var sortPuz={id:'sort',name:'Sort it',
     cats.forEach(function(c,ci){sshuffle(c[1],r).slice(0,M).forEach(function(e){tiles.push({e:e,c:ci});});});
     tiles=sshuffle(tiles,r);
     var bands=h('div',{class:'bands'}),grid=h('div',{class:'sgrid'+(K*M>9?' c4':''),style:'--lc:'+(K*M/2)}),msg=note(),sel=[],busy=false;
+    /* one empty place per group is on screen from the start, so finding a group never pushes the tiles down */
+    for(var bi=0;bi<K;bi++)bands.appendChild(h('div',{class:'band todo','aria-hidden':'true'},[h('b',{text:'\u00a0'}),h('span',{text:'\u00a0'})]));
     function band(ci){
-      bands.appendChild(h('div',{class:'band',style:'background:var(--'+BANDCOL[ci]+')'},[
+      var el=h('div',{class:'band',style:'background:var(--'+BANDCOL[ci]+')'},[
         h('b',{text:cats[ci][0]}),
         h('span',{text:tiles.filter(function(t){return t.c===ci;}).map(function(t){return t.e;}).join(' ')})
-      ]));
+      ]),slot=bands.querySelector('.band.todo');
+      if(slot)bands.replaceChild(el,slot);else bands.appendChild(el);
     }
     function finish(){
       grid.style.display='none';msg.textContent='';
@@ -3666,9 +3737,9 @@ var sortPuz={id:'sort',name:'Sort it',
     }
     st.solved.forEach(band);
     tiles.forEach(function(t){
-      if(st.solved.indexOf(t.c)>=0)return;
       var b=h('button',{class:'block stile',type:'button',text:t.e});
       t.b=b;
+      if(st.solved.indexOf(t.c)>=0){b.disabled=true;b.style.visibility='hidden';grid.appendChild(b);return;}
       b.addEventListener('click',function(){
         if(G!==g||busy||st.done)return;
         var at=sel.indexOf(t);
@@ -3681,7 +3752,7 @@ var sortPuz={id:'sort',name:'Sort it',
           if(G!==g)return;
           var same=sel.every(function(x){return x.c===sel[0].c;}),ci=sel[0].c;
           if(same){
-            sel.forEach(function(x){x.b.style.display='none';});
+            sel.forEach(function(x){x.b.classList.remove('sel');x.b.disabled=true;x.b.style.visibility='hidden';});
             st.solved.push(ci);band(ci);sfx('good');say(cats[ci][0]);
             if(st.solved.length===K){st.done=true;setTimeout(function(){if(G===g)finish();},1200);}
             save();
@@ -3697,7 +3768,9 @@ var sortPuz={id:'sort',name:'Sort it',
       });
       grid.appendChild(b);
     });
-    stage.appendChild(bands);stage.appendChild(grid);stage.appendChild(msg);
+    var slay=h('div',{class:'slay'},[h('div',{class:'scol'},[bands,msg]),grid]);
+    stage.appendChild(slay);
+    if(window.__T)g._sort={tiles:tiles,M:M};
     setPrompt('Find '+(M===4?'four':'three')+' that go together');
   }
 };
