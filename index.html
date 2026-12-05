@@ -324,6 +324,18 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .parent .go{align-self:flex-start;font-size:20px;padding:14px 28px}
 
 /* ---------- v3 additions ---------- */
+/* robot path: the side panel is the same size whatever happens, so nothing moves */
+.rside{flex:none}
+.rside .note{height:2.8em;min-height:0!important;overflow:hidden;line-height:1.35;display:grid;place-items:center}
+.rstrip{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none;
+  height:calc(clamp(34px,9.6vmin,58px) + 22px);box-sizing:border-box;padding:10px!important;align-items:center;scroll-padding:0 10px}
+.rstrip::-webkit-scrollbar{display:none}
+.rcard{flex:none;transition:transform .15s}
+.rcard.now{transform:scale(1.1)}
+.rcard.did{opacity:.55}
+.rcard.empty{width:clamp(34px,9.6vmin,58px)}
+.rcmd,.ract{flex:none}
+
 .tlay{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .tleft{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 @media (orientation:landscape){
@@ -3375,7 +3387,8 @@ function robotMaze(level){
 var robotGame={id:'robot',name:'Robot path',c:'sky',
   rounds:function(){return 3;},
   play:function(level,stage,done){
-    var g=G,m=robotMaze(level),n=m.n,MAX=Math.min(16,m.sol.length+3),prog=[],busy=false,fails=0,preview=level<=2;
+    /* step mode (Starter and Easy): each Go runs only the new steps, and the robot stays where it stops */
+    var g=G,m=robotMaze(level),n=m.n,prog=[],ran=0,busy=false,fails=0,stepMode=level<=2,preview=level<=2;
     g.rsteps=g.rsteps||[];
     setPrompt(m.bat?'Pick up the battery, then get to the star!':'Get the robot to the star!',(m.bat?'Pick up the battery, then get the robot to the star.':'Get the robot to the star.')+(g.i?'':' Line up the steps, then press go.'));
     stage.classList.add('top','robst');
@@ -3396,63 +3409,69 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
       var b=h('button',{class:'block rcmd',type:'button','aria-label':RCMD[k].name,style:'--c:var('+RCMD[k].col+');--cd:var('+RCMD[k].col+'-d)'},[h('span',{class:'rci',html:RCMD[k].svg}),h('span',{class:'rcn',text:RCMD[k].name})]);
       b.addEventListener('click',function(){
         if(busy||G!==g)return;
-        if(prog.length>=MAX){msg.textContent='No more room. Press Go, or rub some out.';sfx('soft');return;}
         prog.push(k);sfx('tick');msg.textContent='';paint();
       });
       cmds.appendChild(b);
     });
     var del=h('button',{class:'block ract rdel',type:'button','aria-label':'Rub out the last step',text:'⌫'});
-    del.addEventListener('click',function(){if(busy||G!==g||!prog.length)return;prog.pop();sfx('tick');msg.textContent='';paint();});
+    del.addEventListener('click',function(){if(busy||G!==g||!prog.length)return;cut(prog.length-1);sfx('tick');});
     var go=h('button',{class:'block ract rgo',type:'button',text:'Go ▶'});
     go.addEventListener('click',run);
     var side=h('div',{class:'rside'},[strip,msg,cmds,h('div',{class:'racts'},[del,go])]);
     var wrap=h('div',{class:'rwrap'},[board,side]);
     stage.appendChild(wrap);
-    var st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};
-    function put(el,s){el.style.transform='translate('+(s.x*100)+'%,'+(s.y*100)+'%) rotate('+s.ang+'deg)';}
+    var st;
+    function put(el,s2){el.style.transform='translate('+(s2.x*100)+'%,'+(s2.y*100)+'%) rotate('+s2.ang+'deg)';}
     function sim(list){
-      var s={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90,bat:0,ok:true,at:-1,trail:[]};
+      var s2={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90,bat:0,ok:true,at:-1,trail:[]};
       for(var j=0;j<list.length;j++){
         var c=list[j];
-        if(c==='L'){s.d=(s.d+3)%4;s.ang-=90;}
-        else if(c==='R'){s.d=(s.d+1)%4;s.ang+=90;}
+        if(c==='L'){s2.d=(s2.d+3)%4;s2.ang-=90;}
+        else if(c==='R'){s2.d=(s2.d+1)%4;s2.ang+=90;}
         else{
-          var nx=s.x+RDX[s.d],ny=s.y+RDY[s.d];
-          if(nx<0||ny<0||nx>=n||ny>=n||m.rock[ny*n+nx]){s.ok=false;s.at=j;s.wall=!(nx>=0&&ny>=0&&nx<n&&ny<n);break;}
-          s.x=nx;s.y=ny;s.trail.push(ny*n+nx);
-          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1])s.bat=1;
+          var nx=s2.x+RDX[s2.d],ny=s2.y+RDY[s2.d];
+          if(nx<0||ny<0||nx>=n||ny>=n||m.rock[ny*n+nx]){s2.ok=false;s2.at=j;s2.wall=!(nx>=0&&ny>=0&&nx<n&&ny<n);break;}
+          s2.x=nx;s2.y=ny;s2.trail.push(ny*n+nx);
+          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1])s2.bat=1;
         }
       }
-      return s;
+      return s2;
     }
+    /* the robot always stands where the steps it has already done leave it */
+    function placeBot(){
+      var s2=sim(prog.slice(0,ran));st={x:s2.x,y:s2.y,d:s2.d,ang:s2.ang,bat:s2.bat};put(bot,st);
+      var be=board.querySelector('.rbat');if(be)be.classList.toggle('got',!!s2.bat);
+    }
+    /* rub out step j and everything after it; in step mode a rubbed-out step the robot has done is undone */
+    function cut(j){prog.length=j;if(ran>j){ran=j;placeBot();}msg.textContent='';paint();}
     function paint(badAt){
       strip.innerHTML='';
-      for(var j=0;j<MAX;j++)(function(j){
-        var k=prog[j];
-        if(!k){strip.appendChild(h('span',{class:'rcard empty'}));return;}
-        var cd=h('button',{class:'rcard'+(j===badAt?' bad':''),type:'button','aria-label':'Step '+(j+1)+': '+RCMD[k].name+'. Tap to rub out from here.',html:RCMD[k].svg,style:'background:var('+RCMD[k].col+')'});
-        cd.addEventListener('click',function(){if(busy||G!==g)return;prog.length=j;sfx('tick');msg.textContent='';paint();});
+      prog.forEach(function(k,j){
+        var cd=h('button',{class:'rcard'+(j===badAt?' bad':'')+(j<ran?' did':''),type:'button','aria-label':'Step '+(j+1)+': '+RCMD[k].name+'. Tap to rub out from here.',html:RCMD[k].svg,style:'background:var('+RCMD[k].col+')'});
+        cd.addEventListener('click',function(){if(busy||G!==g)return;sfx('tick');cut(j);});
         strip.appendChild(cd);
-      })(j);
+      });
+      strip.appendChild(h('span',{class:'rcard empty','aria-hidden':'true'}));
+      strip.scrollLeft=strip.scrollWidth;
       cellEls.forEach(function(c){c.classList.remove('trail');});
-      if(preview&&prog.length&&!busy){
-        var s=sim(prog);s.trail.forEach(function(ci){cellEls[ci].classList.add('trail');});
-        ghost.style.opacity=(s.x===m.sx&&s.y===m.sy&&s.d===m.sd)?0:.45;put(ghost,s);
+      if(preview&&prog.length>ran&&!busy){
+        var s2=sim(prog);s2.trail.forEach(function(ci){cellEls[ci].classList.add('trail');});
+        ghost.style.opacity=(s2.x===st.x&&s2.y===st.y&&s2.d===st.d)?0:.45;put(ghost,s2);
       }else ghost.style.opacity=0;
     }
     function lock(on){busy=on;wrap.classList.toggle('busy',on);}
     function later(fn,ms){setTimeout(function(){if(G===g)fn();},ms);}
     function run(){
       if(busy||G!==g)return;
-      if(!prog.length){msg.textContent='Add some steps first.';sfx('soft');return;}
+      if(prog.length<=ran){msg.textContent=prog.length?'Add some more steps first.':'Add some steps first.';sfx('soft');return;}
       lock(true);ghost.style.opacity=0;cellEls.forEach(function(c){c.classList.remove('trail','hint');});msg.textContent='';
-      var j=0,cards=strip.children,bat=0;
-      st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};put(bot,st);
+      if(!stepMode){ran=0;placeBot();}
+      var j=ran,cards=strip.children,bat=st.bat;
       function step(){
         if(G!==g)return;
-        if(j>0)cards[j-1].classList.remove('now');
-        if(j>=prog.length)return finish(bat);
-        var c=prog[j];cards[j].classList.add('now');
+        if(j>0&&cards[j-1])cards[j-1].classList.remove('now');
+        if(j>=prog.length){ran=prog.length;return finish(bat);}
+        var c=prog[j];cards[j].classList.add('now');cards[j].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
         if(c==='L'){st.d=(st.d+3)%4;st.ang-=90;sfx('tick');}
         else if(c==='R'){st.d=(st.d+1)%4;st.ang+=90;sfx('tick');}
         else{
@@ -3460,23 +3479,29 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
           if(!inside||m.rock[ny*n+nx]){
             bot.style.transform='translate('+((st.x+RDX[st.d]*.28)*100)+'%,'+((st.y+RDY[st.d]*.28)*100)+'%) rotate('+st.ang+'deg)';
             buzz();cards[j].classList.remove('now');
+            if(stepMode){
+              /* the robot stays where it was; the blocked step and anything after it go */
+              ran=j;
+              return later(function(){put(bot,st);prog.length=j;fail('Bump! That way is blocked by '+(inside?'a tree':'the wall')+'. Try a different step.');},260);
+            }
             return later(function(){put(bot,st);fail('Bump! Step '+(j+1)+' hit '+(inside?'a tree':'the wall')+'. Tap that step to change it.',j);},260);
           }
           st.x=nx;st.y=ny;ping(Math.min(7,j%8));
-          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1]&&!bat){bat=1;var be=board.querySelector('.rbat');if(be)be.classList.add('got');}
+          if(m.bat&&nx===m.bat[0]&&ny===m.bat[1]&&!bat){bat=1;st.bat=1;var be=board.querySelector('.rbat');if(be)be.classList.add('got');}
         }
-        put(bot,st);j++;later(step,470);
+        put(bot,st);cards[j].classList.add('did');j++;later(step,470);
       }
       later(step,250);
     }
-    function reset(){st={x:m.sx,y:m.sy,d:m.sd,ang:m.sd*90};put(bot,st);var be=board.querySelector('.rbat');if(be)be.classList.remove('got');}
     function fail(text,badAt){
       g.mistakes++;fails++;msg.textContent=text;say(text,true);
       later(function(){
-        reset();lock(false);paint(badAt);
-        if(fails>=3){var s=sim(m.sol.split(''));s.trail.forEach(function(ci){cellEls[ci].classList.add('hint');});}
+        if(!stepMode){ran=0;placeBot();}
+        lock(false);paint(badAt);
+        if(fails>=3){var s2=sim(m.sol.split(''));s2.trail.forEach(function(ci){cellEls[ci].classList.add('hint');});}
       },1300);
     }
+    function keepGoing(text){msg.textContent=text;say(text,true);later(function(){lock(false);paint();},500);}
     function finish(bat){
       if(st.x===m.gx&&st.y===m.gy&&(!m.bat||bat)){
         var N=prog.length,shortest=N<=m.sol.length;
@@ -3487,20 +3512,22 @@ var robotGame={id:'robot',name:'Robot path',c:'sky',
         addFact('Program '+(g.i+1)+': '+prog.map(function(k){return RCMD[k].say;}).join(', ')+'.');
         return done(2600);
       }
+      if(stepMode)return keepGoing(st.x===m.gx&&st.y===m.gy?'The robot needs the battery first.':'Good! What comes next?');
       if(st.x===m.gx&&st.y===m.gy)return fail('The robot needs the battery first.');
-      fail(prog.length>=MAX?'Not at the star yet. Rub some steps out and try again.':'The robot stopped before the star. What comes next?');
+      fail('The robot stopped before the star. Try again.');
     }
     function fit(){
       if(G!==g){window.removeEventListener('resize',fit);return;}
       var W=stage.clientWidth-20,H=window.innerHeight-Math.max(60,stage.getBoundingClientRect().top)-16,land=W>H*1.2;
       wrap.classList.toggle('land',land);
+      side.style.width=land?'':Math.min(W,560)+'px';
       var B=land?Math.min(H,W*.5):Math.min(W,H-side.offsetHeight-12);
       B=Math.floor(Math.max(170,B)/n)*n;
       board.style.width=board.style.height=B+'px';board.style.setProperty('--cell',(B/n)+'px');
-      side.style.width=land?Math.min(W-B-20,600)+'px':Math.min(W,560)+'px';
+      if(land)side.style.width=Math.min(W-B-20,600)+'px';
     }
-    paint();reset();fit();setTimeout(fit,60);window.addEventListener('resize',fit);
-    if(window.__T)g._robot={m:m,sim:sim};
+    placeBot();paint();fit();setTimeout(fit,60);window.addEventListener('resize',fit);
+    if(window.__T)g._robot={m:m,sim:sim,step:stepMode};
     if(AUTO)setTimeout(function(){prog=m.sol.split('');paint();setTimeout(run,300);},700);
   }
 };
