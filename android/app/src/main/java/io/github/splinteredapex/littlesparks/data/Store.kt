@@ -69,6 +69,9 @@ object Store {
     fun obj(key: String): JSONObject = s.optJSONObject(key) ?: JSONObject().also { s.put(key, it) }
     fun prog(key: String): Int = obj("prog").optInt(key, 0)
 
+    /** Adds one to a progress counter and saves; returns the new count. */
+    fun bump(key: String): Int { val p = obj("prog"); val n = p.optInt(key, 0) + 1; p.put(key, n); save(); return n }
+
     /** Walks a list one step each time it is used (the web app's nextOf). */
     fun <T> nextOf(list: List<T>, key: String): T {
         val p = obj("prog"); val n = p.optInt(key, 0) + 1; p.put(key, n)

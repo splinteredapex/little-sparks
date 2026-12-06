@@ -12,6 +12,7 @@ class SparksApp : Application() {
         Store.init(this)
         io.github.splinteredapex.littlesparks.games.Dictionary.init(this)
         Sound.init(this)
+        io.github.splinteredapex.littlesparks.games.CanvasFonts.init(this)
         Speech.init(this)
     }
 }

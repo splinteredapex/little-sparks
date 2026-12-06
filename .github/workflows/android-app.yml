@@ -43,27 +43,3 @@ jobs:
         with:
           name: LittleSparks-apk
           path: LittleSparks.apk
-
-      - name: Publish to Little-sparks-release
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          RUN: ${{ github.run_number }}
-        run: |
-          if [ -z "$TOKEN" ]; then echo "::warning::RELEASE_TOKEN secret not set; skipping publish"; exit 0; fi
-          CODE=$((100 + RUN)); NAME="2.0.$RUN"
-          NOTES=$(cat android/release-notes.txt 2>/dev/null || echo "Bug fixes and improvements.")
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/splinteredapex/Little-sparks-release.git" rel
-          cp LittleSparks.apk rel/LittleSparks.apk
-          python3 -c 'import json,sys; print(json.dumps({"versionCode": int(sys.argv[1]), "versionName": sys.argv[2], "apk": "https://raw.githubusercontent.com/splinteredapex/Little-sparks-release/main/LittleSparks.apk", "notes": sys.argv[3]}))' "$CODE" "$NAME" "$NOTES" > rel/update.json
-          printf '%s\n' "# Little Sparks releases" "" \
-            "Installer for Little Sparks, a family learning-games app for Android and Fire tablets. This repo holds only" \
-            "the latest signed APK and update.json, which the app reads to update itself. Source is kept elsewhere." "" \
-            "Install by hand: open this link on the tablet, then open the downloaded file:" \
-            "https://raw.githubusercontent.com/splinteredapex/Little-sparks-release/main/LittleSparks.apk" > rel/README.md
-          cd rel
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Little Sparks $NAME"
-          git push
