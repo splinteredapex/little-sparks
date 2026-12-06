@@ -1,0 +1,69 @@
+name: Android app
+
+# Builds the native Kotlin/Compose app on every change. On main it also publishes the signed APK
+# to splinteredapex/Little-sparks-release (LittleSparks.apk + update.json), which the app checks
+# to update itself: the Podhaven pattern, done by CI instead of by hand.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['android/**', '.github/workflows/android-app.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the signed APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../LittleSparks.apk
+
+      - name: Keep the APK with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: LittleSparks-apk
+          path: LittleSparks.apk
+
+      - name: Publish to Little-sparks-release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RUN: ${{ github.run_number }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::RELEASE_TOKEN secret not set; skipping publish"; exit 0; fi
+          CODE=$((100 + RUN)); NAME="2.0.$RUN"
+          NOTES=$(cat android/release-notes.txt 2>/dev/null || echo "Bug fixes and improvements.")
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/splinteredapex/Little-sparks-release.git" rel
+          cp LittleSparks.apk rel/LittleSparks.apk
+          python3 -c 'import json,sys; print(json.dumps({"versionCode": int(sys.argv[1]), "versionName": sys.argv[2], "apk": "https://raw.githubusercontent.com/splinteredapex/Little-sparks-release/main/LittleSparks.apk", "notes": sys.argv[3]}))' "$CODE" "$NAME" "$NOTES" > rel/update.json
+          printf '%s\n' "# Little Sparks releases" "" \
+            "Installer for Little Sparks, a family learning-games app for Android and Fire tablets. This repo holds only" \
+            "the latest signed APK and update.json, which the app reads to update itself. Source is kept elsewhere." "" \
+            "Install by hand: open this link on the tablet, then open the downloaded file:" \
+            "https://raw.githubusercontent.com/splinteredapex/Little-sparks-release/main/LittleSparks.apk" > rel/README.md
+          cd rel
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Little Sparks $NAME"
+          git push

@@ -1,0 +1,1 @@
+The app is now a proper Android app: faster, works fully offline, and keeps all her progress.
