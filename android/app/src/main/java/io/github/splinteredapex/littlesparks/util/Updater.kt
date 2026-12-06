@@ -2,14 +2,13 @@ package io.github.splinteredapex.littlesparks.util
 
 import android.content.Context
 import android.content.Intent
-import androidx.core.content.FileProvider
+import android.net.Uri
 import io.github.splinteredapex.littlesparks.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
-import java.io.File
 import java.util.concurrent.TimeUnit
 
 data class UpdateInfo(val versionCode: Int, val versionName: String, val apkUrl: String, val notes: String)
@@ -22,8 +21,7 @@ data class UpdateInfo(val versionCode: Int, val versionName: String, val apkUrl:
 object Updater {
     const val MANIFEST_URL = "https://raw.githubusercontent.com/splinteredapex/Little-sparks-release/main/update.json"
     private val quick = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS).build()
-    private val client = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
-
+    
     suspend fun check(): UpdateInfo? = withContext(Dispatchers.IO) {
         try {
             // Cache-buster: GitHub's CDN otherwise serves a copy up to 5 minutes old.
@@ -37,35 +35,11 @@ object Updater {
         } catch (e: Exception) { null }
     }
 
-    /** Downloads the APK into the app cache, reporting 0-100. */
-    suspend fun download(context: Context, info: UpdateInfo, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
-        val dir = File(context.cacheDir, "updates").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val out = File(dir, "LittleSparks-${info.versionName}.apk")
-        client.newCall(Request.Builder().url(info.apkUrl).build()).execute().use { r ->
-            if (!r.isSuccessful) error("Download returned HTTP ${r.code}")
-            val body = r.body!!
-            val total = body.contentLength()
-            var done = 0L
-            body.byteStream().use { input ->
-                out.outputStream().use { o ->
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = input.read(buf); if (n < 0) break
-                        o.write(buf, 0, n); done += n
-                        if (total > 0) onProgress(((done * 100) / total).toInt())
-                    }
-                }
-            }
-        }
-        out
-    }
-
-    /** Hands the APK to Android's installer. First time, Android asks to allow installs from Little Sparks. */
-    fun install(context: Context, apk: File) {
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", apk)
-        context.startActivity(
-            Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
+    /**
+     * Opens the new APK in the browser; Android's own installer takes it from there. The app itself
+     * never downloads or installs anything, so it needs no install permission.
+     */
+    fun open(context: Context, info: UpdateInfo) {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(info.apkUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }

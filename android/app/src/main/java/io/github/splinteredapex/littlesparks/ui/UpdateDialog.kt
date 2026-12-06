@@ -39,17 +39,14 @@ fun UpdateDialog(info: UpdateInfo, onDismiss: () -> Unit) {
                 }
                 progress?.let { LinearProgressIndicator(progress = { it / 100f }, color = pal.c("green"), trackColor = pal.cell); Text("Downloading… $it%", style = body(15.sp)) }
                 error?.let { Text(it, style = body(15.sp, color = pal.c("red"))) }
-                Text("Her progress and settings are kept.", style = body(14.sp, color = pal.muted))
+                Text("Opens the download in your browser. Tap the file, then Update. Her progress and settings are kept.", style = body(14.sp, color = pal.muted))
             }
         },
         confirmButton = {
             TextButton(enabled = progress == null, onClick = {
-                progress = 0; error = null
-                scope.launch {
-                    runCatching { Updater.download(ctx, info) { progress = it } }
-                        .onSuccess { Updater.install(ctx, it); onDismiss() }
-                        .onFailure { error = "Download failed: ${it.message}"; progress = null }
-                }
+                runCatching { Updater.open(ctx, info) }
+                    .onSuccess { onDismiss() }
+                    .onFailure { error = "Couldn't open the download: ${it.message}" }
             }) { Text("Update", style = display(18.sp, color = pal.c("green"))) }
         },
         dismissButton = { TextButton(enabled = progress == null, onClick = onDismiss) { Text("Later", style = display(18.sp, color = pal.muted)) } },
