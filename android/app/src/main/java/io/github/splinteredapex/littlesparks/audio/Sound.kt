@@ -16,7 +16,7 @@ import kotlin.math.ln
 import kotlin.math.sin
 
 /** One sine note: frequency, start, length (seconds), loudness, and the time it takes to reach full loudness. */
-data class Tone(val f: Double, val t0: Double, val d: Double, val vol: Double = 0.18, val attack: Double = 0.02, val wave: Char = 's')
+data class Tone(val f: Double, val t0: Double, val d: Double, val vol: Double = 0.18, val attack: Double = 0.02, val wave: Char = 's', val hold: Double = 0.0, val f1: Double = 0.0)
 
 /**
  * Small synthesiser, matching the web app's Web Audio tones: each sound is rendered once to a
@@ -58,6 +58,9 @@ object Sound {
     /** Game sound effects; silent when a grown-up turns effects off. */
     fun sfx(k: String) { if (Store.sfx) SFX[k]?.let { play("sfx-$k", it) } }
 
+    /** The "oops" buzz. */
+    fun buzz() = play("buzz", listOf(Tone(110.0, 0.0, .35, .08, .02, 'w')))
+
     /** A xylophone bar: always sounds, even with effects off. */
     fun ping(i: Int, long: Boolean = false) { play(pingKey(i, long), pingTones(i, long)) }
     private fun pingKey(i: Int, long: Boolean) = "ping-$i-$long"
@@ -97,18 +100,24 @@ object Sound {
         val floor = 0.0001
         for (t in tones) {
             val s0 = (t.t0 * RATE).toInt(); val sa = (t.attack * RATE).coerceAtLeast(1.0); val sd = t.d * RATE
-            val up = ln(t.vol / floor) / sa; val down = ln(floor / t.vol) / (sd - sa)
+            val sh = maxOf(sa, t.hold * sd)
+            val up = ln(t.vol / floor) / sa; val down = ln(floor / t.vol) / (sd - sh)
             var k = 0
+            var ph = 0.0
             while (k < sd + 0.05 * RATE && s0 + k < n) {
                 val env = when {
                     k < sa -> floor * exp(up * k)
-                    k < sd -> t.vol * exp(down * (k - sa))
+                    k < sh -> t.vol
+                    k < sd -> t.vol * exp(down * (k - sh))
                     else -> 0.0
                 }
-                val ph = 2 * PI * t.f * k / RATE
+                // optional slide from f to f1 (exponential, like Web Audio's frequency ramps)
+                val f = if (t.f1 > 0) t.f * Math.pow(t.f1 / t.f, minOf(1.0, k / sd)) else t.f
+                ph += 2 * PI * f / RATE
                 val w = when (t.wave) {
                     'q' -> if (sin(ph) >= 0) 0.6 else -0.6
                     't' -> 2 / PI * kotlin.math.asin(sin(ph))
+                    'w' -> ((ph / (2 * PI)) % 1.0) * 2 - 1
                     else -> sin(ph)
                 }
                 buf[s0 + k] += env * w

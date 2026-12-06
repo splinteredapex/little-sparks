@@ -155,7 +155,7 @@ object WordPuzzle : GameDef("word", "Guess the word", "teal") {
         guesses.forEach { g -> scoreGuess(g, word).forEachIndexed { i, sc -> val l = g[i]; if (sc == 'g' || (sc == 'y' && best[l] != 'g') || (sc == 'n' && best[l] == null)) best[l] = sc } }
 
         BoxWithConstraints(Modifier.fillMaxSize().padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) {
-            val sw = maxWidth.value - 12; val sh = maxHeight.value - 12
+            val mw = maxWidth; val sw = maxWidth.value - 12; val sh = maxHeight.value - 12
             val land = sw > sh * 1.15f
             val gap = 6f; val kg = 5f
             val c: Float; val k: Float
@@ -210,7 +210,7 @@ object WordPuzzle : GameDef("word", "Guess the word", "teal") {
                 }
             }
             if (land) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                board(); Box(Modifier.then(if (doneSt) Modifier.widthIn(max = maxWidth / 2) else Modifier)) { side() }
+                board(); Box(Modifier.then(if (doneSt) Modifier.widthIn(max = mw / 2) else Modifier)) { side() }
             } else Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 board(); side()
             }
