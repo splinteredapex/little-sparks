@@ -1,8 +1,7 @@
 name: Android app
 
-# Builds the native Kotlin/Compose app on every change. On main it also publishes the signed APK
-# to splinteredapex/Little-sparks-release (LittleSparks.apk + update.json), which the app checks
-# to update itself: the Podhaven pattern, done by CI instead of by hand.
+# Builds the signed native Kotlin/Compose APK on every change and keeps it with the run.
+# Releasing is the Podhaven way: copy LittleSparks.apk into Little-sparks-release and bump update.json.
 on:
   push:
     branches: [main, 'claude/**']
