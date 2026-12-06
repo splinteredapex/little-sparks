@@ -1,7 +1,8 @@
 name: Android app
 
-# Builds the signed native Kotlin/Compose APK on every change and keeps it with the run.
-# Releasing is the Podhaven way: copy LittleSparks.apk into Little-sparks-release and bump update.json.
+# Builds the signed native Kotlin/Compose APK on every change and keeps it on the "apk-<branch>"
+# branch of this repo (built-in GITHUB_TOKEN only, no secrets). Releasing is then the Podhaven way:
+# copy LittleSparks.apk into Little-sparks-release and bump update.json there.
 on:
   push:
     branches: [main, 'claude/**']
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-${{ github.ref }}
@@ -42,3 +43,18 @@ jobs:
         with:
           name: LittleSparks-apk
           path: LittleSparks.apk
+
+      - name: Keep the APK on a branch for releasing
+        if: github.event_name == 'push'
+        env:
+          RUN: ${{ github.run_number }}
+          BR: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir out && cp LittleSparks.apk out/ && cd out
+          printf '{"versionCode": %d, "versionName": "2.0.%d", "commit": "%s"}\n' $((100 + RUN)) "$RUN" "$SHA" > build.json
+          git init -q -b apk && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "APK $((100 + RUN)) from $BR"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "apk:apk-${BR//\//-}"
