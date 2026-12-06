@@ -69,7 +69,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
     val level = s.level
     val cfg = JIGLEVEL[level]; val C = cfg.c; val R = cfg.r; val N = C * R
     val turnOn = level >= 2
-    val w = 400f / C; val hh = 400f / R; val K = min(w, hh) * .2f; val MG = K * 1.15f
+    val pw = 400f / C; val hh = 400f / R; val K = min(pw, hh) * .2f; val MG = K * 1.15f
     val pic: Picture
     val pieces = mutableListOf<Piece>()
     var placed = 0; var turns = 0
@@ -98,7 +98,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
             p.lineTo(bx, by)
         }
         fun piecePath(r: Int, c: Int): Path {
-            val x0 = c * w; val y0 = r * hh; val x1 = x0 + w; val y1 = y0 + hh
+            val x0 = c * pw; val y0 = r * hh; val x1 = x0 + pw; val y1 = y0 + hh
             return Path().apply {
                 moveTo(x0, y0)
                 edge(this, x0, y0, x1, y0, if (r > 0) -hs[r - 1][c] else 0)
@@ -119,7 +119,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
         }
     }
 
-    fun cellXY(p: Piece) = (bx + (p.c + .5f) * w * sc) to (by + (p.r + .5f) * hh * sc)
+    fun cellXY(p: Piece) = (bx + (p.c + .5f) * pw * sc) to (by + (p.r + .5f) * hh * sc)
     fun home(p: Piece) { val sl = slots[p.slot]; p.x = sl.first; p.y = sl.second; p.k = ks }
 
     override fun layout(oldW: Float, oldH: Float) {
@@ -129,7 +129,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
         sc = B / 400f
         var best = 1; var bs = 0f
         for (cc in 1..N) { val rr = ceil(N / cc.toFloat()).toInt(); val sz = min(tw / cc, (th - 6) / rr); if (sz > bs) { bs = sz; best = cc } }
-        val rr = ceil(N / best.toFloat()).toInt(); val big = max(w, hh) * sc * 1.28f
+        val rr = ceil(N / best.toFloat()).toInt(); val big = max(pw, hh) * sc * 1.28f
         ks = min(1f, bs * .94f / big)
         slots.clear()
         for (q in 0 until N) slots.add((tx + (tw / best) * ((q % best) + .5f)) to (ty + ((th - 6) / rr) * (q / best + .5f)))
@@ -147,7 +147,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
             val ddx = x - p.dx; val ddy = y - p.dy
             val a = Math.toRadians(-p.da.toDouble()); val ca = cos(a).toFloat(); val sa = sin(a).toFloat()
             val lx = (ddx * ca - ddy * sa) / (p.dk * sc); val ly = (ddx * sa + ddy * ca) / (p.dk * sc)
-            if (kotlin.math.abs(lx) <= w / 2 + K * .6f && kotlin.math.abs(ly) <= hh / 2 + K * .6f) return p
+            if (kotlin.math.abs(lx) <= pw / 2 + K * .6f && kotlin.math.abs(ly) <= hh / 2 + K * .6f) return p
         }
         return null
     }
@@ -168,7 +168,7 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
         val p = d.p
         if (!d.moved) { turn(p); return }
         val xy = cellXY(p)
-        val near = hypot(p.x - xy.first, p.y - xy.second) < min(w, hh) * sc * .62f
+        val near = hypot(p.x - xy.first, p.y - xy.second) < min(pw, hh) * sc * .62f
         val onBoard = p.x > bx && p.x < bx + B && p.y > by && p.y < by + B
         if (near && p.rot == 0) { place(p); return }
         p.glide = true; home(p)
@@ -238,8 +238,8 @@ private class JigWorld(val s: Session, val pal: Pal, val scope: CoroutineScope, 
             cv.save()
             val wig = if (p.wig > 0) sin(p.wig * 60) * 4 else 0f
             cv.translate(p.dx + wig, p.dy); cv.rotate(p.da); cv.scale(p.dk * sc, p.dk * sc)
-            cv.translate(-(p.c + .5f) * w, -(p.r + .5f) * hh)
-            if (pieceAlpha < 1) cv.saveLayerAlpha(p.c * w - MG, p.r * hh - MG, (p.c + 1) * w + MG, (p.r + 1) * hh + MG, (pieceAlpha * 255).toInt())
+            cv.translate(-(p.c + .5f) * pw, -(p.r + .5f) * hh)
+            if (pieceAlpha < 1) cv.saveLayerAlpha(p.c * pw - MG, p.r * hh - MG, (p.c + 1) * pw + MG, (p.r + 1) * hh + MG, (pieceAlpha * 255).toInt())
             if (dragging) {
                 cv.save(); cv.translate(0f, 8f / (p.dk * sc)); pnt.reset(); pnt.isAntiAlias = true; pnt.color = 0xFF000000.toInt().withA(.3f); cv.drawPath(p.path, pnt); cv.restore()
             }
