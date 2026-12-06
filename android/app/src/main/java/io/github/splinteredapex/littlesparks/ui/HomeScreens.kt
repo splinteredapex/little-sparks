@@ -84,12 +84,12 @@ fun HomeScreen() {
                     }, style = display(clampDp(26.dp, vmin(5f), 46.dp).tsp(), FontWeight.SemiBold), maxLines = 1)
                 }
                 if (narrow) Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) { title(); Spacer(Modifier.weight(1f)); HoldButton("Grown-ups (hold)") { Nav.parent() } }
+                    Row(verticalAlignment = Alignment.CenterVertically) { title(); Spacer(Modifier.weight(1f)); GrownUps() }
                     DiffSlider(Modifier.fillMaxWidth())
                 } else Row(Modifier.padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     title()
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { DiffSlider(Modifier.widthIn(max = 420.dp).padding(horizontal = 8.dp)) }
-                    HoldButton("Grown-ups (hold)") { Nav.parent() }
+                    GrownUps()
                 }
                 if (xm) Garland(Modifier.align(Alignment.BottomStart).offset(y = 8.dp))
             }
@@ -323,3 +323,16 @@ fun TileIcon(id: String, h: Dp, font: Dp) {
 }
 
 @Suppress("unused") private val keep = TextAlign.Center
+
+/** The grown-ups button, with a small dot when an app update is ready. */
+@Composable
+private fun GrownUps() {
+    androidx.compose.foundation.layout.Box {
+        HoldButton("Grown-ups (hold)") { Nav.parent() }
+        if (io.github.splinteredapex.littlesparks.MainActivity.update != null)
+            androidx.compose.foundation.layout.Box(
+                Modifier.align(Alignment.TopEnd).size(12.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    .background(T.pal.c("green"))
+            )
+    }
+}

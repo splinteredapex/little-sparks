@@ -149,7 +149,7 @@ abstract class World {
 @Composable
 fun Arena(
     s: Session, world: World, modifier: Modifier = Modifier, walled: Boolean = false, bg: Brush? = null,
-    maxW: androidx.compose.ui.unit.Dp = 1000.dp, overlay: @Composable BoxScope.() -> Unit = {},
+    maxW: androidx.compose.ui.unit.Dp = 1000.dp, plain: Boolean = false, overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     val pal = T.pal
     val dens = LocalDensity.current.density
@@ -168,9 +168,8 @@ fun Arena(
     val sky = pal.c("sky"); val red = Color(0x8CE0584B); val edge = pal.edge
     Box(
         modifier.widthIn(max = maxW).fillMaxWidth().heightIn(min = 240.dp)
-            .then(if (walled) Modifier else Modifier.drawBehind { drawRoundRect(edge, topLeft = Offset(0f, 8.dp.toPx()), size = size, cornerRadius = CornerRadius(24.dp.toPx())) })
-            .clip(shape)
-            .then(if (bg != null) Modifier.background(bg) else Modifier.background(pal.paper))
+            .then(if (walled || plain) Modifier else Modifier.drawBehind { drawRoundRect(edge, topLeft = Offset(0f, 8.dp.toPx()), size = size, cornerRadius = CornerRadius(24.dp.toPx())) })
+            .then(if (plain) Modifier else Modifier.clip(shape).then(if (bg != null) Modifier.background(bg) else Modifier.background(pal.paper)))
     ) {
         Canvas(
             Modifier.fillMaxSize()
