@@ -102,7 +102,7 @@ class ChoiceSpec(
     val after: (() -> Unit)? = null,
 )
 
-private class Slot(val opt: Opt, val fresh: Boolean) {
+internal class Slot(val opt: Opt, val fresh: Boolean) {
     var right by mutableStateOf(false)
     var wrong by mutableStateOf(false)
     var nope by mutableStateOf(false)
@@ -157,7 +157,7 @@ fun ChoiceQ(s: Session, o: ChoiceSpec, done: (Long) -> Unit) {
 }
 
 @Composable
-private fun ChoiceButton(sl: Slot, size: Pair<Dp, Dp>, onTap: () -> Unit) {
+internal fun ChoiceButton(sl: Slot, size: Pair<Dp, Dp>, onTap: () -> Unit) {
     val pal = T.pal
     val color = when { sl.right -> pal.goodBg; sl.wrong -> pal.badBg; else -> pal.paper }
     val edge = when { sl.right -> pal.c("green"); sl.wrong -> pal.d("red"); else -> pal.edge }

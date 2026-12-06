@@ -13,7 +13,6 @@ open class PendingGame(id: String, name: String, color: String) : GameDef(id, na
         Stage { Note("Coming soon") }
     }
 }
-object TrolleyGame : PendingGame("trolley", "Shopping trolley", "olive")
 object SpotGame : PendingGame("spot", "Spot the difference", "cyan")
 object RobotGame : PendingGame("robot", "Robot path", "sky")
 object JigsawGame : PendingGame("jigsaw", "Christmas jigsaw", "red")
