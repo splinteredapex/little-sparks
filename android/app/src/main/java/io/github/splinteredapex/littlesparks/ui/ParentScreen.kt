@@ -76,6 +76,18 @@ fun ParentScreen(onUpdate: (UpdateInfo) -> Unit) {
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp).widthIn(max = 760.dp).align(Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            H3("App updates")
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(pal.paper).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Txt(ustat, body(17.sp, FontWeight.Bold), Modifier.weight(1f), align = TextAlign.Start)
+                SegButton("Check for update", false) {
+                    ustat = "Checking…"
+                    scope.launch {
+                        val u = Updater.check()
+                        if (u != null) { ustat = "Version ${BuildConfig.VERSION_NAME}"; onUpdate(u) }
+                        else ustat = "Version ${BuildConfig.VERSION_NAME}: up to date"
+                    }
+                }
+            }
             H3("Play time")
             P("Played today: ${Store.used / 60} min. Every game and puzzle can be played as often as she likes until the limit. Then the current round finishes and everything closes for the day.")
             SegRow("Daily limit", listOf(0 to "Off", 10 to "10 min", 15 to "15 min", 20 to "20 min", 30 to "30 min", 45 to "45 min"), Store.limit) { Store.limit = it }
@@ -106,18 +118,6 @@ fun ParentScreen(onUpdate: (UpdateInfo) -> Unit) {
             H3("Mole pop best scores")
             val bl = (1..5).filter { Store.best("best", it) > 0 }.map { "level $it: ${Store.best("best", it)}" }
             P(if (bl.isNotEmpty()) bl.joinToString(", ") + "." else "No scores yet.")
-            H3("App")
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(pal.paper).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Txt(ustat, body(17.sp, FontWeight.Bold), Modifier.weight(1f), align = TextAlign.Start)
-                SegButton("Check for update", false) {
-                    ustat = "Checking…"
-                    scope.launch {
-                        val u = Updater.check()
-                        if (u != null) { ustat = "Version ${BuildConfig.VERSION_NAME}"; onUpdate(u) }
-                        else ustat = "Version ${BuildConfig.VERSION_NAME}: up to date"
-                    }
-                }
-            }
         }
     }
 }
