@@ -6,13 +6,10 @@ import androidx.compose.runtime.setValue
 import io.github.splinteredapex.littlesparks.audio.Sound
 import io.github.splinteredapex.littlesparks.audio.Speech
 import io.github.splinteredapex.littlesparks.data.Store
-import io.github.splinteredapex.littlesparks.games.AdvStop
 import io.github.splinteredapex.littlesparks.games.GameDef
 import io.github.splinteredapex.littlesparks.games.Games
 import io.github.splinteredapex.littlesparks.games.HomeCat
 import io.github.splinteredapex.littlesparks.games.Session
-import org.json.JSONArray
-import org.json.JSONObject
 
 sealed interface Scr {
     data object Home : Scr
@@ -21,8 +18,6 @@ sealed interface Scr {
     data class End(val s: Session) : Scr
     data object Done : Scr
     data object Parent : Scr
-    data class AdvMap(val stage: Int) : Scr
-    data object AdvFin : Scr
 }
 
 /** Which screen is showing, and every way of moving between them. */
@@ -38,7 +33,7 @@ object Nav {
         scr = s
     }
 
-    val inGame: Boolean get() = scr is Scr.Play || scr is Scr.AdvMap
+    val inGame: Boolean get() = scr is Scr.Play
 
     fun home() {
         val from = scr
@@ -64,7 +59,7 @@ object Nav {
     }
 
     fun countPlay(g: Session) {
-        if (g.counted || g.adv != null || g.def.id == "adventure") return
+        if (g.counted) return
         g.counted = true
         Store.countPlay(g.def.id)
     }
@@ -86,11 +81,12 @@ object Nav {
     fun advance(s: Session) {
         if (!s.alive) return
         s.round = s.i
-        if (s.round >= s.total) { if (s.adv != null) advStageDone(s) else roundEnd(s) }
+        if (s.round >= s.total) roundEnd(s)
     }
 
     fun roundEnd(g: Session) {
         countPlay(g)
+        io.github.splinteredapex.littlesparks.games.Daily.markDone(g.def.id)
         Store.save()
         if (Store.limitReached()) return allDone()
         show(Scr.End(g))
@@ -100,6 +96,7 @@ object Nav {
     fun puzzleDone(g: Session) {
         Store.markSolved(g.def.id)
         countPlay(g)
+        io.github.splinteredapex.littlesparks.games.Daily.markDone(g.def.id)
         Store.save()
         g.puzzleFinished = true
     }
@@ -111,51 +108,4 @@ object Nav {
     }
 
     fun parent() { Store.rollDay(); Speech.hush(); show(Scr.Parent) }
-
-    // ---------- Today's adventure: one short, balanced session a day ----------
-    fun advState(): JSONObject {
-        val d = Store.dayNum()
-        var a = Store.s.optJSONObject("adv")
-        if (a == null || a.optLong("day") != d) {
-            a = JSONObject().put("day", d).put("stage", 0).put("notes", JSONArray()).put("done", false)
-            Store.s.put("adv", a)
-        }
-        return a
-    }
-
-    fun startAdventure() {
-        openCat = null
-        if (Store.limitReached()) return allDone()
-        val a = advState()
-        if (a.optBoolean("done")) { a.put("stage", 0).put("notes", JSONArray()).put("done", false) }
-        Store.save()
-        advMap()
-    }
-
-    fun advMap() {
-        if (Store.limitReached()) return allDone()
-        show(Scr.AdvMap(advState().optInt("stage")))
-    }
-
-    fun startStage(st: AdvStop) {
-        if (Store.limitReached()) return allDone()
-        show(Scr.Play(Session(st.def, Store.diff, st.n, st)))
-    }
-
-    /** A stop is finished: keep one thing she learned, then back to the path. */
-    fun advStageDone(g: Session) {
-        val a = advState()
-        val les = g.def.lesson(g)
-        val lines = les?.lines?.take(1) ?: g.facts.takeLast(1)
-        a.getJSONArray("notes").put(JSONObject().put("area", g.adv!!.area).put("lines", JSONArray(lines)))
-        a.put("stage", a.optInt("stage") + 1)
-        Store.save()
-        if (a.optInt("stage") >= Games.advPlan().size) {
-            a.put("done", true); Store.save()
-            show(Scr.AdvFin)
-            return
-        }
-        Sound.sfx("good")
-        advMap()
-    }
 }

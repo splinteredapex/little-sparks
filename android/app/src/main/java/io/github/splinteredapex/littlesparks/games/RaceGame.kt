@@ -66,7 +66,7 @@ object RaceGame : GameDef("race", "Road race", "sky") {
         val pal = T.pal; val scr = T.scr
         val scope = rememberCoroutineScope()
         val world = remember { RaceWorld(s, pal.dark, scope, done) }
-        LaunchedEffect(Unit) { s.setPrompt("Press the arrows to steer. Dodge the cones and cars!") }
+        LaunchedEffect(Unit) { s.setPrompt("Steer with the arrows. Dodge the cones and cars! Stars give you more time.") }
         val arrow = @Composable { d: Int ->
             val sz = minOf(vmin(18f), 104.dp)
             Block(Modifier.size(sz).onDown { world.steer(d) }, color = pal.c("sky"), edge = pal.d("sky"), radius = sz / 2) {
@@ -97,6 +97,12 @@ private class RaceWorld(val s: Session, val dark: Boolean, val scope: CoroutineS
     val gapK = listOf(0f, 1.9f, 1.6f, 1.35f, 1.15f, 1.0f)[level]
     val carP = listOf(0f, .2f, .35f, .5f, .6f, .7f)[level]
     val RACE = 40
+    /** Seconds of road each star adds to the race. */
+    val STAR_TIME = 2f
+    var extra = 0f; var bonusT = 0f
+    /** Seconds of driving so far: the road gets faster and busier as it goes. */
+    var raceT = 0f
+    fun ramp() = 1f + min(1f, raceT / 75f)
     var roadX = 0f; var roadW = 0f; var laneW = 0f; var total = 1f
     var lane = lanes / 2; var px = 0f
     var things = mutableListOf<Thing>()
@@ -109,9 +115,9 @@ private class RaceWorld(val s: Session, val dark: Boolean, val scope: CoroutineS
     override fun layout(oldW: Float, oldH: Float) {
         roadW = min(W * .86f, lanes * min(H * .2f, 150f)); roadX = (W - roadW) / 2; laneW = roadW / lanes
         px = laneX(lane); things.forEach { it.x = laneX(it.l) }
-        total = H * speedK * 1.15f * RACE
+        total = H * speedK * 1.15f * (RACE + extra)
     }
-    fun speed() = H * speedK * (1 + .3f * min(1f, dist / total))
+    fun speed() = H * speedK * ramp()
     fun cw() = laneW * .52f
     fun steer(d: Int) { if (state == "done") return; lane = (lane + d).coerceIn(0, lanes - 1); Sound.sfx("tick") }
     override fun down(x: Float, y: Float) = steer(if (x < W / 2) -1 else 1)
@@ -121,7 +127,8 @@ private class RaceWorld(val s: Session, val dark: Boolean, val scope: CoroutineS
         fun blocked(l: Int) = things.any { it.l == l && it.kind != "star" && !it.gone && it.y < cl * 2.6f }
         val open = (0 until lanes).filter { !blocked(it) }.shuffled()
         if (open.size < 2) return false
-        var n = 1 + (if (lanes > 3 && rndF() < .5f) 1 else 0) + (if (lanes > 4 && rndF() < .35f) 1 else 0)
+        val crowd = ramp() - 1f  // 0 at the start, 1 after a minute and a bit
+        var n = 1 + (if (lanes > 3 && rndF() < .5f + .3f * crowd) 1 else 0) + (if (lanes > 4 && rndF() < .35f + .3f * crowd) 1 else 0) + (if (lanes == 3 && rndF() < .4f * crowd) 1 else 0)
         n = minOf(n, open.size - 1, if (lanes - 2 > 0) lanes - 2 else 1)
         open.take(n).forEach { l ->
             val busy = things.any { it.l == l && it.kind == "car" && it.y < H * .35f }
@@ -153,16 +160,22 @@ private class RaceWorld(val s: Session, val dark: Boolean, val scope: CoroutineS
             return
         }
         if (state != "race") return
+        raceT += dt
         val v = speed(); scroll += v * dt; dist += v * dt
         if (inv > 0) inv -= dt
-        spawnIn -= dt; if (spawnIn <= 0 && dist < total - H) spawnIn = if (!spawn()) .25f else gapK * (.8f + rndF() * .4f)
+        if (bonusT > 0) bonusT -= dt
+        spawnIn -= dt; if (spawnIn <= 0 && dist < total - H) spawnIn = if (!spawn()) .25f else gapK * (.8f + rndF() * .4f) / (1f + .5f * (ramp() - 1f))
         val py = H * .8f; val w = cw(); val ph = w * 1.7f
         for (t in things) {
             t.y += v * (1 - t.slow) * dt
             if (t.gone) continue
             val b = box(t)
             if (abs(t.x - px) < b.first + w * .38f && abs(t.y - py) < b.second + ph * .4f) {
-                if (t.kind == "star") { t.gone = true; stars++; Sound.ping(min(7, stars % 8)) }
+                if (t.kind == "star") {
+                    t.gone = true; stars++; Sound.ping(min(7, stars % 8))
+                    // every star makes the race a little longer
+                    extra += STAR_TIME; total = H * speedK * 1.15f * (RACE + extra); bonusT = 1f
+                }
                 else if (inv <= 0) { t.gone = true; lives--; s.mistakes++; inv = 1.6f; Sound.buzz(); if (lives <= 0) { finish(false); break } }
             }
         }
@@ -216,6 +229,7 @@ private class RaceWorld(val s: Session, val dark: Boolean, val scope: CoroutineS
         g.fillRR(pxl, 10f, max(10f, pw * min(1f, dist / total)), 10f, 5f, 0xFF3EA567.toInt())
         for (i in 0 until lives) g.circle(18f + i * 22, 36f, 8f, RED)
         g.text("★ $stars", W - 14, 42f, 20f, CREAM, 600, Paint.Align.RIGHT)
+        if (bonusT > 0) { g.alpha = min(1f, bonusT * 2); g.text("+${STAR_TIME.toInt()} seconds!", W / 2, 46f + (1 - bonusT) * -10, 20f, 0xFFE8B13F.toInt(), 700); g.alpha = 1f }
         if (state == "count") {
             val n = ceil(cd - .6f).toInt()
             g.text(if (n >= 1) n.toString() else "Go!", W / 2, H * .45f, (min(W, H) * .22f).roundToInt().toFloat(), CREAM, 600)

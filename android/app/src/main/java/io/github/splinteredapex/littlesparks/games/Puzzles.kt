@@ -109,9 +109,9 @@ object WordPuzzle : GameDef("word", "Guess the word", "teal") {
         val p = s.puz!!
         val st = remember {
             p.optJSONObject("st") ?: run {
-                val list = if (Store.diff <= 2) Data.W3 else if (Store.diff <= 4) Data.W4 else Data.W5
+                val list = if (s.level <= 2) Data.W3 else if (s.level <= 4) Data.W4 else Data.W5
                 val pm = perm(list.size, 4711 + list.size); val w0 = list[pm[p.optInt("n") % list.size]]
-                JSONObject().put("w", w0[0]).put("e", w0[1]).put("clue", if (Store.diff <= 3) 2 else 3).put("g", JSONArray()).put("done", false).put("won", false).put("shown", false)
+                JSONObject().put("w", w0[0]).put("e", w0[1]).put("clue", if (s.level <= 3) 2 else 3).put("g", JSONArray()).put("done", false).put("won", false).put("shown", false)
                     .also { p.put("st", it); Store.save() }
             }
         }
@@ -249,7 +249,7 @@ object SortPuzzle : GameDef("sort", "Sort it", "magenta") {
         val pal = T.pal; val scr = T.scr
         val p = s.puz!!
         val st = remember {
-            p.optJSONObject("st") ?: JSONObject().put("k", if (Store.diff <= 2) 3 else 4).put("m", if (Store.diff >= 5) 4 else 3)
+            p.optJSONObject("st") ?: JSONObject().put("k", if (s.level <= 2) 3 else 4).put("m", if (s.level >= 5) 4 else 3)
                 .put("seed", p.optInt("n") * 7919 + 101).put("solved", JSONArray()).put("done", false).also { p.put("st", it); Store.save() }
         }
         val K = st.getInt("k"); val M = st.getInt("m")
@@ -354,7 +354,7 @@ object GardenPuzzle : GameDef("garden", "Word garden", "forest") {
             p.optJSONObject("st") ?: run {
                 val key = sets[perm(sets.size, 1234)[p.optInt("n") % sets.size]]
                 val cm = Dictionary.garden.getString(key).split("|")[0].split(" ")
-                JSONObject().put("set", key).put("goal", minOf(listOf(0, 3, 3, 4, 5, 6)[Store.diff], cm.size - 1)).put("found", JSONArray()).put("done", false)
+                JSONObject().put("set", key).put("goal", minOf(listOf(0, 3, 3, 4, 5, 6)[s.level], cm.size - 1)).put("found", JSONArray()).put("done", false)
                     .also { p.put("st", it); Store.save() }
             }
         }

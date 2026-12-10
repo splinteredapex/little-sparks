@@ -32,8 +32,8 @@ import kotlin.math.sin
 private class JigLevel(val c: Int, val r: Int, val pics: List<String>, val ghost: Float)
 private val JIGLEVEL = listOf(
     JigLevel(0, 0, emptyList(), 0f),
-    JigLevel(2, 2, listOf("tree", "snowman"), .3f), JigLevel(3, 2, listOf("snowman", "santa"), .26f), JigLevel(3, 3, listOf("santa", "cottage"), .2f),
-    JigLevel(4, 3, listOf("cottage", "fireside"), .12f), JigLevel(4, 4, listOf("fireside", "village"), 0f),
+    JigLevel(2, 2, listOf("tree", "snowman"), 0f), JigLevel(3, 2, listOf("snowman", "santa"), 0f), JigLevel(3, 3, listOf("santa", "cottage"), 0f),
+    JigLevel(4, 3, listOf("cottage", "fireside"), 0f), JigLevel(4, 4, listOf("fireside", "village"), 0f),
 )
 
 object JigsawGame : GameDef("jigsaw", "Christmas jigsaw", "red") {

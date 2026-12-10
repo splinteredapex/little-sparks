@@ -15,21 +15,6 @@ object Games {
         )
     }
 
-    val ADV_AREAS = listOf("Reading" to "📖", "Numbers" to "🔢", "Thinking" to "🧩", "Memory" to "🧠", "Making" to "🎨")
-
-    /** The mix changes day to day, so each area gets different practice across the week. */
-    fun advPlan(): List<AdvStop> {
-        val d = Store.dayNum()
-        val t = (d % 4).toInt(); val m = (d % 3).toInt()
-        return listOf(
-            AdvStop(0, LettersGame, 3),
-            AdvStop(1, CountGame, 3),
-            AdvStop(2, listOf(ShapesGame, NextGame, SpotGame, RobotGame)[t], listOf(3, 3, 1, 2)[t]),
-            AdvStop(3, listOf(PairsGame, LightGame, TrolleyGame)[m], listOf(1, 3, 2)[m]),
-            AdvStop(4, CopyGame, 1),
-        )
-    }
-
     fun isXmas(): Boolean = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH) == java.util.Calendar.DECEMBER
 
     fun sleepsText(): String {

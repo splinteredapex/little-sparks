@@ -14,6 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,13 +25,12 @@ import androidx.compose.ui.graphics.Color
 import io.github.splinteredapex.littlesparks.audio.Speech
 import io.github.splinteredapex.littlesparks.data.Migration
 import io.github.splinteredapex.littlesparks.data.Store
-import io.github.splinteredapex.littlesparks.ui.AdvFinishScreen
-import io.github.splinteredapex.littlesparks.ui.AdvMapScreen
 import io.github.splinteredapex.littlesparks.ui.AllDoneScreen
 import io.github.splinteredapex.littlesparks.ui.CategoryScreen
 import io.github.splinteredapex.littlesparks.ui.DarkPal
 import io.github.splinteredapex.littlesparks.ui.EndScreen
 import io.github.splinteredapex.littlesparks.ui.HomeScreen
+import io.github.splinteredapex.littlesparks.ui.TopBar
 import io.github.splinteredapex.littlesparks.ui.LightPal
 import io.github.splinteredapex.littlesparks.ui.Nav
 import io.github.splinteredapex.littlesparks.ui.ParentScreen
@@ -65,7 +65,10 @@ class MainActivity : ComponentActivity() {
             var showUpdate by androidx.compose.runtime.remember { mutableStateOf(false) }
             BoxWithConstraints(Modifier.fillMaxSize().background(pal.board)) {
                 SparksTheme(pal, Screen(maxWidth, maxHeight)) {
-                    if (ready) {
+                    if (ready) androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                        TopBar()
+                        // games size themselves to the space under the bar
+                        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { SparksTheme(pal, Screen(maxWidth, maxHeight)) {
                         when (val s = Nav.scr) {
                             Scr.Home -> HomeScreen()
                             is Scr.Cat -> CategoryScreen(s.cat)
@@ -73,10 +76,9 @@ class MainActivity : ComponentActivity() {
                             is Scr.End -> EndScreen(s.s)
                             Scr.Done -> AllDoneScreen()
                             Scr.Parent -> ParentScreen { update = it; showUpdate = true }
-                            is Scr.AdvMap -> AdvMapScreen(s.stage)
-                            Scr.AdvFin -> AdvFinishScreen()
                         }
                         if (showUpdate && Nav.scr == Scr.Parent) update?.let { UpdateDialog(it) { showUpdate = false } }
+                        } }
                     }
                     // warm night light: a faint orange wash over everything
                     if (Store.warm) Canvas(Modifier.fillMaxSize()) { drawRect(Color(0xffff9a3c), alpha = .12f, blendMode = BlendMode.Multiply) }

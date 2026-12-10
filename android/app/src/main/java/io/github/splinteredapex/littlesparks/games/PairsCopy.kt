@@ -139,13 +139,15 @@ object PairsGame : GameDef("pairs", "Pairs", "purple") {
 /** 6. Copy it */
 object CopyGame : GameDef("copy", "Copy it", "pink") {
     private class Cfg(val n: Int, val p: Int, val lo: Int, val hi: Int, val mirror: Boolean = false)
-    private val CFG = mapOf(1 to Cfg(3, 1, 4, 5), 2 to Cfg(4, 1, 6, 8), 3 to Cfg(4, 2, 7, 9), 4 to Cfg(5, 3, 10, 13), 5 to Cfg(5, 2, 9, 12, true))
+    private val CFG = mapOf(1 to Cfg(3, 1, 4, 5), 2 to Cfg(4, 1, 6, 8), 3 to Cfg(4, 2, 7, 9), 4 to Cfg(5, 3, 10, 13), 5 to Cfg(5, 2, 9, 12))
+    /** Expert's last picture is a small, simple mirror; everything else is a straight copy. */
+    private val MIRROR = Cfg(3, 1, 3, 4, true)
     override fun rounds(level: Int) = 3
 
     @Composable
     override fun Round(s: Session, done: (Long) -> Unit) {
         val pal = T.pal; val scr = T.scr
-        val cfg = CFG.getValue(s.level); val n = cfg.n
+        val cfg = if (s.level >= 5 && s.round == rounds(s.level) - 1) MIRROR else CFG.getValue(s.level); val n = cfg.n
         val paints = listOf("blue", "red", "yellow").take(cfg.p)
         val many = paints.size > 1
         // fit two pictures side by side, or one above the other on an upright screen
@@ -153,7 +155,8 @@ object CopyGame : GameDef("copy", "Copy it", "pink") {
         val landP = many && W > H * 1.3f
         val side = minOf((W - 70 - (if (landP) 96 else 0)) / (2 * n) - 5, (H - (if (many && !landP) 84 else 0) - 44) / n - 7)
         val stackd = minOf((W - 30) / n - 7, (H - (if (many) 84 else 0) - 110) / (2 * n) - 7)
-        val stacked = stackd > side
+        // a mirror always sits side by side: left and right swap, like a real mirror
+        val stacked = !cfg.mirror && stackd > side
         val cell = floor(minOf(if (stacked) stackd else side, 74f)).dp
         val flipV = cfg.mirror && stacked
         fun mirrorOf(k: Int): Int { val r = k / n; val c = k % n; return if (flipV) (n - 1 - r) * n + c else r * n + (n - 1 - c) }
@@ -173,7 +176,8 @@ object CopyGame : GameDef("copy", "Copy it", "pink") {
         var sel by remember { mutableIntStateOf(1) }
         var taps by remember { mutableIntStateOf(0) }
         var locked by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) { s.setPrompt(if (cfg.mirror) "Make the mirror picture" else "Copy the picture") }
+        var ghost by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { s.setPrompt(if (cfg.mirror) "Make the mirror picture. Left and right swap over!" else "Copy the picture") }
         fun fill(v: Int): Color? = if (v > 0) COL.getValue(paints[v - 1]) else null
 
         @Composable fun Grid(vals: List<Int>, mineGrid: Boolean, finished: Boolean) {
@@ -184,9 +188,14 @@ object CopyGame : GameDef("copy", "Copy it", "pink") {
                             for (c in 0 until n) {
                                 val k = r * n + c
                                 Box(Modifier.size(cell).clip(RoundedCornerShape(9.dp)).background(fill(vals[k]) ?: pal.cell)
+                                    .then(if (mineGrid && ghost && vals[k] != want[k] && want[k] > 0) Modifier.border(3.dp, fill(want[k])!!.copy(alpha = .7f), RoundedCornerShape(9.dp)) else Modifier)
                                     .then(if (mineGrid) Modifier.tap {
                                         if (!s.alive || locked) return@tap
                                         mine[k] = if (mine[k] == sel) 0 else sel; taps++; Sound.sfx("tick")
+                                        // copied it straight, or stuck: show faint squares where the mirror picture goes
+                                        if (cfg.mirror && !ghost && ((0 until n * n).all { mine[it] == shown[it] } || taps > count * 2)) {
+                                            ghost = true; Speech.say("Nearly! In a mirror, left and right swap over. Fill the faint squares.", true)
+                                        }
                                         if ((0 until n * n).all { mine[it] == want[it] }) {
                                             locked = true; Sound.sfx("good")
                                             if (taps > count * 2) s.mistakes++

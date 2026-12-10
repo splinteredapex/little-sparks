@@ -23,11 +23,9 @@ abstract class GameDef(val id: String, val name: String, val color: String) {
     open fun lesson(s: Session): Lesson? = null
 }
 
-/** A stop on today's adventure. */
-data class AdvStop(val area: Int, val def: GameDef, val n: Int)
 
 /** One go at a game: the web app's G. */
-class Session(val def: GameDef, val level: Int, val total: Int, val adv: AdvStop? = null) {
+class Session(val def: GameDef, val level: Int, val total: Int) {
     /** Questions answered (the dots). */
     var i by mutableIntStateOf(0)
     /** The question on screen; moves on after the answer's pause. */

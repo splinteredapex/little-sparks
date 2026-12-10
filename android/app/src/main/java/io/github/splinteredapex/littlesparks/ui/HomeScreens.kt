@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,6 +49,7 @@ import androidx.compose.foundation.text.BasicText
 import io.github.splinteredapex.littlesparks.audio.Sound
 import io.github.splinteredapex.littlesparks.audio.Speech
 import io.github.splinteredapex.littlesparks.data.Store
+import io.github.splinteredapex.littlesparks.games.Daily
 import io.github.splinteredapex.littlesparks.games.GameDef
 import io.github.splinteredapex.littlesparks.games.Games
 import io.github.splinteredapex.littlesparks.games.HomeCat
@@ -69,58 +71,55 @@ fun Garland(modifier: Modifier = Modifier) {
 
 @Composable
 fun HomeScreen() {
-    val pal = T.pal; val scr = T.scr
     val xm = Games.isXmas()
     @Suppress("UNUSED_VARIABLE") val r = Store.rev
+    // the first visit each day: break the ice to find today's games
+    var ice by remember(Store.dayNum()) { mutableStateOf(!Daily.smashed) }
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
-            // header
-            Box(Modifier.fillMaxWidth().background(pal.board)) {
-                val narrow = scr.w < 640.dp
-                val title = @Composable {
-                    BasicText(buildAnnotatedString {
-                        append("Little "); withStyle(SpanStyle(color = pal.c("red"))) { append("Sparks") }
-                        if (xm) append(" 🎄")
-                    }, style = display(clampDp(26.dp, vmin(5f), 46.dp).tsp(), FontWeight.SemiBold), maxLines = 1)
-                }
-                if (narrow) Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) { title(); Spacer(Modifier.weight(1f)); GrownUps() }
-                    DiffSlider(Modifier.fillMaxWidth())
-                } else Row(Modifier.padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    title()
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { DiffSlider(Modifier.widthIn(max = 420.dp).padding(horizontal = 8.dp)) }
-                    GrownUps()
-                }
-                if (xm) Garland(Modifier.align(Alignment.BottomStart).offset(y = 8.dp))
-            }
-            Column(Modifier.weight(1f).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                AdvTile()
-                Doors(Modifier.weight(1f), xm)
-            }
+        if (ice) IceScreen { ice = false }
+        else Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            DailyRow()
+            Doors(Modifier.weight(1f), xm)
         }
         if (xm) SnowLayer()
     }
 }
 
+/** Today's four games, one of each kind, with a tick on each one she has finished. */
 @Composable
-private fun AdvTile() {
-    val pal = T.pal
-    val a = Store.s.optJSONObject("adv")?.takeIf { it.optLong("day") == Store.dayNum() }
-    val done = a?.optBoolean("done") == true
-    val sub = when { done -> "✓ Done today. Well done!"; (a?.optInt("stage") ?: 0) > 0 -> "Stop ${a!!.optInt("stage") + 1} of 5: carry on"; else -> "5 stops: reading, numbers, thinking, memory, making" }
-    val xm = Games.isXmas()
-    val brush = when {
-        done -> Brush.linearGradient(listOf(pal.c("green"), pal.c("teal")))
-        xm -> Brush.linearGradient(listOf(Color(0xffc8372d), Color(0xff1f7a45)))
-        else -> Brush.linearGradient(listOf(pal.c("orange"), pal.c("magenta")))
+private fun DailyRow() {
+    val pal = T.pal; val scr = T.scr
+    val games = Daily.games
+    val th = clampDp(64.dp, vmin(13f), 112.dp)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(pal.paper).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt("❄️ Today’s games", display(clampDp(16.dp, vmin(3.4f), 24.dp).tsp()), align = TextAlign.Start)
+            Spacer(Modifier.weight(1f))
+            Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(13.dp, vmin(2.6f), 18.dp).tsp(), color = pal.muted), maxLines = 1)
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            games.forEach { d -> DailyTile(d, th, Modifier.weight(1f).height(th)) }
+        }
     }
-    val edge = when { done -> pal.d("teal"); xm -> Color(0xff14532f); else -> pal.d("magenta") }
-    Block(Modifier.fillMaxWidth(), brush = brush, edge = edge, depth = 7.dp, once = true, onClick = { Sound.sfx("tick"); Nav.startAdventure() }) {
-        Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Txt("📖🔢🧩🧠🎨", body(clampDp(20.dp, vmin(4.4f), 34.dp).tsp(), color = Color.White), maxLines = 1)
-            Column {
-                Txt("Today’s adventure", display(clampDp(17.dp, vmin(3.6f), 26.dp).tsp(), color = Color.White), align = TextAlign.Start)
-                Txt(sub, body(clampDp(12.dp, vmin(2.6f), 17.dp).tsp(), color = Color.White.copy(alpha = .92f)), align = TextAlign.Start)
+    @Suppress("UNUSED_EXPRESSION") scr
+}
+
+@Composable
+fun DailyTile(d: GameDef, th: Dp, modifier: Modifier, big: Boolean = false) {
+    val pal = T.pal
+    val done = Daily.isDone(d.id)
+    var shake by remember { mutableIntStateOf(0) }
+    Box(modifier.shake(shake)) {
+        Block(Modifier.fillMaxSize(), color = pal.c(d.color), edge = pal.d(d.color), radius = 18.dp, depth = 6.dp, once = true, onClick = {
+            if (!Store.canPlay(d.id)) { shake++; Nav.nudge() } else { Sound.sfx("tick"); Nav.start(d, fromHome = true) }
+        }) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 3.dp, Alignment.CenterVertically)) {
+                TileIcon(d.id, th * (if (big) .36f else .4f), th * .26f)
+                Txt(d.name, display(clampDp(11.dp, th * (if (big) .12f else .15f), 24.dp).tsp(), color = Color.White), Modifier.padding(horizontal = 4.dp), maxLines = 2)
+            }
+            if (done) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(th * .26f).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                Txt("✓", display((th * .18f).tsp(), color = pal.c("green")))
             }
         }
     }
@@ -326,7 +325,7 @@ fun TileIcon(id: String, h: Dp, font: Dp) {
 
 /** The grown-ups button, with a small dot when an app update is ready. */
 @Composable
-private fun GrownUps() {
+fun GrownUps() {
     androidx.compose.foundation.layout.Box {
         HoldButton("Grown-ups (hold)") { Nav.parent() }
         if (io.github.splinteredapex.littlesparks.MainActivity.update != null)
@@ -334,5 +333,57 @@ private fun GrownUps() {
                 Modifier.align(Alignment.TopEnd).size(12.dp).clip(androidx.compose.foundation.shape.CircleShape)
                     .background(T.pal.c("green"))
             )
+    }
+}
+
+/**
+ * Always at the top: a small logo and the difficulty. A change applies the next time a game
+ * starts; a game already going keeps its level.
+ */
+@Composable
+fun TopBar() {
+    val pal = T.pal; val scr = T.scr
+    @Suppress("UNUSED_VARIABLE") val r = Store.rev
+    val xm = Games.isXmas()
+    val small = scr.h < 500.dp
+    Box(Modifier.fillMaxWidth().background(pal.board)) {
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (small) 2.dp else 6.dp, bottom = if (small) 2.dp else 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            BasicText(buildAnnotatedString {
+                append("✦ "); append("Little "); withStyle(SpanStyle(color = pal.c("red"))) { append("Sparks") }
+            }, style = display(clampDp(15.dp, vmin(3.4f), 22.dp).tsp(), FontWeight.SemiBold), maxLines = 1)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { MiniDiff(Modifier.widthIn(max = 380.dp)) }
+            if (Nav.scr == Scr.Home) GrownUps()
+        }
+        if (xm && Nav.scr !is Scr.Play) Garland(Modifier.align(Alignment.BottomStart).offset(y = 8.dp))
+    }
+}
+
+/** A slim difficulty slider: drag or tap; the level's name shows beside it. */
+@Composable
+private fun MiniDiff(modifier: Modifier = Modifier) {
+    val pal = T.pal
+    val v = Store.diff
+    fun set(n: Int) {
+        if (n == Store.diff) return
+        Store.diff = n; Store.s.put("off", org.json.JSONObject()); Store.s.put("streak", org.json.JSONObject()); Store.save()
+        Sound.sfx("tick")
+        if (Nav.scr !is Scr.Play) Speech.say(DIFFNAME[n], true)
+    }
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Txt(DIFFNAME[v], display(clampDp(13.dp, vmin(2.8f), 17.dp).tsp(), color = pal.muted), Modifier.width(clampDp(52.dp, vmin(11f), 70.dp)), maxLines = 1)
+        BoxWithConstraints(Modifier.weight(1f).height(36.dp)) {
+            val d = LocalDensity.current
+            val pad = 12.dp
+            val wPx = with(d) { (maxWidth - pad * 2).toPx() }; val padPx = with(d) { pad.toPx() }
+            fun at(x: Float) = (((x - padPx) / wPx) * 4f).roundToInt().coerceIn(0, 4) + 1
+            Canvas(Modifier.fillMaxSize().pointerInput(wPx) { detectTapGestures { set(at(it.x)) } }.pointerInput(wPx) { detectDragGestures { ch, _ -> set(at(ch.position.x)) } }) {
+                val y = size.height / 2
+                drawRoundRect(Brush.horizontalGradient(listOf(pal.c("green"), pal.c("yellow"), pal.c("red"))), Offset(padPx, y - 4.dp.toPx()), Size(wPx, 8.dp.toPx()), CornerRadius(4.dp.toPx()))
+                for (n in 0..4) drawCircle(pal.board.copy(alpha = .6f), 2.5.dp.toPx(), Offset(padPx + wPx * n / 4f, y))
+                val x = padPx + wPx * (v - 1) / 4f
+                drawCircle(pal.board, 12.dp.toPx(), Offset(x, y)); drawCircle(pal.ink, 9.dp.toPx(), Offset(x, y))
+            }
+        }
     }
 }
