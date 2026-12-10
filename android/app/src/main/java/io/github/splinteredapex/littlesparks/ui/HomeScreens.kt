@@ -95,13 +95,14 @@ private fun DailyHome(xm: Boolean) {
             Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(14.dp, vmin(3f), 20.dp).tsp(), color = pal.muted), maxLines = 1)
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val mw = maxWidth; val mh = maxHeight
             if (land) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                val th = minOf((maxWidth - gap * (if (xm) 4 else 3)) / (if (xm) 5 else 4), maxHeight)
+                val th = minOf((mw - gap * (if (xm) 4 else 3)) / (if (xm) 5 else 4), mh)
                 if (xm) XmasDoor(Modifier.weight(1f).fillMaxHeight(), row = false)
                 games.forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
             } else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(gap)) {
                 if (xm) XmasDoor(Modifier.weight(.45f).fillMaxWidth(), row = true)
-                val th = minOf((maxWidth - gap) / 2, (maxHeight - gap * (if (xm) 2 else 1)) / (if (xm) 2.45f else 2f))
+                val th = minOf((mw - gap) / 2, (mh - gap * (if (xm) 2 else 1)) / (if (xm) 2.45f else 2f))
                 for (r in 0 until 2) Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                     games.drop(r * 2).take(2).forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
                 }
