@@ -101,7 +101,7 @@ object Store {
         val p = s.optJSONObject("plays") ?: return 0
         return if (p.optLong("day") == dayNum()) p.optInt(id, 0) else 0
     }
-    fun canPlay(id: String): Boolean = !rotate || id == "adventure" || playsToday(id) < 2
+    fun canPlay(id: String): Boolean = !rotate || id == "jigsaw" || playsToday(id) < 2
     fun countPlay(id: String) {
         var p = s.optJSONObject("plays")
         if (p == null || p.optLong("day") != dayNum()) { p = JSONObject().put("day", dayNum()); s.put("plays", p) }

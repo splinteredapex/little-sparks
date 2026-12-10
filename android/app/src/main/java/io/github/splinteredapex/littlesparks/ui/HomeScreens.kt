@@ -76,33 +76,38 @@ fun HomeScreen() {
     // the first visit each day: break the ice to find today's games
     var ice by remember(Store.dayNum()) { mutableStateOf(!Daily.smashed) }
     Box(Modifier.fillMaxSize()) {
-        if (ice) IceScreen { ice = false }
-        else Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            DailyRow()
-            Doors(Modifier.weight(1f), xm)
-        }
+        if (ice) IceScreen { ice = false } else DailyHome(xm)
         if (xm) SnowLayer()
     }
 }
 
-/** Today's four games, one of each kind, with a tick on each one she has finished. */
+/** Today's four games fill the screen; they are the games for today. The seasonal jigsaw is always there too. */
 @Composable
-private fun DailyRow() {
+private fun DailyHome(xm: Boolean) {
     val pal = T.pal; val scr = T.scr
     val games = Daily.games
-    val th = clampDp(64.dp, vmin(13f), 112.dp)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(pal.paper).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val land = scr.w > scr.h * 1.2f
+    val gap = 16.dp
+    Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Txt("❄️ Today’s games", display(clampDp(16.dp, vmin(3.4f), 24.dp).tsp()), align = TextAlign.Start)
+            Txt("❄️ Today’s games", display(clampDp(18.dp, vmin(4.4f), 30.dp).tsp()), align = TextAlign.Start)
             Spacer(Modifier.weight(1f))
-            Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(13.dp, vmin(2.6f), 18.dp).tsp(), color = pal.muted), maxLines = 1)
+            Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(14.dp, vmin(3f), 20.dp).tsp(), color = pal.muted), maxLines = 1)
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            games.forEach { d -> DailyTile(d, th, Modifier.weight(1f).height(th)) }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            if (land) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                val th = minOf((maxWidth - gap * (if (xm) 4 else 3)) / (if (xm) 5 else 4), maxHeight)
+                if (xm) XmasDoor(Modifier.weight(1f).fillMaxHeight(), row = false)
+                games.forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
+            } else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                if (xm) XmasDoor(Modifier.weight(.45f).fillMaxWidth(), row = true)
+                val th = minOf((maxWidth - gap) / 2, (maxHeight - gap * (if (xm) 2 else 1)) / (if (xm) 2.45f else 2f))
+                for (r in 0 until 2) Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    games.drop(r * 2).take(2).forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
+                }
+            }
         }
     }
-    @Suppress("UNUSED_EXPRESSION") scr
 }
 
 @Composable
