@@ -74,6 +74,8 @@ fun IceScreen(onDone: () -> Unit) {
     var shards by remember { mutableStateOf<List<Shard>>(emptyList()) }
     var fall by remember { mutableFloatStateOf(0f) }
     var axe by remember { mutableStateOf<Offset?>(null) }
+    /** After the ice breaks the games stay asleep for a few seconds, so a last swing can't open one by accident. */
+    var asleep by remember { mutableStateOf(false) }
     val swing = remember { Animatable(0f) }
     val shake = remember { Animatable(0f) }
 
@@ -81,7 +83,7 @@ fun IceScreen(onDone: () -> Unit) {
 
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Txt(if (broken) "Here are today’s games!" else "Break the ice!", display(clampDp(22.dp, vmin(5.4f), 40.dp).tsp()))
-        Txt(if (broken) "Tap one to play." else "Tap the ice with the pickaxe to find today’s games.", body(clampDp(15.dp, vmin(3.2f), 22.dp).tsp(), color = pal.muted))
+        Txt(if (broken && asleep) "Get ready…" else if (broken) "Tap one to play." else "Tap the ice with the pickaxe to find today’s games.", body(clampDp(15.dp, vmin(3.2f), 22.dp).tsp(), color = pal.muted))
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             val land = maxWidth > maxHeight * 1.1f
             val gap = 14.dp
@@ -92,7 +94,7 @@ fun IceScreen(onDone: () -> Unit) {
             val d = LocalDensity.current
             Box(Modifier.size(bw + pad * 2, bh + pad * 2).graphicsLayer { translationX = shake.value }) {
                 // the games, waiting underneath
-                Box(Modifier.padding(pad)) {
+                Box(Modifier.padding(pad).graphicsLayer { alpha = if (asleep) .55f else 1f }) {
                     if (land) Row(horizontalArrangement = Arrangement.spacedBy(gap)) { games.forEach { DailyTile(it, tile, Modifier.size(tile), big = true) } }
                     else Column(verticalArrangement = Arrangement.spacedBy(gap)) {
                         for (r in 0 until 2) Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -142,14 +144,15 @@ fun IceScreen(onDone: () -> Unit) {
                                     list.add(Shard(tri, Offset(cx, cy), dx / dl * pw * (.6f + Random.nextFloat() * .6f), dy / dl * pw * .6f - 600f * Random.nextFloat(), (Random.nextFloat() - .5f) * 720f))
                                 }
                             }
-                            shards = list; broken = true; axe = null
+                            shards = list; broken = true; axe = null; asleep = true
+                            scope.launch { kotlinx.coroutines.delay(5000); asleep = false; Speech.say("Tap a game to play!") }
                             Daily.smash()
                             Sound.play("ice-break", (0 until 7).map { k -> Tone(1400.0 - k * 140, k * .05, .14, .1, .002, if (k % 2 == 0) 'q' else 't') }, honourSfx = true)
                             Sound.sfx("win")
                             scope.launch {
                                 var t0 = 0L
                                 while (fall < 1f) withFrameNanos { t -> if (t0 == 0L) t0 = t; fall = ((t - t0) / 1.3e9f).coerceAtMost(1f) }
-                                Speech.say("Here are today’s games! Tap one to play.")
+                                Speech.say("Here are today’s games!")
                             }
                         }
                     }
@@ -182,6 +185,10 @@ fun IceScreen(onDone: () -> Unit) {
                         }
                     }
                 }
+                // taps do nothing while the games are waking up
+                if (asleep) Box(Modifier.fillMaxSize().pointerInput(Unit) {
+                    awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume(); do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed }) }
+                })
                 // the pickaxe: resting on the ice, or swinging where she tapped
                 if (!broken) {
                     val sz = clampDp(56.dp, vmin(12f), 96.dp)
@@ -195,7 +202,7 @@ fun IceScreen(onDone: () -> Unit) {
             }
         }
         Box(Modifier.height(64.dp), contentAlignment = Alignment.Center) {
-            if (broken && fall >= 1f) GoButton("All the games", alt = true, fontSize = clampDp(17.dp, vmin(3.6f), 24.dp), padH = 26.dp, padV = 12.dp) { Sound.sfx("tick"); onDone() }
+            if (broken && !asleep) GoButton("All the games", alt = true, fontSize = clampDp(17.dp, vmin(3.6f), 24.dp), padH = 26.dp, padV = 12.dp) { Sound.sfx("tick"); onDone() }
             else if (!broken) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (k in 0 until HITS) Box(Modifier.size(14.dp).graphicsLayer { alpha = if (k < hits) 1f else .3f }) {
                     Canvas(Modifier.fillMaxSize()) { drawCircle(if (k < hits) Color(0xFF7FC8EE) else pal.cell) }
