@@ -119,9 +119,11 @@ private fun DailyHome(xm: Boolean) {
 fun DailyTile(d: GameDef, th: Dp, modifier: Modifier, big: Boolean = false) {
     val pal = T.pal
     val done = Daily.isDone(d.id)
+    val ok = Store.canPlay(d.id)
     var shake by remember { mutableIntStateOf(0) }
-    Box(modifier.shake(shake)) {
-        Block(Modifier.fillMaxSize(), color = pal.c(d.color), edge = pal.d(d.color), radius = 18.dp, depth = 6.dp, once = true, onClick = {
+    // played its two goes today: greyed out so she can see it's resting
+    Box(modifier.shake(shake).graphicsLayer { alpha = if (ok) 1f else .5f }) {
+        Block(Modifier.fillMaxSize(), color = if (ok) pal.c(d.color) else Color(0xff8a8f98), edge = if (ok) pal.d(d.color) else Color(0xff5c6068), radius = 18.dp, depth = 6.dp, once = true, onClick = {
             if (!Store.canPlay(d.id)) { shake++; Nav.nudge() } else { Sound.sfx("tick"); Nav.start(d, fromHome = true) }
         }) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 3.dp, Alignment.CenterVertically)) {
@@ -131,6 +133,7 @@ fun DailyTile(d: GameDef, th: Dp, modifier: Modifier, big: Boolean = false) {
             if (done) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(th * .26f).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
                 Txt("✓", display((th * .18f).tsp(), color = pal.c("green")))
             }
+            if (!ok) Txt("Played twice today", body(clampDp(11.dp, th * .1f, 17.dp).tsp(), FontWeight.Bold, Color.White), Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp, start = 4.dp, end = 4.dp))
         }
     }
 }

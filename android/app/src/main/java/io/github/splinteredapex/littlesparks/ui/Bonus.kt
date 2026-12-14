@@ -96,7 +96,7 @@ private fun BonusTile(d: GameDef, th: Dp, modifier: Modifier) {
     val ok = Store.canPlay(d.id)
     var shake by remember { mutableIntStateOf(0) }
     Box(modifier.shake(shake).graphicsLayer { alpha = if (ok) 1f else .38f }) {
-        Block(Modifier.fillMaxSize(), color = pal.c(d.color), edge = pal.d(d.color), radius = 16.dp, depth = 5.dp, once = true, onClick = {
+        Block(Modifier.fillMaxSize(), color = if (ok) pal.c(d.color) else Color(0xff8a8f98), edge = if (ok) pal.d(d.color) else Color(0xff5c6068), radius = 16.dp, depth = 5.dp, once = true, onClick = {
             if (!Store.canPlay(d.id)) { shake++; Nav.nudge() }
             else { Sound.sfx("tick"); Daily.chooseBonus(d.id); Nav.start(d, fromHome = true) }
         }) {
