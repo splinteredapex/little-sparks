@@ -109,7 +109,8 @@ object HousesGame : GameDef("houses", "Animal houses", "purple") {
                     if ('L' in kinds && sol[a] < sol[b]) cands.add(Clue('L', a, b))
                 }
             }
-            val order = cands.shuffled().sortedBy { it.weight + kotlin.random.Random.nextFloat() * 2.5f }
+            // the easiest level leads with one "lives in" clue, so there's a firm place to start
+            val order = cands.shuffled().sortedBy { (if (level == 1 && it.kind == 'I') -1 else it.weight) + kotlin.random.Random.nextFloat() * 2.5f }
             val used = mutableListOf<Clue>()
             var left = all
             for (c in order) {
