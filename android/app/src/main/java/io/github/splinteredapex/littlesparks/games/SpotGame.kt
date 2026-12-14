@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -57,6 +58,7 @@ private class SpotState(val cols: MutableList<String>, val items: MutableMap<Int
     fun copy() = SpotState(cols.toMutableList(), items.toMutableMap(), big.toMutableSet())
 }
 private class Diff(val x: Float, val y: Float, val r: Float, val text: String) { var got = false }
+private const val MISSES = 3
 private class Mark(val x: Float, val y: Float, val r: Float, val kind: Char)
 
 object SpotGame : GameDef("spot", "Spot the difference", "cyan") {
@@ -136,18 +138,20 @@ object SpotGame : GameDef("spot", "Spot the difference", "cyan") {
         val marks = remember { mutableStateListOf<Mark>() }
         var found by remember { mutableIntStateOf(0) }
         var hintGen by remember { mutableIntStateOf(0) }
+        var misses by remember { mutableIntStateOf(0) }
+        var over by remember { mutableStateOf(false) }
         var last = remember { longArrayOf(0L) }
         LaunchedEffect(Unit) { s.setPrompt("Find ${diffs.size} differences between the pictures!") }
         LaunchedEffect(hintGen) {
             while (s.alive) {
-                delay(25_000)
+                delay(25_000); if (over) break
                 val d = diffs.firstOrNull { !it.got } ?: break
                 val m = Mark(d.x, d.y, d.r + 4, 'h'); marks.add(m)
                 scope.launch { delay(3500); marks.remove(m) }
             }
         }
         fun tap(x: Float, y: Float) {
-            if (!s.alive || found == diffs.size) return
+            if (!s.alive || over || found == diffs.size) return
             val now = System.currentTimeMillis(); if (now - last[0] < 350) return; last[0] = now
             var hit: Diff? = null; var best = 1e9f
             for (d in diffs) { if (d.got) continue; val dd = hypot(d.x - x, (d.y - y) * 1.1f); if (dd < d.r + 4 && dd < best) { best = dd; hit = d } }
@@ -156,8 +160,16 @@ object SpotGame : GameDef("spot", "Spot the difference", "cyan") {
                 marks.add(Mark(hit.x, hit.y, hit.r, 'r')); s.addFact(hit.text); hintGen++
                 if (found == diffs.size) { s.setPrompt("You found them all!"); done(1800) }
             } else {
-                s.mistakes++; Sound.sfx("soft")
+                s.mistakes++; misses++; Sound.sfx("soft")
                 val m = Mark(x, y, 4f, 'm'); marks.add(m); scope.launch { delay(700); marks.remove(m) }
+                // three misses ends the hunt (no tapping everywhere): show the ones left and say what changed
+                if (misses >= MISSES) {
+                    over = true
+                    val left = diffs.filter { !it.got }
+                    left.forEach { marks.add(Mark(it.x, it.y, it.r + 4, 'h')); s.addFact(it.text) }
+                    s.setPrompt("Here are the ones you didn't find.", "Good try! Here are the ones you didn't find. " + left.joinToString(" ") { it.text })
+                    done(4500L + 1800L * left.size)
+                }
             }
         }
         val pic = @Composable { svg: String, w: Dp ->
@@ -189,7 +201,7 @@ object SpotGame : GameDef("spot", "Spot the difference", "cyan") {
                 if (land) Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) { pic(svgA, wf); pic(svgB, wf) }
                 else Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) { pic(svgA, wf); pic(svgB, wf) }
             }
-            Note("Found $found of ${diffs.size}")
+            Note("Found $found of ${diffs.size}" + if (misses > 0) "   " + "✗".repeat(misses) + "○".repeat(MISSES - misses) else "")
         }
     }
 }

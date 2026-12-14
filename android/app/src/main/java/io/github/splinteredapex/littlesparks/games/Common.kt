@@ -117,8 +117,6 @@ internal class Slot(val opt: Opt, val fresh: Boolean) {
 fun ChoiceQ(s: Session, o: ChoiceSpec, done: (Long) -> Unit) {
     val scope = rememberCoroutineScope()
     val slots = remember { mutableStateListOf<Slot>().apply { addAll(o.choices.map { Slot(it, false) }) } }
-    val spare = remember { o.spare.toMutableList() }
-    var wrongN by remember { mutableIntStateOf(0) }
     var locked by remember { mutableStateOf(false) }
     var sentence by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { s.setPrompt(o.prompt, o.spoken) }
@@ -129,17 +127,19 @@ fun ChoiceQ(s: Session, o: ChoiceSpec, done: (Long) -> Unit) {
             o.after?.invoke(); s.addFact(o.fact)
             done(if (o.word != null) example(o.word) { sentence = true } else o.wait)
         } else {
-            wrongN++; s.mistakes++; Sound.sfx("soft"); locked = true
+            // A wrong answer ends the question: no guessing through every button. Show the right
+            // one and say why, so a miss still teaches something.
+            s.mistakes++; Sound.sfx("soft"); locked = true
             sl.wrong = true; sl.shakes++
+            val good = slots.firstOrNull { it.opt.ok }
             scope.launch {
-                delay(1300)
+                delay(700)
                 if (!s.alive) return@launch
-                val nx = if (spare.isNotEmpty()) spare.removeAt(0) else null
-                val i = slots.indexOf(sl)
-                if (nx != null && i >= 0) slots[i] = Slot(nx, true)
-                else { sl.wrong = false; sl.nope = true; sl.shakes++ }
-                if (wrongN >= 3) slots.firstOrNull { it.opt.ok }?.hint = true
-                locked = false
+                good?.right = true; good?.hint = true; o.after?.invoke()
+                val why = o.fact ?: good?.let { "The answer was ${it.opt.label}." } ?: ""
+                s.setPrompt("Not quite. This is the one.", "Not quite. This is the one. $why")
+                s.addFact(o.fact)
+                done(3600)
             }
         }
     }

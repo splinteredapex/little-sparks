@@ -239,6 +239,8 @@ object WordPuzzle : GameDef("word", "Guess the word", "teal") {
     }
 }
 
+private const val SORT_MISSES = 3
+
 /** B. Sort it: find three (or four) that go together. */
 object SortPuzzle : GameDef("sort", "Sort it", "magenta") {
     override val puzzle = true
@@ -270,7 +272,8 @@ object SortPuzzle : GameDef("sort", "Sort it", "magenta") {
         val scope = rememberCoroutineScope()
         fun finish() {
             finished = true; msg = ""
-            s.setPrompt("All sorted!", "All sorted! " + cats.joinToString(", ") { it.first } + ".")
+            if (st.optBoolean("shown")) s.setPrompt("Here are the groups.", "Good try! The groups were " + cats.joinToString(", ") { it.first } + ".")
+            else s.setPrompt("All sorted!", "All sorted! " + cats.joinToString(", ") { it.first } + ".")
             Sound.sfx("win"); Nav.puzzleDone(s)
         }
         LaunchedEffect(Unit) { if (finished) finish() else s.setPrompt("Find ${if (M == 4) "four" else "three"} that go together") }
@@ -316,9 +319,18 @@ object SortPuzzle : GameDef("sort", "Sort it", "magenta") {
                                         Store.save()
                                     } else {
                                         val counts = sel.groupingBy { it.c }.eachCount()
-                                        msg = if (counts.values.any { it == M - 1 }) "Nearly. Just one of those is in the wrong group." else "Not a group. Try again."
+                                        val miss = st.optInt("miss") + 1; st.put("miss", miss); s.mistakes++
                                         Sound.sfx("soft")
                                         sel.forEach { it.sel = false; it.shakes++ }
+                                        if (miss >= SORT_MISSES) {
+                                            // out of tries: show every group, so she sees what went together
+                                            msg = "Out of tries. Here are the groups."
+                                            for (c in cats.indices) if (c !in solved) { solved.add(c); st.getJSONArray("solved").put(c) }
+                                            tiles.forEach { it.gone = true }
+                                            st.put("done", true).put("shown", true); Store.save()
+                                            scope.launch { delay(2200); if (s.alive) finish() }
+                                        } else msg = (if (counts.values.any { it == M - 1 }) "Nearly. Just one of those is in the wrong group." else "Not a group.") +
+                                            " " + (SORT_MISSES - miss).let { if (it == 1) "1 try left." else "$it tries left." }
                                     }
                                     sel.clear(); busy = false
                                 }

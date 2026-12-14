@@ -113,11 +113,19 @@ object TrolleyGame : GameDef("trolley", "Shopping trolley", "olive") {
                     done(1800)
                 }
             } else {
-                busy = true; wrong++; s.mistakes++; Sound.sfx("soft"); sl.wrong = true; sl.shakes++
+                // A wrong pick ends the round: lift the cloth and show what really went in, so a
+                // miss becomes a look-and-learn rather than tapping everything until it's right.
+                busy = true; wrong++; s.mistakes++; Sound.sfx("soft"); sl.wrong = true; sl.shakes++; peekable = false
                 scope.launch {
-                    delay(1100); if (!s.alive) return@launch
-                    sl.wrong = false; sl.nope = true; sl.shakes++; busy = false
-                    if (wrong == 2 && !peeked) { peeked = true; peekable = true }
+                    delay(900); if (!s.alive) return@launch
+                    cloth = false
+                    shelf?.forEach { if (it.opt.ok && !it.right) { it.right = true; it.hint = true } }
+                    val list = want.map { it.second }
+                    val said = if (list.size == 1) list[0] else list.dropLast(1).joinToString(", ") + " and " + list.last()
+                    msg = "${f.first} ${f.second} wasn't in the trolley"
+                    s.setPrompt("Not quite. Here's what went in.", "Not quite. The ${f.second} wasn't in the trolley. In went the $said.")
+                    s.addFact("In the trolley: " + want.joinToString(", ") { "${it.first} ${it.second}" } + ".")
+                    done(5200)
                 }
             }
         }

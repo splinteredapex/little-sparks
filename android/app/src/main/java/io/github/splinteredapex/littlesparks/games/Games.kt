@@ -10,7 +10,7 @@ object Games {
         listOf(
             HomeCat("words", "Words", "📖", "blue", listOf(LettersGame, WordPuzzle, GardenPuzzle)),
             HomeCat("numbers", "Numbers & shapes", "🔢", "red", listOf(CountGame, ShapesGame, CopyGame)),
-            HomeCat("think", "Thinking & memory", "🧠", "green", listOf(NextGame, SortPuzzle, PairsGame, LightGame, TrolleyGame, SpotGame, RobotGame)),
+            HomeCat("think", "Thinking & memory", "🧠", "green", listOf(NextGame, SortPuzzle, PairsGame, LightGame, TrolleyGame, SpotGame, RobotGame, HousesGame)),
             HomeCat("quick", "Quick fingers", "⚡", "purple", listOf(MoleGame, BalloonGame, BrickGame, RaceGame, CapyGame)),
         )
     }
@@ -44,6 +44,7 @@ object Games {
         "sort" -> listOf("""<svg viewBox="0 0 100 100"><g fill="#fff"><circle cx="20" cy="30" r="9"/><circle cx="34" cy="44" r="9"/><circle cx="16" cy="54" r="9"/><rect x="58" y="22" width="16" height="16" rx="3" opacity=".6"/><rect x="78" y="34" width="16" height="16" rx="3" opacity=".6"/><rect x="62" y="46" width="16" height="16" rx="3" opacity=".6"/><polygon points="50,66 62,88 38,88" opacity=".35"/></g></svg>""")
         "garden" -> listOf("""<svg viewBox="0 0 100 100"><g fill="#fff"><circle cx="50" cy="26" r="13"/><circle cx="72" cy="42" r="13"/><circle cx="64" cy="66" r="13"/><circle cx="36" cy="66" r="13"/><circle cx="28" cy="42" r="13"/></g><circle cx="50" cy="48" r="11" fill="#e8b13f"/></svg>""")
         "bricks" -> listOf("""<svg viewBox="0 0 100 100"><g fill="#fff"><rect x="4" y="8" width="28" height="12" rx="3"/><rect x="36" y="8" width="28" height="12" rx="3"/><rect x="68" y="8" width="28" height="12" rx="3" opacity=".45"/><rect x="20" y="24" width="28" height="12" rx="3" opacity=".45"/><rect x="52" y="24" width="28" height="12" rx="3"/><circle cx="60" cy="62" r="7"/><rect x="26" y="84" width="48" height="9" rx="4.5"/></g></svg>""")
+        "houses" -> listOf("""<svg viewBox="0 0 100 100"><g fill="#fff"><polygon points="4,46 26,24 48,46"/><rect x="9" y="46" width="34" height="34"/><polygon points="52,46 74,24 96,46" opacity=".6"/><rect x="57" y="46" width="34" height="34" opacity=".6"/></g><circle cx="26" cy="62" r="7" fill="#8461c9"/></svg>""")
         else -> listOf("T:🎄")
     }
 }

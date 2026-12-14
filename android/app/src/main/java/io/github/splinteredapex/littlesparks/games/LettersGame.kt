@@ -106,6 +106,7 @@ fun SpellQ(s: Session, w: List<String>, extra: Int, done: (Long) -> Unit) {
         mutableStateListOf<LTile>().apply { addAll(t.map { LTile(it, false) }) }
     }
     var pos by remember { mutableIntStateOf(0) }
+    var failed by remember { mutableStateOf(false) }
     var sentence by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { s.setPrompt("What is this? Spell it.", "What is this? Spell it. Tap the picture to hear the word.") }
     val sz = if (five) minOf(vmin(14.5f), 112.dp) else minOf(vmin(17f), 130.dp)
@@ -126,21 +127,21 @@ fun SpellQ(s: Session, w: List<String>, extra: Int, done: (Long) -> Unit) {
                 androidx.compose.runtime.key(t) {
                     Box(Modifier.size(sz).growIn(t.fresh).shake(t.shakes, 2).alpha(if (t.used) .15f else 1f)) {
                         Block(Modifier.fillMaxSize(), color = if (t.wrong) pal.badBg else pal.paper, edge = if (t.wrong) pal.d("red") else pal.edge, enabled = !t.used, onClick = {
-                            if (!s.alive || t.used || pos >= letters.size || t.wrong) return@Block
+                            if (!s.alive || failed || t.used || pos >= letters.size || t.wrong) return@Block
                             if (t.ch == letters[pos]) {
                                 t.used = true; pos++
                                 if (pos == letters.size) { Sound.sfx("good"); s.addFact("${w[1]} $word"); done(example(word) { sentence = true }) } else Sound.sfx("tick")
                             } else {
-                                s.mistakes++; Sound.sfx("soft"); t.wrong = true; t.shakes++
+                                // a wrong letter ends this word: show the spelling and say it, then move on
+                                s.mistakes++; Sound.sfx("soft"); t.wrong = true; t.shakes++; failed = true
                                 scope.launch {
-                                    delay(1200)
+                                    delay(800)
                                     if (!s.alive) return@launch
-                                    if (t.ch !in letters) {
-                                        val have = tiles.map { it.ch }
-                                        val pool = Data.ABC.filter { it !in letters && it !in have }
-                                        if (pool.isNotEmpty()) { tiles[idx] = LTile(pool.pick(), true); return@launch }
-                                    }
-                                    t.wrong = false
+                                    while (pos < letters.size) { val need = letters[pos]; tiles.firstOrNull { !it.used && it.ch == need }?.used = true; pos++; delay(350) }
+                                    val spelt = letters.joinToString(", ") { it.uppercase() }
+                                    s.setPrompt("Not quite. This is how it's spelt.", "Not quite. $word is spelt $spelt.")
+                                    s.addFact("${w[1]} $word")
+                                    done(3800)
                                 }
                             }
                         }) {

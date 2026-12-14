@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.splinteredapex.littlesparks.audio.Sound
+import io.github.splinteredapex.littlesparks.audio.Speech
 import io.github.splinteredapex.littlesparks.audio.Tone
 import io.github.splinteredapex.littlesparks.data.Store
 import io.github.splinteredapex.littlesparks.ui.GoButton
@@ -124,8 +125,15 @@ object LightGame : GameDef("lights", "Light up", "orange") {
                                     pos++
                                     if (pos == sq.size) { busy = true; msg = "Brilliant!"; Sound.sfx("good"); done(1200) }
                                 } else {
-                                    busy = true; s.mistakes++; Sound.buzz(); msg = "Oops! Watch again."
-                                    scope.launch { delay(1300); if (s.alive) show() }
+                                    // a slip ends this go: show the right order once, saying the colours, then move on
+                                    busy = true; s.mistakes++; Sound.buzz(); msg = "Not quite. It went like this..."
+                                    scope.launch {
+                                        delay(1100); if (!s.alive) return@launch
+                                        Speech.say("Not quite. It went " + sq.joinToString(", ") { PADS[it].first } + ".")
+                                        for (n in sq) { if (!s.alive) return@launch; light(n, (ms * 1.1).toLong()); delay((ms * 1.5).toLong()) }
+                                        msg = "Tip: say the colours out loud."
+                                        done(1800)
+                                    }
                                 }
                             })
                     }

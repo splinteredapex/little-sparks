@@ -340,7 +340,7 @@ fun TileIcon(id: String, h: Dp, font: Dp) {
 @Composable
 fun GrownUps() {
     androidx.compose.foundation.layout.Box {
-        HoldButton("Grown-ups (hold)") { Nav.parent() }
+        SettingsCog { Nav.parent() }
         if (io.github.splinteredapex.littlesparks.MainActivity.update != null)
             androidx.compose.foundation.layout.Box(
                 Modifier.align(Alignment.TopEnd).size(12.dp).clip(androidx.compose.foundation.shape.CircleShape)
@@ -362,10 +362,9 @@ fun TopBar() {
     Box(Modifier.fillMaxWidth().background(pal.board)) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (small) 2.dp else 6.dp, bottom = if (small) 2.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BasicText(buildAnnotatedString {
-                append("✦ "); append("Little "); withStyle(SpanStyle(color = pal.c("red"))) { append("Sparks") }
-            }, style = display(clampDp(15.dp, vmin(3.4f), 22.dp).tsp(), FontWeight.SemiBold), maxLines = 1)
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { MiniDiff(Modifier.widthIn(max = 380.dp)) }
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(io.github.splinteredapex.littlesparks.R.mipmap.ic_launcher), "Little Sparks",
+                Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)))
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { MiniDiff(Modifier.widthIn(max = 520.dp).fillMaxWidth()) }
             if (Nav.scr == Scr.Home) GrownUps()
         }
         if (xm && Nav.scr !is Scr.Play) Garland(Modifier.align(Alignment.BottomStart).offset(y = 8.dp))
