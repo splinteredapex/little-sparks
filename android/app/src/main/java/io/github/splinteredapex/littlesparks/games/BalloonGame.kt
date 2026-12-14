@@ -104,14 +104,20 @@ object BalloonGame : GameDef("balloons", "Balloon pop", "magenta") {
             world.running = true; world.started = true; world.spawnT = .2f; Sound.sfx("tick")
             val endAt = System.currentTimeMillis() + DUR
             var nextSwap = if (swap > 0) System.currentTimeMillis() + swap else 0L
+            var swapAt = 0L
             jobs.add(scope.launch {
                 while (isActive && s.alive) {
                     val now = System.currentTimeMillis(); val l = max(0L, endAt - now)
                     left = l / DUR.toFloat(); leftMs = l.toFloat()
                     if (nextSwap > 0 && now >= nextSwap && l > 4000) {
-                        nextSwap = now + swap; world.newTarget()
+                        nextSwap = now + swap; swapAt = now; world.newTarget(); world.grace = true
                         s.prompt = "Now pop the ${world.target.n} balloons!"; Speech.say("Now pop the ${world.target.n} ones!")
                         swapPulse++
+                    }
+                    // the new colour comes at the end of the sentence: no penalties until it has been said
+                    if (world.grace) {
+                        val t = now - swapAt
+                        if (t > 6000 || (t > 1800 && !Speech.talking)) world.grace = false
                     }
                     if (l <= 0) { finish(); break }
                     delay(100)
@@ -162,7 +168,10 @@ private class BalloonWorld(val s: Session, val dark: Boolean) : World() {
     val balls = mutableListOf<Ball>(); val bits = mutableListOf<Bit>(); val texts = mutableListOf<FloatTxt>()
 
     override fun layout(oldW: Float, oldH: Float) { base = max(22f, min(W * 1.15f, H) * sizeK) }
-    fun newTarget() { val old = target; target = cols.filter { it != old }.pick() }
+    /** The colour before the latest change; still fine to pop while the change is being announced. */
+    var prev: BCol? = null
+    @Volatile var grace = false
+    fun newTarget() { val old = target; prev = old; target = cols.filter { it != old }.pick() }
 
     fun spawn() {
         val k = .7f + rndF() * .6f; val r = base * k
@@ -178,9 +187,11 @@ private class BalloonWorld(val s: Session, val dark: Boolean) : World() {
     fun pop(i: Int) {
         val b = balls.removeAt(i)
         for (k in 0 until 10) { val a = (PI * 2 * k / 10).toFloat() + rndF() * .4f; bits.add(Bit(b.x, b.y, cos(a) * b.r * 4, sin(a) * b.r * 4, .45f, b.col.c)) }
-        if (b.col == target) {
+        if (b.col == target || (grace && b.col == prev)) {
             score++; Sound.ping(min(7, score % 8))
             texts.add(FloatTxt(b.x, b.y, "+1", .8f, if (dark) 0xFFFFFFFF.toInt() else 0xFF1F2A44.toInt()))
+        } else if (grace) {
+            texts.add(FloatTxt(b.x, b.y, "Oops", .9f, 0xFFE5483D.toInt()))
         } else {
             wrong++; s.mistakes++; score = max(0, score - wrongCost); Sound.buzz()
             texts.add(FloatTxt(b.x, b.y, if (wrongCost > 0) "-1" else "Oops", .9f, 0xFFE5483D.toInt()))
