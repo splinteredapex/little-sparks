@@ -36,9 +36,18 @@ object Daily {
     fun isDone(id: String): Boolean = id in state().getJSONArray("done").strings()
     fun markDone(id: String) {
         val o = state()
+        if (id == "jigsaw" && !o.optBoolean("jig")) { o.put("jig", true); Store.save() }
         if (id !in o.getJSONArray("ids").strings() || isDone(id)) return
         o.getJSONArray("done").put(id); Store.save()
     }
     val doneCount: Int get() = games.count { isDone(it.id) }
+
+    /** Today's four are finished, and the Christmas jigsaw too when it is out. Earns one bonus game. */
+    val allDone: Boolean get() = doneCount == games.size && (!Games.isXmas() || state().optBoolean("jig"))
+    /** Every game there is, for the bonus pick. */
+    val everyGame: List<GameDef> get() = all
+    /** The bonus game she picked today, if she has. */
+    val bonus: GameDef? get() { val id = state().optString("bonus"); return all.firstOrNull { it.id == id } }
+    fun chooseBonus(id: String) { state().put("bonus", id); Store.save() }
 
 }

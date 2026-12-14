@@ -9,6 +9,17 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets as CInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -57,6 +68,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        enableEdgeToEdge()
         hideBars()
         Migration.run(this) { ready = true }
         setContent {
@@ -65,7 +77,7 @@ class MainActivity : ComponentActivity() {
             var showUpdate by androidx.compose.runtime.remember { mutableStateOf(false) }
             BoxWithConstraints(Modifier.fillMaxSize().background(pal.board)) {
                 SparksTheme(pal, Screen(maxWidth, maxHeight)) {
-                    if (ready) androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                    if (ready) androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().padding(safeArea())) {
                         TopBar()
                         // games size themselves to the space under the bar
                         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { SparksTheme(pal, Screen(maxWidth, maxHeight)) {
@@ -94,6 +106,24 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /**
+     * Keeps everything clear of the strip where the phone's status bar slides down (and any camera
+     * notch), even while the bars are hidden, so a tap near the top never pulls the bar down.
+     */
+    @OptIn(ExperimentalLayoutApi::class)
+    @Composable
+    private fun safeArea(): PaddingValues {
+        val d = LocalDensity.current
+        val dir = LocalLayoutDirection.current
+        val bar = CInsets.statusBarsIgnoringVisibility
+        val cut = CInsets.displayCutout
+        val top = with(d) { maxOf(bar.getTop(d), cut.getTop(d)).toDp() }.coerceAtLeast(24.dp) + 8.dp
+        return PaddingValues(
+            start = with(d) { cut.getLeft(d, dir).toDp() }, end = with(d) { cut.getRight(d, dir).toDp() },
+            top = top,
+        )
     }
 
     private fun hideBars() {

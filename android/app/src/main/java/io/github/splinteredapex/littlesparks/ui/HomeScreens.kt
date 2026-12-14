@@ -78,6 +78,9 @@ fun HomeScreen() {
     Box(Modifier.fillMaxSize()) {
         if (ice) IceScreen { ice = false } else DailyHome(xm)
         if (xm) SnowLayer()
+        // all of today's games (and the jigsaw) done: one bonus game, any game she likes
+        var later by remember { mutableStateOf(false) }
+        if (!ice && !later && Daily.allDone && Daily.bonus == null) BonusPop { later = true }
     }
 }
 
@@ -92,7 +95,8 @@ private fun DailyHome(xm: Boolean) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Txt("❄️ Today’s games", display(clampDp(18.dp, vmin(4.4f), 30.dp).tsp()), align = TextAlign.Start)
             Spacer(Modifier.weight(1f))
-            Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(14.dp, vmin(3f), 20.dp).tsp(), color = pal.muted), maxLines = 1)
+            val bonus = Daily.bonus
+            if (bonus != null) BonusChip(bonus) else Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(14.dp, vmin(3f), 20.dp).tsp(), color = pal.muted), maxLines = 1)
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val mw = maxWidth; val mh = maxHeight
