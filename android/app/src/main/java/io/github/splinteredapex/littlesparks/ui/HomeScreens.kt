@@ -207,6 +207,7 @@ private fun XmasDoor(modifier: Modifier, row: Boolean) {
 @Composable
 fun DiffSlider(modifier: Modifier = Modifier) {
     val pal = T.pal
+    @Suppress("UNUSED_VARIABLE") val r = Store.rev
     val v = Store.diff
     fun set(n: Int) {
         if (n == Store.diff) return
@@ -375,6 +376,8 @@ fun TopBar() {
 @Composable
 private fun MiniDiff(modifier: Modifier = Modifier) {
     val pal = T.pal
+    // read the save counter so the slider redraws when the level changes (Store.diff itself isn't observed)
+    @Suppress("UNUSED_VARIABLE") val r = Store.rev
     val v = Store.diff
     fun set(n: Int) {
         if (n == Store.diff) return
