@@ -144,7 +144,7 @@ fun ChoiceQ(s: Session, o: ChoiceSpec, done: (Long) -> Unit) {
         }
     }
     io.github.splinteredapex.littlesparks.ui.Stage {
-        o.show?.invoke()
+        o.show?.let { FitIn(it) }
         if (o.word != null && Data.SENT.containsKey(o.word)) SentenceSlot(o.word, sentence)
         val cs = choiceSize()
         val wide = o.choices.any { it.wide }
@@ -218,7 +218,27 @@ fun Pic(emoji: String, word: String? = null) {
 
 /** A group of the same picture, up to 5 to a row; the last [gone] are crossed out. */
 @Composable
-fun Group(emojis: List<String>, gone: Int = 0, small: Boolean = false) {
+fun Group(emojis: List<String>, gone: Int = 0, small: Boolean = false) = FitIn { GroupBody(emojis, gone, small) }
+
+/**
+ * Draws [content] at its natural size, shrinking it evenly when it would not fit the space it is
+ * given, so pictures never squash together or overlap, whatever the screen width.
+ */
+@Composable
+fun FitIn(content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content = { Box { content() } }) { ms, c ->
+        val p = ms.first().measure(androidx.compose.ui.unit.Constraints())
+        var k = 1f
+        if (c.hasBoundedWidth && p.width > c.maxWidth) k = minOf(k, c.maxWidth / p.width.toFloat())
+        if (c.hasBoundedHeight && p.height > c.maxHeight) k = minOf(k, c.maxHeight / p.height.toFloat())
+        layout((p.width * k).toInt(), (p.height * k).toInt()) {
+            p.placeWithLayer(0, 0) { scaleX = k; scaleY = k; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f) }
+        }
+    }
+}
+
+@Composable
+private fun GroupBody(emojis: List<String>, gone: Int, small: Boolean) {
     val n = emojis.size
     val many = n > 10
     val sz = when { small -> minOf(vmin(6f), 44.dp); many -> minOf(vmin(6.6f), 48.dp); else -> minOf(vmin(9f), 66.dp) }

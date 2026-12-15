@@ -4,6 +4,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -376,27 +379,43 @@ fun TopBar() {
 @Composable
 private fun MiniDiff(modifier: Modifier = Modifier) {
     val pal = T.pal
-    // read the save counter so the slider redraws when the level changes (Store.diff itself isn't observed)
-    @Suppress("UNUSED_VARIABLE") val r = Store.rev
-    val v = Store.diff
+    // The slider keeps its own position as Compose state, read while drawing, so the knob always
+    // follows her finger; it re-syncs with the saved level whenever settings change elsewhere.
+    val rev = Store.rev
+    val pos = remember { mutableIntStateOf(Store.diff) }
+    LaunchedEffect(rev) { pos.intValue = Store.diff }
     fun set(n: Int) {
-        if (n == Store.diff) return
+        if (n == pos.intValue) return
+        pos.intValue = n
         Store.diff = n; Store.s.put("off", org.json.JSONObject()); Store.s.put("streak", org.json.JSONObject()); Store.save()
         Sound.sfx("tick")
         if (Nav.scr !is Scr.Play) Speech.say(DIFFNAME[n], true)
     }
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Txt(DIFFNAME[v], display(clampDp(13.dp, vmin(2.8f), 17.dp).tsp(), color = pal.muted), Modifier.width(clampDp(52.dp, vmin(11f), 70.dp)), maxLines = 1)
-        BoxWithConstraints(Modifier.weight(1f).height(36.dp)) {
+        Txt(DIFFNAME[pos.intValue], display(clampDp(13.dp, vmin(2.8f), 17.dp).tsp(), color = pal.muted), Modifier.width(clampDp(52.dp, vmin(11f), 70.dp)), maxLines = 1)
+        BoxWithConstraints(Modifier.weight(1f).height(40.dp)) {
             val d = LocalDensity.current
             val pad = 12.dp
             val wPx = with(d) { (maxWidth - pad * 2).toPx() }; val padPx = with(d) { pad.toPx() }
-            fun at(x: Float) = (((x - padPx) / wPx) * 4f).roundToInt().coerceIn(0, 4) + 1
-            Canvas(Modifier.fillMaxSize().pointerInput(wPx) { detectTapGestures { set(at(it.x)) } }.pointerInput(wPx) { detectDragGestures { ch, _ -> set(at(ch.position.x)) } }) {
+            val geo = androidx.compose.runtime.rememberUpdatedState(padPx to wPx)
+            fun at(x: Float): Int { val (pp, ww) = geo.value; return (((x - pp) / ww) * 4f).roundToInt().coerceIn(0, 4) + 1 }
+            val setter = androidx.compose.runtime.rememberUpdatedState<(Int) -> Unit> { set(it) }
+            Canvas(Modifier.fillMaxSize().pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    setter.value(at(down.position.x)); down.consume()
+                    while (true) {
+                        val ev = awaitPointerEvent()
+                        val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!ch.pressed) break
+                        setter.value(at(ch.position.x)); ch.consume()
+                    }
+                }
+            }) {
                 val y = size.height / 2
                 drawRoundRect(Brush.horizontalGradient(listOf(pal.c("green"), pal.c("yellow"), pal.c("red"))), Offset(padPx, y - 4.dp.toPx()), Size(wPx, 8.dp.toPx()), CornerRadius(4.dp.toPx()))
                 for (n in 0..4) drawCircle(pal.board.copy(alpha = .6f), 2.5.dp.toPx(), Offset(padPx + wPx * n / 4f, y))
-                val x = padPx + wPx * (v - 1) / 4f
+                val x = padPx + wPx * (pos.intValue - 1) / 4f
                 drawCircle(pal.board, 12.dp.toPx(), Offset(x, y)); drawCircle(pal.ink, 9.dp.toPx(), Offset(x, y))
             }
         }
