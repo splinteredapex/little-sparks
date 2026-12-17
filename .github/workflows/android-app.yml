@@ -1,0 +1,60 @@
+name: Android app
+
+# Builds the signed native Kotlin/Compose APK on every change and keeps it on the "apk-<branch>"
+# branch of this repo (built-in GITHUB_TOKEN only, no secrets). Releasing is then the Podhaven way:
+# copy LittleSparks.apk into Little-sparks-release and bump update.json there.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['android/**', '.github/workflows/android-app.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the signed APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../LittleSparks.apk
+
+      - name: Keep the APK with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: LittleSparks-apk
+          path: LittleSparks.apk
+
+      - name: Keep the APK on a branch for releasing
+        if: github.event_name == 'push'
+        env:
+          RUN: ${{ github.run_number }}
+          BR: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir out && cp LittleSparks.apk out/ && cd out
+          printf '{"versionCode": %d, "versionName": "2.0.%d", "commit": "%s"}\n' $((100 + RUN)) "$RUN" "$SHA" > build.json
+          git init -q -b apk && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "APK $((100 + RUN)) from $BR"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "apk:apk-${BR//\//-}"
