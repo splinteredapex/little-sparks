@@ -86,7 +86,6 @@ object Nav {
 
     fun roundEnd(g: Session) {
         countPlay(g)
-        io.github.splinteredapex.littlesparks.games.Daily.markDone(g.def.id)
         Store.save()
         if (Store.limitReached()) return allDone()
         show(Scr.End(g))
@@ -96,7 +95,6 @@ object Nav {
     fun puzzleDone(g: Session) {
         Store.markSolved(g.def.id)
         countPlay(g)
-        io.github.splinteredapex.littlesparks.games.Daily.markDone(g.def.id)
         Store.save()
         g.puzzleFinished = true
     }

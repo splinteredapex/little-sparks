@@ -52,7 +52,6 @@ import androidx.compose.foundation.text.BasicText
 import io.github.splinteredapex.littlesparks.audio.Sound
 import io.github.splinteredapex.littlesparks.audio.Speech
 import io.github.splinteredapex.littlesparks.data.Store
-import io.github.splinteredapex.littlesparks.games.Daily
 import io.github.splinteredapex.littlesparks.games.GameDef
 import io.github.splinteredapex.littlesparks.games.Games
 import io.github.splinteredapex.littlesparks.games.HomeCat
@@ -76,68 +75,10 @@ fun Garland(modifier: Modifier = Modifier) {
 fun HomeScreen() {
     val xm = Games.isXmas()
     @Suppress("UNUSED_VARIABLE") val r = Store.rev
-    // the first visit each day: break the ice to find today's games
-    var ice by remember(Store.dayNum()) { mutableStateOf(!Daily.smashed) }
+    // every game, grouped into its four kinds (plus the Christmas jigsaw in December)
     Box(Modifier.fillMaxSize()) {
-        if (ice) IceScreen { ice = false } else DailyHome(xm)
+        Doors(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), xm)
         if (xm) SnowLayer()
-        // all of today's games (and the jigsaw) done: one bonus game, any game she likes
-        var later by remember { mutableStateOf(false) }
-        if (!ice && !later && Daily.allDone && Daily.bonus == null) BonusPop { later = true }
-    }
-}
-
-/** Today's four games fill the screen; they are the games for today. The seasonal jigsaw is always there too. */
-@Composable
-private fun DailyHome(xm: Boolean) {
-    val pal = T.pal; val scr = T.scr
-    val games = Daily.games
-    val land = scr.w > scr.h * 1.2f
-    val gap = 16.dp
-    Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Txt("❄️ Today’s games", display(clampDp(18.dp, vmin(4.4f), 30.dp).tsp()), align = TextAlign.Start)
-            Spacer(Modifier.weight(1f))
-            val bonus = Daily.bonus
-            if (bonus != null) BonusChip(bonus) else Txt("${Daily.doneCount} of ${games.size} done", body(clampDp(14.dp, vmin(3f), 20.dp).tsp(), color = pal.muted), maxLines = 1)
-        }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val mw = maxWidth; val mh = maxHeight
-            if (land) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                val th = minOf((mw - gap * (if (xm) 4 else 3)) / (if (xm) 5 else 4), mh)
-                if (xm) XmasDoor(Modifier.weight(1f).fillMaxHeight(), row = false)
-                games.forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
-            } else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(gap)) {
-                if (xm) XmasDoor(Modifier.weight(.45f).fillMaxWidth(), row = true)
-                val th = minOf((mw - gap) / 2, (mh - gap * (if (xm) 2 else 1)) / (if (xm) 2.45f else 2f))
-                for (r in 0 until 2) Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    games.drop(r * 2).take(2).forEach { DailyTile(it, th, Modifier.weight(1f).fillMaxHeight(), big = true) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun DailyTile(d: GameDef, th: Dp, modifier: Modifier, big: Boolean = false) {
-    val pal = T.pal
-    val done = Daily.isDone(d.id)
-    val ok = Store.canPlay(d.id)
-    var shake by remember { mutableIntStateOf(0) }
-    // played its two goes today: greyed out so she can see it's resting
-    Box(modifier.shake(shake).graphicsLayer { alpha = if (ok) 1f else .5f }) {
-        Block(Modifier.fillMaxSize(), color = if (ok) pal.c(d.color) else Color(0xff8a8f98), edge = if (ok) pal.d(d.color) else Color(0xff5c6068), radius = 18.dp, depth = 6.dp, once = true, onClick = {
-            if (!Store.canPlay(d.id)) { shake++; Nav.nudge() } else { Sound.sfx("tick"); Nav.start(d, fromHome = true) }
-        }) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 3.dp, Alignment.CenterVertically)) {
-                TileIcon(d.id, th * (if (big) .36f else .4f), th * .26f)
-                Txt(d.name, display(clampDp(11.dp, th * (if (big) .12f else .15f), 24.dp).tsp(), color = Color.White), Modifier.padding(horizontal = 4.dp), maxLines = 2)
-            }
-            if (done) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(th * .26f).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                Txt("✓", display((th * .18f).tsp(), color = pal.c("green")))
-            }
-            if (!ok) Txt("Played twice today", body(clampDp(11.dp, th * .1f, 17.dp).tsp(), FontWeight.Bold, Color.White), Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp, start = 4.dp, end = 4.dp))
-        }
     }
 }
 
