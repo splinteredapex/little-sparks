@@ -1,0 +1,5 @@
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-keep class com.caverock.androidsvg.** { *; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
