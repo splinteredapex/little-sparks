@@ -94,7 +94,7 @@ fun ParentScreen(onUpdate: (UpdateInfo) -> Unit) {
             SegRow("Extra time today", listOf(Store.bonus to "${Store.bonus / 60} min added", Store.bonus + 600 to "Add 10 min"), Store.bonus) {
                 if (it > Store.bonus) Store.clearPlays(); Store.bonus = it
             }
-            SegRow("Each game twice a day", listOf(true to "On", false to "Off"), Store.rotate) { Store.rotate = it }
+            SegRow("Each game ${Store.MAX_PLAYS} times a day", listOf(true to "On", false to "Off"), Store.rotate) { Store.rotate = it }
             H3("Screen")
             SegRow("Colours", listOf("dark" to "Dark", "light" to "Light"), Store.theme) { Store.theme = it }
             SegRow("Warm night light", listOf(true to "On", false to "Off"), Store.warm) { Store.warm = it }

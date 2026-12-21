@@ -136,7 +136,7 @@ private fun XmasDoor(modifier: Modifier, row: Boolean) {
                 val st = 26.dp.toPx(); var x = 13.dp.toPx()
                 while (x < size.width + st) { drawCircle(Color.White, 13.dp.toPx(), Offset(x, -3.dp.toPx())); x += st }
             }
-            val sub = if (ok) Games.sleepsText() else "Played twice today"
+            val sub = if (ok) Games.sleepsText() else "Played ${Store.MAX_PLAYS} times today"
             if (row) Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
                 DoorText("🎄", "Christmas jigsaw", sub, Color(0xffffe08a), bold = true, start = true)
             } else Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
@@ -244,7 +244,7 @@ private fun GameTile(d: GameDef, th: Dp, modifier: Modifier) {
     val pal = T.pal
     val n = if (d.puzzle) Store.solvedToday(d.id) else 0
     val ok = Store.canPlay(d.id)
-    val left = 2 - Store.playsToday(d.id)
+    val left = Store.MAX_PLAYS - Store.playsToday(d.id)
     var shake by remember { mutableIntStateOf(0) }
     Box(modifier.shake(shake).graphicsLayer { alpha = if (ok) 1f else .38f }) {
         Block(Modifier.fillMaxSize(), color = pal.c(d.color), edge = pal.d(d.color), once = true, onClick = {
@@ -256,7 +256,7 @@ private fun GameTile(d: GameDef, th: Dp, modifier: Modifier) {
             }
             if (n > 0) Pill("✓ $n", Modifier.align(Alignment.TopEnd).padding(8.dp, 8.dp))
             if (ok && Store.rotate && left == 1) Pill("1 more go", Modifier.align(Alignment.TopStart).padding(8.dp, 6.dp), small = true)
-            if (!ok) Txt("Played twice today", body(clampDp(12.dp, vmin(2.2f), 15.dp).tsp(), color = Color.White), Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
+            if (!ok) Txt("Played ${Store.MAX_PLAYS} times today", body(clampDp(12.dp, vmin(2.2f), 15.dp).tsp(), color = Color.White), Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
         }
     }
 }

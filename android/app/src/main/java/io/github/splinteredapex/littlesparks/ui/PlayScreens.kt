@@ -129,7 +129,7 @@ fun EndButtons(label: String, onGo: (() -> Unit)?, modifier: Modifier = Modifier
     val fs = clampDp(17.dp, vmin(4.4f), 26.dp)
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (onGo == null) {
-            if (note) Note("You have played this twice today. Try a different game!")
+            if (note) Note("You have played this ${io.github.splinteredapex.littlesparks.data.Store.MAX_PLAYS} times today. Try a different game!")
             GoButton("Choose a game", Modifier.widthIn(max = 280.dp).fillMaxWidth().heightIn(min = 60.dp), fontSize = fs, padH = 8.dp, padV = 10.dp) { Nav.home() }
         } else Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             GoButton("Choose a game", Modifier.weight(1f).heightIn(min = 60.dp), alt = true, fontSize = fs, padH = 8.dp, padV = 10.dp) { Nav.home() }

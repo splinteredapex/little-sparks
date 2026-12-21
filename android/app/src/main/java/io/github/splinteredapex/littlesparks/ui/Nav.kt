@@ -51,11 +51,11 @@ object Nav {
 
     fun openCategory(cat: HomeCat) { Speech.hush(); openCat = cat; show(Scr.Cat(cat)) }
 
-    /** After two goes in a row on one game, she picks a different one. */
+    /** After its goes for the day on one game, she picks a different one. */
     fun nudge() {
         nudged++
         Sound.sfx("soft")
-        Speech.say("You have played that one twice today. Let’s try a different game!", true)
+        Speech.say("You have played that one ${Store.MAX_PLAYS} times today. Let’s try a different game!", true)
     }
 
     fun countPlay(g: Session) {

@@ -43,6 +43,8 @@ object Store {
             val r = JSONObject(json)
             r.keys().forEach { k -> d.put(k, r.get(k)) }
         }
+        // 2.0.46: the cap moved to 5 goes a day; switch it on once, in case it had been turned off
+        if (!d.has("cap5")) { d.put("rotate", true); d.put("cap5", true) }
         s = d
         rev++
     }
@@ -63,7 +65,9 @@ object Store {
     var warm: Boolean get() = s.optBoolean("warm", true); set(v) { s.put("warm", v) }
     var voiceName: String get() = s.optString("voiceName", ""); set(v) { s.put("voiceName", v) }
     var rate: Double get() = s.optDouble("rate", 0.95); set(v) { s.put("rate", v) }
-    /** "Each game twice a day" (the web app's S.rotate; missing means on). */
+    /** Goes per game per day while the cap is on. */
+    const val MAX_PLAYS = 5
+    /** "Each game 5 times a day" (the web app's S.rotate; missing means on). */
     var rotate: Boolean get() = s.opt("rotate") != false; set(v) { s.put("rotate", v) }
 
     fun obj(key: String): JSONObject = s.optJSONObject(key) ?: JSONObject().also { s.put(key, it) }
@@ -101,7 +105,7 @@ object Store {
         val p = s.optJSONObject("plays") ?: return 0
         return if (p.optLong("day") == dayNum()) p.optInt(id, 0) else 0
     }
-    fun canPlay(id: String): Boolean = !rotate || playsToday(id) < 2
+    fun canPlay(id: String): Boolean = !rotate || playsToday(id) < MAX_PLAYS
     fun countPlay(id: String) {
         var p = s.optJSONObject("plays")
         if (p == null || p.optLong("day") != dayNum()) { p = JSONObject().put("day", dayNum()); s.put("plays", p) }
